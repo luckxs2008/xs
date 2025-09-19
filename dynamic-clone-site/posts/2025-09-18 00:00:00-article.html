@@ -1,0 +1,528 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>目录 - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">目录</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-18 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 7.数据库
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="_1">目录</h1>
+<h1 id="_2">目录</h1>
+<ul>
+<li><a href="/article/1.Java%E5%9F%BA%E7%A1%80/">1.Java基础</a></li>
+<li><a href="/article/1.Java%E5%9F%BA%E7%A1%80/1.Java%E5%9F%BA%E7%A1%80.html">1.Java基础</a></li>
+<li><a href="/article/1.Java%E5%9F%BA%E7%A1%80/2.JDK%E8%AE%BE%E8%AE%A1.html">2.JDK设计</a></li>
+<li><a href="/article/1.Java%E5%9F%BA%E7%A1%80/3.JDK%E7%89%B9%E6%80%A7.html">3.JDK特性</a></li>
+<li><a href="/article/1.Java%E5%9F%BA%E7%A1%80/4.%E5%AD%97%E8%8A%82%E7%A0%81%E5%8A%A0%E5%BC%BA.html">4.字节码加强</a></li>
+<li><a href="/article/1.Java%E5%9F%BA%E7%A1%80/1.JVM/">5.JVM</a><ul>
+<li><a href="/article/1.Java%E5%9F%BA%E7%A1%80/1.JVM/1.JVM%E5%9F%BA%E7%A1%80.html">1.JVM基础</a></li>
+<li><a href="/article/1.Java%E5%9F%BA%E7%A1%80/1.JVM/2.JVM%E5%86%85%E5%AD%98%E6%A8%A1%E5%9E%8B.html">2.JVM内存模型</a></li>
+<li><a href="/article/1.Java%E5%9F%BA%E7%A1%80/1.JVM/3.JVM%E5%AF%B9%E8%B1%A1%E6%A8%A1%E5%9E%8B.html">3.JVM对象模型</a></li>
+<li><a href="/article/1.Java%E5%9F%BA%E7%A1%80/1.JVM/4.%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6.html">4.垃圾回收</a></li>
+<li><a href="/article/1.Java%E5%9F%BA%E7%A1%80/1.JVM/5.JVM%E5%8F%82%E6%95%B0.html">5.JVM参数</a></li>
+<li><a href="/article/1.Java%E5%9F%BA%E7%A1%80/1.JVM/6.JVM%E5%B7%A5%E5%85%B7.html">6.JVM工具</a></li>
+<li><a href="/article/1.Java%E5%9F%BA%E7%A1%80/1.JVM/7.JVM%E9%97%AE%E9%A2%98%E5%A4%84%E7%90%86.html">7.JVM问题处理</a></li>
+</ul>
+</li>
+<li><a href="/article/2.JavaEE/">2.JavaEE</a></li>
+<li><a href="/article/2.JavaEE/1.J2EE%E8%A7%84%E8%8C%83.html">1.J2EE规范</a></li>
+<li><a href="/article/2.JavaEE/2.Servlet.html">2.Servlet</a></li>
+<li><a href="/article/2.JavaEE/3.JSP.html">3.JSP</a></li>
+<li><a href="/article/2.JavaEE/4.jstl.html">4.jstl</a></li>
+<li><a href="/article/2.JavaEE/5.%E8%BF%87%E6%BB%A4%E5%99%A8.html">5.过滤器</a></li>
+<li><a href="/article/2.JavaEE/6.%E7%9B%91%E5%90%AC%E5%99%A8.html">6.监听器</a></li>
+<li><a href="/article/3.%E5%A4%9A%E7%BA%BF%E7%A8%8B&amp;%E9%AB%98%E5%B9%B6%E5%8F%91/">3.多线程&amp;高并发</a></li>
+<li><a href="/article/3.%E5%A4%9A%E7%BA%BF%E7%A8%8B&amp;%E9%AB%98%E5%B9%B6%E5%8F%91/1.%E7%BA%BF%E7%A8%8B%E5%9F%BA%E7%A1%80.html">1.线程基础</a></li>
+<li><a href="/article/3.%E5%A4%9A%E7%BA%BF%E7%A8%8B&amp;%E9%AB%98%E5%B9%B6%E5%8F%91/2.%E7%BA%BF%E7%A8%8B%E5%AE%89%E5%85%A8.html">2.线程安全</a></li>
+<li><a href="/article/3.%E5%A4%9A%E7%BA%BF%E7%A8%8B&amp;%E9%AB%98%E5%B9%B6%E5%8F%91/3.JUC%E4%B9%8B%E4%B8%80-%E7%BA%BF%E7%A8%8B%E6%B1%A0.html">3.JUC之一-线程池</a></li>
+<li><a href="/article/3.%E5%A4%9A%E7%BA%BF%E7%A8%8B&amp;%E9%AB%98%E5%B9%B6%E5%8F%91/4.JUC%E4%B9%8B%E4%BA%8C-%E5%B9%B6%E5%8F%91%E9%9B%86%E5%90%88.html">4.JUC之二-并发集合</a></li>
+<li><a href="/article/3.%E5%A4%9A%E7%BA%BF%E7%A8%8B&amp;%E9%AB%98%E5%B9%B6%E5%8F%91/5.JUC%E4%B9%8B%E4%B8%89-%E5%B9%B6%E5%8F%91%E5%B7%A5%E5%85%B7.html">5.JUC之三-并发工具</a></li>
+<li><a href="/article/3.%E5%A4%9A%E7%BA%BF%E7%A8%8B&amp;%E9%AB%98%E5%B9%B6%E5%8F%91/6.JUC%E4%B9%8B%E5%9B%9B-Atomic.html">6.JUC之四-Atomic</a></li>
+<li><a href="/article/3.%E5%A4%9A%E7%BA%BF%E7%A8%8B&amp;%E9%AB%98%E5%B9%B6%E5%8F%91/7.JUC%E4%B9%8B%E4%BA%94-Lock.html">7.JUC之五-Lock</a></li>
+<li><a href="/article/3.%E5%A4%9A%E7%BA%BF%E7%A8%8B&amp;%E9%AB%98%E5%B9%B6%E5%8F%91/8.%E9%AB%98%E5%B9%B6%E5%8F%91%E5%A4%84%E7%90%86%E6%80%9D%E8%B7%AF%E5%92%8C%E6%96%B9%E6%B3%95.html">8.高并发处理思路和方法</a></li>
+<li><a href="/article/3.%E5%A4%9A%E7%BA%BF%E7%A8%8B&amp;%E9%AB%98%E5%B9%B6%E5%8F%91/%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90%EF%BC%9AConcurrentHashMap.html">源码分析：ConcurrentHashMap</a></li>
+<li><a href="/article/3.%E5%A4%9A%E7%BA%BF%E7%A8%8B&amp;%E9%AB%98%E5%B9%B6%E5%8F%91/%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90%EF%BC%9AHashMap.html">源码分析：HashMap</a></li>
+<li><a href="/article/3.%E5%A4%9A%E7%BA%BF%E7%A8%8B&amp;%E9%AB%98%E5%B9%B6%E5%8F%91/%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90%EF%BC%9AUnsafe.html">源码分析：Unsafe</a></li>
+<li><a href="/article/4.%E7%BD%91%E7%BB%9C&amp;%E9%80%9A%E8%AE%AF%E5%8D%8F%E8%AE%AE/">4.网络&amp;通讯协议</a></li>
+<li><a href="/article/4.%E7%BD%91%E7%BB%9C&amp;%E9%80%9A%E8%AE%AF%E5%8D%8F%E8%AE%AE/1.%E7%BD%91%E7%BB%9C%E5%90%8D%E8%AF%8D.html">1.网络名词</a></li>
+<li><a href="/article/4.%E7%BD%91%E7%BB%9C&amp;%E9%80%9A%E8%AE%AF%E5%8D%8F%E8%AE%AE/2.%E7%BD%91%E7%BB%9C%E5%8D%8F%E8%AE%AE.html">2.网络协议</a></li>
+<li><a href="/article/4.%E7%BD%91%E7%BB%9C&amp;%E9%80%9A%E8%AE%AF%E5%8D%8F%E8%AE%AE/3.http.html">3.http</a></li>
+<li><a href="/article/4.%E7%BD%91%E7%BB%9C&amp;%E9%80%9A%E8%AE%AF%E5%8D%8F%E8%AE%AE/4.%E5%B7%A5%E5%85%B7.html">4.工具</a></li>
+<li><a href="/article/4.%E7%BD%91%E7%BB%9C&amp;%E9%80%9A%E8%AE%AF%E5%8D%8F%E8%AE%AE/5.%E5%AE%89%E5%85%A8.html">5.安全</a></li>
+<li><a href="/article/5.%E4%BA%91%E5%8E%9F%E7%94%9F&amp;%E4%BA%91%E6%9C%8D%E5%8A%A1/">5.云原生&amp;云服务</a></li>
+<li><a href="/article/5.%E4%BA%91%E5%8E%9F%E7%94%9F&amp;%E4%BA%91%E6%9C%8D%E5%8A%A1/docker.html">docker</a></li>
+<li><a href="/article/5.%E4%BA%91%E5%8E%9F%E7%94%9F&amp;%E4%BA%91%E6%9C%8D%E5%8A%A1/hadoop.html">hadoop</a></li>
+<li><a href="/article/5.%E4%BA%91%E5%8E%9F%E7%94%9F&amp;%E4%BA%91%E6%9C%8D%E5%8A%A1/hbase.html">hbase</a></li>
+<li><a href="/article/5.%E4%BA%91%E5%8E%9F%E7%94%9F&amp;%E4%BA%91%E6%9C%8D%E5%8A%A1/k8s.html">k8s</a></li>
+<li><a href="/article/5.%E4%BA%91%E5%8E%9F%E7%94%9F&amp;%E4%BA%91%E6%9C%8D%E5%8A%A1/%E4%BA%91%E5%8E%9F%E7%94%9F&amp;%E4%BA%91%E6%9C%8D%E5%8A%A1.html">云原生&amp;云服务</a></li>
+<li><a href="/article/5.%E4%BA%91%E5%8E%9F%E7%94%9F&amp;%E4%BA%91%E6%9C%8D%E5%8A%A1/%E5%A4%A7%E6%95%B0%E6%8D%AE%E7%9B%B8%E5%85%B3.html">大数据相关</a></li>
+<li><a href="/article/5.%E4%BA%91%E5%8E%9F%E7%94%9F&amp;%E4%BA%91%E6%9C%8D%E5%8A%A1/%E8%85%BE%E8%AE%AF%E4%BA%91%E5%AF%B9%E6%8E%A5%E6%96%B9%E6%A1%88.html">腾讯云对接方案</a></li>
+<li><a href="/article/6.web%E6%9C%8D%E5%8A%A1%E5%99%A8/">6.web服务器</a></li>
+<li><a href="/article/6.web%E6%9C%8D%E5%8A%A1%E5%99%A8/tomcat.html">tomcat</a></li>
+<li><a href="/article/6.web%E6%9C%8D%E5%8A%A1%E5%99%A8/Nginx.html">Nginx</a></li>
+<li><a href="/article/6.web%E6%9C%8D%E5%8A%A1%E5%99%A8/%E6%9C%8D%E5%8A%A1%E5%99%A8.html">web服务器</a></li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/">7.数据库</a></li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/1.%E6%95%B0%E6%8D%AE%E5%BA%93%E5%9F%BA%E7%A1%80.html">1.数据库基础</a></li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/2.%E6%8C%81%E4%B9%85%E5%8C%96&amp;%E8%BF%9E%E6%8E%A5%E6%B1%A0.html">2.持久化&amp;连接池</a></li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/3.%E5%88%86%E7%89%87%E4%B8%8E%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1.html">3.分片与分布式事务</a></li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91MySQL/">【关系型】MySQL</a><ul>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91MySQL/1.%E5%9F%BA%E7%A1%80.html">1.基础</a></li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91MySQL/2.%E7%B4%A2%E5%BC%95.html">2.索引</a></li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91MySQL/3.%E9%94%81.html">3.锁</a></li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91MySQL/4.%E4%BA%8B%E5%8A%A1.html">4.事务</a></li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91MySQL/5.%E6%97%A5%E5%BF%97.html">5.日志</a></li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91MySQL/6.%E5%AE%9E%E8%B7%B5%E4%B8%8E%E4%BC%98%E5%8C%96.html">6.实践与优化</a></li>
+</ul>
+</li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91Oracle/">【关系型】Oracle</a><ul>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91Oracle/Oracle.html">Oracle</a></li>
+</ul>
+</li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E9%94%AE%E5%80%BC%E5%9E%8B%E3%80%91Redis/">【键值型】Redis</a><ul>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E9%94%AE%E5%80%BC%E5%9E%8B%E3%80%91Redis/1.%E5%9F%BA%E7%A1%80.html">1.基础</a></li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E9%94%AE%E5%80%BC%E5%9E%8B%E3%80%91Redis/2.%E5%8E%9F%E7%90%86.html">2.特性与原理</a></li>
+</ul>
+</li>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/">8.微服务</a></li>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/1.%E5%BE%AE%E6%9C%8D%E5%8A%A1.html">1.微服务</a></li>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/2.%E5%85%B1%E8%AF%86%E7%AE%97%E6%B3%95.html">2.共识算法</a></li>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/3.%E6%B3%A8%E5%86%8C%E4%B8%AD%E5%BF%83&amp;%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83/">3.注册中心&amp;配置中心</a><ul>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/3.%E6%B3%A8%E5%86%8C%E4%B8%AD%E5%BF%83&amp;%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83/%E6%B3%A8%E5%86%8C%E4%B8%AD%E5%BF%83&amp;%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83.html">注册中心&amp;配置中心</a></li>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/3.%E6%B3%A8%E5%86%8C%E4%B8%AD%E5%BF%83&amp;%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83/ZooKeeper.html">ZooKeeper</a></li>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/3.%E6%B3%A8%E5%86%8C%E4%B8%AD%E5%BF%83&amp;%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83/Eureka.html">Eureka</a></li>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/3.%E6%B3%A8%E5%86%8C%E4%B8%AD%E5%BF%83&amp;%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83/Nacos.html">Nacos</a></li>
+</ul>
+</li>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/4.%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97/">4.消息队列中间件</a><ul>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/4.%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97/%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97.html">消息队列</a></li>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/4.%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97/Rocketmq.html">rocketmq</a></li>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/4.%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97/Kafka.html">kafka</a></li>
+</ul>
+</li>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/5.RPC/">5.RPC</a><ul>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/5.RPC/Dubbo.html">Dubbo</a></li>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/5.RPC/Feign.html">Feign</a></li>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/5.RPC/%E5%85%B6%E4%BB%96.html">其他</a></li>
+</ul>
+</li>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/6.%E7%BD%91%E5%85%B3/">6.网关</a><ul>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/6.%E7%BD%91%E5%85%B3/%E7%BD%91%E5%85%B3.html">网关</a></li>
+</ul>
+</li>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/7.%E9%93%BE%E8%B7%AF%E8%BF%BD%E8%B8%AA/">7.链路追踪</a><ul>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/7.%E9%93%BE%E8%B7%AF%E8%BF%BD%E8%B8%AA/%E9%93%BE%E8%B7%AF%E8%BF%BD%E8%B8%AA.html">链路追踪</a></li>
+</ul>
+</li>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/8.%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1/">8.负载均衡</a><ul>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/8.%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1/%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1.html">负载均衡</a></li>
+<li><a href="/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/8.%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1/%E6%96%AD%E8%B7%AF%E5%99%A8.html">断路器</a></li>
+</ul>
+</li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/">9.开源</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/0.%E5%BC%80%E6%BA%90.html">开源</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/ApacheCommons.html">Apache-commons</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/lombok.html">lombok</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/%E4%BD%8E%E4%BB%A3%E7%A0%81.html">低代码</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/%E5%8A%9E%E5%85%AC%E6%96%87%E6%A1%A3.html">办公文档</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/%E5%AD%97%E8%8A%82%E7%A0%81%E5%A2%9E%E5%BC%BA.html">字节码增强</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1.html">定时任务</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/%E5%B7%A5%E4%BD%9C%E6%B5%81&amp;%E8%A7%84%E5%88%99%E5%BC%95%E6%93%8E.html">工作流&amp;规则引擎</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/%E5%B7%A5%E5%85%B7%E9%9B%86.html">工具集</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/%E5%B9%B6%E5%8F%91.html">并发</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95.html">性能测试</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F.html">文件系统</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/%E6%97%A5%E5%BF%97.html">日志</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/%E7%BC%93%E5%AD%98.html">缓存</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/%E7%BC%96%E7%A0%81&amp;%E5%BA%8F%E5%88%97%E5%8C%96.html">编码&amp;序列化</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95.html">自动化测试</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/%E8%A7%86%E5%9B%BE.html">视图</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/%E9%80%9A%E8%AE%AF%E5%8D%8F%E8%AE%AE.html">通讯协议</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/spring/">spring</a><ul>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/spring/1.Spring%E5%9F%BA%E7%A1%80.html">Spring基础</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/spring/2.Spring%20IOC.html">Spring IOC</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/spring/3.Spring%20%E8%87%AA%E5%8A%A8%E8%A3%85%E9%85%8D.html">Spring 自动装配</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/spring/4.Spring%20AOP.html">Spring AOP</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/spring/5.Spring%20%E4%BA%8B%E5%8A%A1.html">Spring 事务</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/spring/6.Spring%20MVC.html">Spring MVC</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/spring/7.Spring%20Boot.html">Spring Boot</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/spring/8.Spring%20Cloud.html">Spring Cloud</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/spring/9.Spring%20%E5%B7%A5%E5%85%B7%E7%B1%BB.html">Spring 工具类</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/spring/10.Spring%20%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F.html">Spring 设计模式</a></li>
+<li><a href="/article/9.%E5%BC%80%E6%BA%90/spring/11.Spring%20%E6%A0%B8%E5%BF%83%E6%B3%A8%E8%A7%A3&amp;%E5%8E%9F%E7%90%86.html">Spring 核心注解&amp;原理</a></li>
+</ul>
+</li>
+<li><a href="/article/10.devOps/">10.devOps</a></li>
+<li><a href="/article/10.devOps/1.devOps.html">1.devOps</a></li>
+<li><a href="/article/10.devOps/2.Git.html">2.Git</a></li>
+<li><a href="/article/10.devOps/3.GitLab.html">3.GitLab</a></li>
+<li><a href="/article/10.devOps/4.CD.html">4.CD</a></li>
+<li><a href="/article/10.devOps/5.svn.html">5.svn</a></li>
+<li><a href="/article/10.devOps/6.maven.html">6.maven</a></li>
+<li><a href="/article/10.devOps/7.%E7%9B%91%E6%8E%A7%E5%8F%AF%E8%A7%82%E6%B5%8B.html">7.监控可观测</a></li>
+<li><a href="/article/10.devOps/9.%E6%B5%81%E9%87%8F%E5%9B%9E%E6%94%BE.html">9.流量回放</a></li>
+<li><a href="/article/10.devOps/%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F%E5%88%86%E6%9E%90.html">代码质量分析</a></li>
+<li><a href="/article/11.%E8%BE%85%E5%8A%A9%E5%BC%80%E5%8F%91/">11.辅助开发</a></li>
+<li><a href="/article/11.%E8%BE%85%E5%8A%A9%E5%BC%80%E5%8F%91/IDE/">IDE</a><ul>
+<li><a href="/article/11.%E8%BE%85%E5%8A%A9%E5%BC%80%E5%8F%91/IDE/vscode_go.html">vscode 开发 go</a></li>
+<li><a href="/article/11.%E8%BE%85%E5%8A%A9%E5%BC%80%E5%8F%91/IDE/idea.html">idea</a></li>
+<li><a href="/article/11.%E8%BE%85%E5%8A%A9%E5%BC%80%E5%8F%91/IDE/eclipse.html">eclipse</a></li>
+</ul>
+</li>
+<li><a href="/article/11.%E8%BE%85%E5%8A%A9%E5%BC%80%E5%8F%91/blog/">blog</a><ul>
+<li><a href="/article/11.%E8%BE%85%E5%8A%A9%E5%BC%80%E5%8F%91/blog/jekyll.html">jekyll</a></li>
+</ul>
+</li>
+<li><a href="/article/11.%E8%BE%85%E5%8A%A9%E5%BC%80%E5%8F%91/%E5%85%B6%E4%BB%96/">其他</a><ul>
+<li><a href="/article/11.%E8%BE%85%E5%8A%A9%E5%BC%80%E5%8F%91/%E5%85%B6%E4%BB%96/everything.html">everything</a></li>
+<li><a href="/article/11.%E8%BE%85%E5%8A%A9%E5%BC%80%E5%8F%91/%E5%85%B6%E4%BB%96/markdown.html">markdown</a></li>
+<li><a href="/article/11.%E8%BE%85%E5%8A%A9%E5%BC%80%E5%8F%91/%E5%85%B6%E4%BB%96/postman.html">postman</a></li>
+<li><a href="/article/11.%E8%BE%85%E5%8A%A9%E5%BC%80%E5%8F%91/%E5%85%B6%E4%BB%96/%E7%94%BB%E5%9B%BE.html">画图</a></li>
+</ul>
+</li>
+<li><a href="/article/12.%E6%9E%B6%E6%9E%84/">12.架构</a></li>
+<li><a href="/article/12.%E6%9E%B6%E6%9E%84/%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.html">技术规范</a></li>
+<li><a href="/article/12.%E6%9E%B6%E6%9E%84/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1.html">架构设计</a></li>
+<li><a href="/article/12.%E6%9E%B6%E6%9E%84/%E7%94%9F%E4%BA%A7%E4%BA%8B%E6%95%85.html">生产事故</a></li>
+<li><a href="/article/12.%E6%9E%B6%E6%9E%84/%E6%80%A7%E8%83%BD%E8%B0%83%E4%BC%98.html">性能调优</a></li>
+<li><a href="/article/12.%E6%9E%B6%E6%9E%84/%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88.html">解决方案</a></li>
+<li><a href="/article/12.%E6%9E%B6%E6%9E%84/%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88/">解决方案</a><ul>
+<li><a href="/article/12.%E6%9E%B6%E6%9E%84/%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88/%E8%B7%A8%E5%9F%9F%E8%AE%BF%E9%97%AE.html">跨域访问</a></li>
+<li><a href="/article/12.%E6%9E%B6%E6%9E%84/%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88/%E7%B3%BB%E7%BB%9F%E5%AE%89%E5%85%A8%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1.html">系统安全架构设计</a></li>
+<li><a href="/article/12.%E6%9E%B6%E6%9E%84/%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88/%E6%9D%83%E9%99%90%E6%8E%A7%E5%88%B6&amp;%E7%99%BB%E5%BD%95%E6%8E%A7%E5%88%B6.html">权限控制</a></li>
+</ul>
+</li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/">13.脚本语言</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/%E5%85%B6%E4%BB%96%E8%AF%AD%E8%A8%80.html">其他语言</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/golang.html">golang</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/go%E7%AC%AC%E4%B8%89%E6%96%B9%E5%BA%93.html">go第三方库</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/">Python</a><ul>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/1.python.html">1.Python</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/2.Django.html">2.Django</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/3.%E7%AC%AC%E4%B8%89%E6%96%B9%E5%BA%93.html">3.常用第三方库</a></li>
+</ul>
+</li>
+<li><a href="/article/14.%E5%89%8D%E7%AB%AF%E6%8A%80%E6%9C%AF/">14.前端技术</a></li>
+<li><a href="/article/14.%E5%89%8D%E7%AB%AF%E6%8A%80%E6%9C%AF/%E5%89%8D%E7%AB%AF%E5%9F%BA%E7%A1%80.html">1.前端基础</a></li>
+<li><a href="/article/15.%E8%81%8C%E5%9C%BA&amp;%E7%AE%A1%E7%90%86/">15.职场&amp;管理</a></li>
+<li><a href="/article/15.%E8%81%8C%E5%9C%BA&amp;%E7%AE%A1%E7%90%86/%E7%8E%B0%E8%B1%A1%E6%95%B4%E7%90%86.html">现象整理</a></li>
+<li><a href="/article/15.%E8%81%8C%E5%9C%BA&amp;%E7%AE%A1%E7%90%86/%E7%AE%80%E5%8E%86.html">简历</a></li>
+<li><a href="/article/15.%E8%81%8C%E5%9C%BA&amp;%E7%AE%A1%E7%90%86/%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86.html">汇报</a></li>
+<li><a href="/article/16.Linux/">16.Linux</a></li>
+<li><a href="/article/16.Linux/1.Linux%E5%86%85%E6%A0%B8.html">1.Linux内核</a></li>
+<li><a href="/article/16.Linux/2.Linux%E5%91%BD%E4%BB%A4.html">2.Linux命令</a></li>
+<li><a href="/article/16.Linux/Linux%E7%B3%BB%E7%BB%9F%E5%AE%89%E8%A3%85%E4%B8%8E%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83.html">Linux系统安装与开发环境</a></li>
+<li><a href="/article/16.Linux/VirtualBox.html">VirtualBox</a></li>
+<li><a href="/article/17.%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/">17.计算机基础</a></li>
+<li><a href="/article/17.%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/%E5%8A%A0%E5%AF%86&amp;%E7%BC%96%E7%A0%81.html">加密</a></li>
+<li><a href="/article/17.%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84.html">数据结构</a></li>
+<li><a href="/article/17.%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F.html">正则表达式</a></li>
+<li><a href="/article/17.%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/%E7%AE%97%E6%B3%95.html">算法</a></li>
+<li><a href="/article/17.%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AE%BE%E5%A4%87.html">计算机设备</a></li>
+<li><a href="/article/17.%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F.html">设计模式</a></li>
+<li><a href="/article/18.%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/">18.机器学习</a></li>
+<li><a href="/article/18.%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/1.%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">1.机器学习</a></li>
+<li><a href="/article/18.%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/2.%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80.html">2.数学基础</a></li>
+<li><a href="/article/18.%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/3.%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C.html">3.神经网络</a></li>
+<li><a href="/article/18.%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/4.%E5%A4%A7%E6%A8%A1%E5%9E%8B.html">4.大模型</a></li>
+<li><a href="/article/18.%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/5.%E6%9E%84%E5%BB%BA%E4%BC%81%E4%B8%9A%E7%BA%A7%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8.html">5.构建企业级大模型应用</a></li>
+<li><a href="/article/99.%E8%87%AA%E5%B7%B1/">99.自己</a></li>
+<li><a href="/article/99.%E8%87%AA%E5%B7%B1/1.%E7%94%9F%E6%B4%BB.html">1.生活</a></li>
+<li><a href="/article/99.%E8%87%AA%E5%B7%B1/2.%E5%90%84%E7%A7%8D%E6%80%BB%E7%BB%93.html">2.各种总结</a></li>
+<li><a href="/article/99.%E8%87%AA%E5%B7%B1/3.%E6%9D%82%E4%B8%83%E6%9D%82%E5%85%AB.html">3.杂七杂八</a></li>
+<li><a href="/article/99.%E8%87%AA%E5%B7%B1/4.%E5%A8%B1%E4%B9%90.html">4.娱乐</a></li>
+<li><a href="/article/99.%E8%87%AA%E5%B7%B1/5.%E6%9C%AA%E6%9D%A5.html">5.未来</a></li>
+</ul>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/">https://lucksnow1989.github.io/article/</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_3">资源文件</h2>
+<h3 id="_4">图片资源</h3>
+<ul>
+<li>暂无图片资源</li>
+</ul>
+<h3 id="_5">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_6">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/7.数据库/">返回分类</a></li>
+</ul>
+<h2 id="_7">标签</h2>
+<p><code>7.数据库</code> <code>article</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

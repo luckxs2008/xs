@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.常用第三方库 - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">3.常用第三方库</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-18 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 7.数据库
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="3">3.常用第三方库</h1>
+<h1 id="3_1">3.常用第三方库</h1>
+<p>案例：<a href="https://gitee.com/luckSnow/knowledge-python.git">https://gitee.com/luckSnow/knowledge-python.git</a></p>
+<h2 id="0virtualenv">0.virtualenv</h2>
+<p>在开发Python应用程序的时候，系统安装的Python3只有一个版本：3.4。所有第三方的包都会被pip安装到Python3的site-packages目录下。</p>
+<p>如果我们要同时开发多个应用程序，那这些应用程序都会共用一个Python，就是安装在系统的Python 3。如果应用A需要jinja 2.7，而应用B需要jinja 2.6怎么办？</p>
+<p>这种情况下，每个应用可能需要各自拥有一套"独立"的Python运行环境。virtualenv就是用来为一个应用创建一套"隔离"的Python运行环境。</p>
+<p>1.用pip安装virtualenv</p>
+<pre class="codehilite"><code>pip3 install virtualenv
+</code></pre>
+
+<p>2.假定我们要开发一个新的项目，需要一套独立的Python运行环境，可以这么做</p>
+<p>第一步，创建目录：</p>
+<pre class="codehilite"><code>mkdir myproject
+cd myproject/
+</code></pre>
+
+<p>第二步，创建一个独立的Python运行环境，命名为venv，目录就在cd myproject目录下面</p>
+<pre class="codehilite"><code>virtualenv --no-site-packages venv
+## 输出结果
+Using base prefix '/usr/local/.../Python.framework/Versions/3.4' New python executable in venv/bin/python3.4 Also creating executable in venv/bin/pythonInstalling setuptools, pip, wheel...done.
+</code></pre>
+
+<p>命令virtualenv就可以创建一个独立的Python运行环境，我们还加上了参数–no-site-packages， 这样，已经安装到系统Python环境中的所有第三方包都不会复制过来，这样，我们就得到了一个不带任何第三方包的"干净"的Python运行环境。</p>
+<p>3.激活环境</p>
+<p>新建的Python环境被放到当前目录下的venv目录。有了venv这个Python环境，可以用source进入该环境</p>
+<pre class="codehilite"><code>source venv/bin/activate
+## 输出结果
+(venv)myproject michael$
+</code></pre>
+
+<p>注意到命令提示符变了，有个(venv)前缀，表示当前环境是一个名为venv的Python环境。</p>
+<p>4.安装各种第三方包，并运行python命令：</p>
+<pre class="codehilite"><code>(venv)myproject michael$ pip install jinja2
+...Successfully installed jinja2-2.7.3 markupsafe-0.23
+
+(venv)myproject michael$ python myapp.py
+...
+</code></pre>
+
+<p>在venv环境下，用pip安装的包都被安装到venv这个环境下，系统Python环境不受任何影响。也就是说，venv环境是专门针对myproject这个应用创建的。</p>
+<p>5.退出环境 退出当前的venv环境，使用deactivate命令：</p>
+<pre class="codehilite"><code>(venv)myproject michael$ deactivate 
+myproject michael$
+</code></pre>
+
+<p>此时就回到了正常的环境，现在pip或python均是在系统Python环境下执行。</p>
+<p>完全可以针对每个应用创建独立的Python运行环境，这样就可以对每个应用的Python环境进行隔离。</p>
+<p>virtualenv是如何创建"独立"的Python运行环境的呢？原理很简单，就是把系统Python复制一份到virtualenv的环境， 用命令source venv/bin/activate进入一个virtualenv环境时，virtualenv会修改相关环境变量，让命令python和pip均指向当前的virtualenv环境。</p>
+<p>6.小结</p>
+<p>virtualenv为应用提供了隔离的Python运行环境，解决了不同应用间多版本的冲突问题。</p>
+<h2 id="1-chardet">1. chardet</h2>
+<p>字符串编码一直是令人非常头疼的问题，尤其是我们在处理一些不规范的第三方网页的时候。 虽然Python提供了Unicode表示的str和bytes两种数据类型，并且可以通过encode()和decode()方法转换， 但是，在不知道编码的情况下，对bytes做decode()不好做。</p>
+<p>对于未知编码的bytes，要把它转换成str，需要先"猜测"编码。猜测的方式是先收集各种编码的特征字符，根据特征字符判断，就能有很大概率"猜对"。</p>
+<p>当然，我们肯定不能从头自己写这个检测编码的功能，这样做费时费力。chardet这个第三方库正好就派上了用场。用它来检测编码，简单易用。</p>
+<p>如果安装了Anaconda，chardet就已经可用了。否则，需要在命令行下通过pip安装：</p>
+<pre class="codehilite"><code>pip install chardet
+</code></pre>
+
+<p>chardet支持检测的编码列表请参考官方文档<a href="https://chardet.readthedocs.io/">https://chardet.readthedocs.io/</a></p>
+<p>使用chardet检测编码非常容易，chardet支持检测中文、日文、韩文等多种语言。</p>
+<h2 id="2configparser">2.configparser</h2>
+<p>用于处理特定格式的文件，其本质还是利用open来操作文件。</p>
+<p>配置文件的格式：使用"[]"内包含 section，section下为类似key-value的配置内容(例如：samba配置文件)</p>
+<pre class="codehilite"><code># 这里是注释
+[global]    #节点1 section
+workgroup = WORKGROUP   # 配置键值(key-value)
+security = share
+maxlog = 50
+
+[public]  #节点2 section
+comment = stuff
+public = True
+pi = 3.1415926
+</code></pre>
+
+<h2 id="3-jieba">3. jieba</h2>
+<p>Python中最好的中文分词器。https://github.com/fxsjy/jieba</p>
+<ul>
+<li>详细内容，看文档即可。</li>
+<li>有多语言的支持。</li>
+</ul>
+<h2 id="4-matplotlib">4. matplotlib。</h2>
+<p>数据工具集，可以生成可视化图片。</p>
+<h2 id="5-numpy">5. numpy</h2>
+<p>一个用python实现的科学计算，包括：</p>
+<p>1、一个强大的N维数组对象Array；</p>
+<p>2、比较成熟的（广播）函数库；</p>
+<p>3、用于整合C/C++和Fortran代码的工具包；</p>
+<p>4、实用的线性代数、傅里叶变换和随机数生成函数。</p>
+<p>numpy和稀疏矩阵运算包scipy配合使用更加方便。</p>
+<h2 id="6-pandas">6. pandas</h2>
+<p>相比于numpy ，pandas在数据分析中更加重要，使用也更加广泛。</p>
+<p>pandas是对numpy的二次封装的产物,简化了numpy的使用。</p>
+<p>安装： pip3 install pandas</p>
+<p>MySQL导出csv文件：mysqldump -u 用户名 -p -t -T d:// 数据库名 表名 –fields-terminated-by=','</p>
+<p>pandas常见的数据类型</p>
+<table>
+<thead>
+<tr>
+<th>pandas类型</th>
+<th>csv类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>object</td>
+<td>string</td>
+</tr>
+<tr>
+<td>int</td>
+<td>int</td>
+</tr>
+<tr>
+<td>float</td>
+<td>float</td>
+</tr>
+<tr>
+<td>datetime</td>
+<td>time</td>
+</tr>
+<tr>
+<td>bool</td>
+<td>boolean</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7paramiko">7.paramiko</h2>
+<p>paramiko模块，基于SSH用于连接远程服务器并执行相关操作。</p>
+<p>paramoko源码： https://github.com/paramiko/paramiko</p>
+<p>文档<a href="https://lucksnow1989.github.io/doc/paramiko.docx">paramiko.docx</a></p>
+<p>功能： SSHClient：基于账号密码&amp;公钥密钥连接</p>
+<h2 id="8pillow">8.Pillow</h2>
+<p>是Python平台事实上的图像处理标准库了。PIL功能非常强大，但API却非常简单易用</p>
+<p>教程：https://www.liaoxuefeng.com/wiki/1016959663602400/1017785454949568</p>
+<p>官网： https://pillow.readthedocs.org/</p>
+<p>参考源码</p>
+<ul>
+<li>https://github.com/michaelliao/learn-python3/blob/master/samples/packages/pil/use_pil_resize.py</li>
+<li>https://github.com/michaelliao/learn-python3/blob/master/samples/packages/pil/use_pil_blur.py</li>
+<li>https://github.com/michaelliao/learn-python3/blob/master/samples/packages/pil/use_pil_draw.py</li>
+</ul>
+<h2 id="9psutil">9.psutil</h2>
+<p>psutil是一个跨平台库（http://code.google.com/p/psutil/），能够轻松实现获取系统运行的进程和系统利用率（包括CPU、内存、磁盘、网络等）信息。</p>
+<p>它主要应用于系统监控，分析和限制系统资源及进程的管理。它实现了同等命令行工具提供的功能，</p>
+<p>如ps、top、lsof、netstat、 ifconfig、who、df、kill、free、nice、ionice、iostat、iotop、uptime、pidof、tty、taskset、pmap等。</p>
+<p>目前支持32位和64位的Linux、 Windows、OS X、FreeBSD和Sun Solaris等操作系统，</p>
+<p>教程：https://www.liaoxuefeng.com/wiki/1016959663602400/1183565811281984</p>
+<h2 id="10requests">10.requests</h2>
+<p>requests是python的一个HTTP客户端库，跟urllib，urllib2类似，那为什么要用requests而不用urllib2呢？官方文档中是这样说明的：</p>
+<p>python的标准库urllib2提供了大部分需要的HTTP功能，但是API太逆天了，一个简单的功能就需要一大堆代码。</p>
+<p>我也看了下requests的文档，确实很简单，适合我这种懒人。下面就是一些简单指南。</p>
+<p>教程： https://www.w3cschool.cn/requests2/</p>
+<p>源码： https://github.com/psf/requests</p>
+<ul>
+<li>官方文档requests的具体安装过程：http://docs.python-requests.org/en/latest/user/install.html#install</li>
+<li>requests的官方指南文档：http://docs.python-requests.org/en/latest/user/quickstart.html</li>
+<li>requests的高级指南文档：http://docs.python-requests.org/en/latest/user/advanced.html#advanced</li>
+</ul>
+<h2 id="11seaborn">11.seaborn</h2>
+<p>Seaborn是Python基于matplotlib的数据可视化工具。它提供了很多高层封装的函数，帮助数据分析人员快速绘制美观的数据图形，而避免了许多额外的参数配置问题。</p>
+<p>安装：pip3 install seaborn</p>
+<p>官方demo：http://seaborn.pydata.org/examples/index.html</p>
+<h2 id="12sklearn">12.sklearn</h2>
+<p>传统的机器学习任务从开始到建模的一般流程是：获取数据 -&gt; 数据预处理 -&gt; 训练建模 -&gt; 模型评估 -&gt; 预测，分类。</p>
+<p>本文我们将依据传统机器学习的流程，看看在每一步流程中都有哪些常用的函数以及它们的用法是怎么样的。希望你看完这篇文章可以最为快速的开始你的学习任务。</p>
+<p>安装： pip install sklearn ,官网： http://scikit-learn.org/stable/</p>
+<p>在线word：https://www.cnblogs.com/cczlovexw/p/15338009.html</p>
+<p>文档:<a href="https://lucksnow1989.github.io/doc/sklearn.docx">sklearn.docx</a></p>
+<h2 id="13">13.爬虫</h2>
+<ol>
+<li>这里我将爬虫分为两类：定向爬虫和广域爬虫</li>
+<li>python3常见的爬虫技术：</li>
+<li>官方提供：urllib</li>
+<li>第三方：requests 和 beautifulSoup4</li>
+</ol>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/3.%E7%AC%AC%E4%B8%89%E6%96%B9%E5%BA%93.html">https://lucksnow1989.github.io/article/13.脚本语言/python/3.第三方库.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_1">资源文件</h2>
+<h3 id="_2">图片资源</h3>
+<ul>
+<li>暂无图片资源</li>
+</ul>
+<h3 id="_3">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_4">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/7.数据库/">返回分类</a></li>
+</ul>
+<h2 id="_5">标签</h2>
+<p><code>7.数据库</code> <code>3.常用第三方库</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

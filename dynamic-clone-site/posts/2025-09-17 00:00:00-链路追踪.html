@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>链路追踪 - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">链路追踪</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-17 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 5.云原生&云服务
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="_1">链路追踪</h1>
+<h1 id="_2">链路追踪</h1>
+<ul>
+<li><a href="https://mp.weixin.qq.com/s/mYv1EnX3K9ZiqLQgZrwFgw">轻松玩转全链路监控</a></li>
+<li><a href="https://mp.weixin.qq.com/s/ETDOuoF-R9xOMM-Kdozk9A">快速搞懂监控、链路追踪、日志三者的区别</a></li>
+<li><a href="https://mp.weixin.qq.com/s/00aiWY5bX6RnAKL8UpAZyw">基础篇丨链路追踪（Tracing）其实很简单</a></li>
+<li><a href="https://mp.weixin.qq.com/s/n27ozW8pQi6OxXc4GaIftw">使用篇丨链路追踪（Tracing）其实很简单：请求轨迹回溯与多维链路筛选</a></li>
+<li><a href="https://mp.weixin.qq.com/s/JlKVUDIG0W4aJ78I47foNg">使用篇丨链路追踪（Tracing）很简单：链路实时分析、监控与告警</a></li>
+</ul>
+<h2 id="1">1.介绍</h2>
+<p>在微服务架构下，一次请求至少经过三四次服务调用完成，多则跨越七八个，那么问题接踵而来</p>
+<ul>
+<li>如何动态展示服务的调用链路</li>
+<li>如何分析服务调用链路中的节点，耗时多少，并进行调优</li>
+<li>如何发现其中某次调用故障 基于上面得问题，就应运而生了分布式调用链路追踪技术</li>
+</ul>
+<h3 id="11trace">1.1.什么是Trace</h3>
+<p>微服务可观测性的三大支柱：Trace、Metrics、Log</p>
+<p><img alt="" src="assets/images/链路追踪_6525.png" /></p>
+<p>狭义上分布式链路追踪（Tracing）是指跟踪请求在分布式系统中的流转路径与状态，主要用途是协助开发运维人员进行故障诊断、容量预估、性能瓶颈分析与调用链路梳理等工作。 技术实现上包含了数据埋点、采集、存储、分析、可视化等环节，形成了一套完整的技术体系。</p>
+<p>而更广义的分布式链路追踪，则涵盖了由数据透传能力衍生的生态系统，比如全链路压测、微服务流量路由、业务场景链路拆分等。 我们可以为调用链路赋予业务语义，也可以将一次调用生命周期内的所有数据进行关联整合，不再局限于链路数据本身。</p>
+<p>由此可见，分布式链路追踪的应用场景广阔，潜力巨大，它的核心属性就是"关联"。 然而，分布式链路追踪（Tracing）相对于统计指标（Metrics）和应用日志（Logging）来说更加难以理解，不容易运用，更难用好</p>
+<h3 id="12">1.2.重要概念</h3>
+<p>一次完整的分布式调用跟踪链路为一个trace，由一系列Span 组成的一个树状结构。</p>
+<p>TraceId：为了实现请求跟踪，当请求发送到分布式系统的入口时，我们为该请求创建一个唯一跟踪表示traceId,同时在分布式系统内部流转时，框架始终保持该唯一标识。</p>
+<p>SpanId： 每一个SpanId通过一个64位ID来进行唯一标识即spanId，并通过另一个64位ID对Span所在的Trace进行唯一标识 对于一个span节点必须有开始和结束节点，通过记录开始和结束的时间戳，就可以计算出调用该服务的一个耗时。 （注意：启动一个Trace的初始化Span被叫作 Root Span ，它的 Span ID 和 Trace Id 相同。）</p>
+<p>除此之外，很多产品也在丰富相关的概念，例如</p>
+<ul>
+<li>Operation Name：描述了当前接口的行为语义，比如 /api/createOrder 代表执行了一次创建订单的动作。</li>
+<li>SpanId/ParentSpanId：接口调用的层级标识，用于还原 Trace 内部的层次调用关系。</li>
+<li>Start/FinishTime：接口调用的开始和结束时间，二者相减就是该次调用的耗时。</li>
+<li>StatusCode：响应状态，标识当次调用是成功或失败。</li>
+<li>Tags &amp; Events：调用附加信息，详见下面的描述。</li>
+</ul>
+<h3 id="13">1.3.常见方案</h3>
+<ul>
+<li>Spring Cloud Sleuth + Zipkin/Jaeger</li>
+<li>Sleuth：是Spring Cloud提供的链路追踪中的日志（数据）生成工具</li>
+<li>Zipkin：是Twitter开源的调用链路分析工具，可以用它来收集各个服务器上请求链路的跟踪数据,</li>
+<li>Apache Skywalking：是本土开源的基于字节码注入的调用链路分析以及应用监控分析工具，特点是支持多种插件，UI功能较强，接入端无代码侵入。</li>
+<li>CAT：是美团点评开源，目前提供Java、C/C++、Node.js、Python、Go等语言的客户端，监控数据会全量统计，国内很多公司在用。</li>
+<li>Pinpoint：一个韩国团队开源的产品，运用了字节码增强技术，只需要在启动时添加启动参数即可，对代码无侵入，目前支持Java和PHP语言， 底层采用HBase来存储数据，探针收集的数据粒度非常细，但性能损耗大，因其出现的时间较长，完成度也很高，应用的公司较多。</li>
+<li>OpenTelemetry：云原生标准，统一集合、处理、导出工具，它提供了自动的、标准化的、端到端的监控和追踪能力。</li>
+<li>其他：阿里巴巴的鹰眼、美团的 Mtrace、京东的 hydra、新浪的 watchman 等。</li>
+</ul>
+<p>目前市面上开源的APM系统主要有CAT、Zipkin/Jaeger、Pinpoint、SkyWalking，大都是参考Google的Dapper实现的。</p>
+<h3 id="14">1.4.技术分类</h3>
+<p>按照实现原理分类：</p>
+<ul>
+<li>基于日志：Sleuth+Zipkin/Jaeger等，通过在代码中添加日志记录的方式来收集数据。</li>
+<li>基于字节码增强：Skywalking等，通过修改字节码的方式来实现无侵入式的监控和追踪。</li>
+</ul>
+<p>按照实现方案分类：</p>
+<ul>
+<li>埋点类：CAT、Sleuth+Zipkin/Jaeger都需要在应用程序中埋点，对代码侵入性强。【重点】只能实现简单的日志级链路追踪。</li>
+<li>探针类：Pinpoint、Skywalking 采用探针的方式，无侵入。但是需要开启额外的进程，增加硬件成本【重点】可以实现日志、指标的链路追踪。</li>
+</ul>
+<p>对比的点如下：</p>
+<p><img alt="" src="assets/images/链路追踪_5922.png" /></p>
+<h3 id="15">1.5.技术选型</h3>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>适用场景</th>
+<th>性能开销</th>
+<th>功能完整性</th>
+<th>接入成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分布式ID+ELK</td>
+<td>中小型系统，侧重日志查询</td>
+<td>低</td>
+<td>基础链路关联</td>
+<td>低</td>
+</tr>
+<tr>
+<td>OpenTelemetry</td>
+<td>云原生、多语言混合架构</td>
+<td>中</td>
+<td>全功能（ metrics/tracing ）</td>
+<td>中（需适配标准）</td>
+</tr>
+<tr>
+<td>Skywalking</td>
+<td>大型微服务架构，Java为主</td>
+<td>低</td>
+<td>强（自动埋点+性能分析）</td>
+<td>低（无侵入）</td>
+</tr>
+<tr>
+<td>Zipkin/Jaeger+ Sleuth</td>
+<td>Spring生态系统，轻量级需求</td>
+<td>低</td>
+<td>基础链路追踪</td>
+<td>低</td>
+</tr>
+<tr>
+<td>Pinpoint</td>
+<td>与Skywalking类型，但是功能单一</td>
+<td>中</td>
+<td>强（自动埋点+性能分析）</td>
+<td>低（无侵入）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2">2.技术难点</h2>
+<p>链路追踪主要是对Tracing、Metrics和Logging的具体实现，只是关注Metrics的内容不同。</p>
+<ul>
+<li>Tracing：关注于性能分析，例如Skywalking特别关注调用链路的堆栈信息，用于分析调用中的性能分析。</li>
+<li>
+<p>Logging：关注于日志汇总查询，例如Spring Cloud Sleuth通过采样的方式收集上传数据到Zipkin/Jaeger中，实现日志的汇聚与查询。</p>
+</li>
+<li>
+<p>上下文传递机制：</p>
+</li>
+<li>ThreadLocal 与 MDC：Java 中通过MDC.put("traceId", id)将 ID 存入日志上下文。</li>
+<li>线程间传递：使用TransmittableThreadLocal解决线程池场景下的上下文丢失（如 ForkJoinPool）。</li>
+<li>异步调用：在消息消费、异步任务中手动传递 Trace ID（如 Runnable/Callable 包装器）。</li>
+<li>进程间传递：为多种多样的调用方式（dubbo/http/kafka/mysql/redis等）实现各自的拦截器/字节码增强点，也就是需要提供各种插件。</li>
+<li>采样策略：</li>
+<li>固定采样率：如 1% 的请求生成完整链路（适用于高并发场景，减少存储压力）。</li>
+<li>自适应采样：根据请求频率、错误率动态调整采样率（如 Zipkin/Jaeger 的概率采样）。</li>
+<li>关键链路强制采样：对核心业务路径（如支付流程）强制记录全量日志。</li>
+<li>性能优化</li>
+<li>异步日志输出：使用AsyncAppender将日志写入内存队列，减少 I/O 阻塞。</li>
+<li>批量发送：Trace 数据攒批（如 50 条 / 次）发送至 Collector，降低网络开销。</li>
+<li>压缩传输：对 Trace 数据进行 gzip 压缩，减少带宽占用。</li>
+<li>数据存储：适用于NoSql性数据库，例如HBASE、ES等。</li>
+</ul>
+<h2 id="3">3.自定义全链路</h2>
+<p><a href="https://mp.weixin.qq.com/s/DYTr4teCS7Qa9a4Zob0bUw">Spring Boot + MDC 实现全链路调用日志跟踪</a></p>
+<h3 id="31-mdc">3.1.基于日志-MDC</h3>
+<p>MDC（Mapped Diagnostic Context，映射调试上下文）是 log4j 、logback及log4j2 提供的一种方便在多线程条件下记录日志的功能。 MDC 可以看成是一个与当前线程绑定的哈希表，可以往其中添加键值对。</p>
+<p>MDC 中包含的内容可以被同一线程中执行的代码所访问。当前线程的子线程会继承其父线程中的 MDC 的内容。 当需要记录日志时，只需要从 MDC 中获取所需的信息即可。MDC 的内容则由程序在适当的时候保存进去。 对于一个 Web 应用来说，通常是在请求被处理的最开始保存这些数据</p>
+<p>MDC 存在的问题</p>
+<ul>
+<li>子线程中打印日志丢失traceId</li>
+<li>HTTP调用丢失traceId</li>
+</ul>
+<h3 id="32-java-agent">3.2.基于字节码增强-Java Agent</h3>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/7.%E9%93%BE%E8%B7%AF%E8%BF%BD%E8%B8%AA/%E9%93%BE%E8%B7%AF%E8%BF%BD%E8%B8%AA.html">https://lucksnow1989.github.io/article/8.微服务/7.链路追踪/链路追踪.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_3">资源文件</h2>
+<h3 id="_4">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/链路追踪_6525.png" /></li>
+<li><img alt="图片" src="assets/images/链路追踪_5922.png" /></li>
+</ul>
+<h3 id="_5">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_6">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/5.云原生&amp;云服务/">返回分类</a></li>
+</ul>
+<h2 id="_7">标签</h2>
+<p><code>5.云原生&amp;云服务</code> <code>链路追踪</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

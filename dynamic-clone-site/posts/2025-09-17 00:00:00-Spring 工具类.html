@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring 工具类 - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">Spring 工具类</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-17 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 5.云原生&云服务
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="spring">Spring 工具类</h1>
+<h1 id="spring_1">Spring 工具类</h1>
+<p>下面提到工具类都是在org.springframework.util下面</p>
+<h2 id="1resouce">1.内置的resouce类型</h2>
+<pre class="codehilite"><code>
+</code></pre>
+
+<p>UrlResource ClassPathResource FileSystemResource ServletContextResource InputStreamResource ByteArrayResource VfsResource(在jboss里经常用到, 相应还有 工具类 VfsUtils) org.springframework.util.xml.ResourceUtils用于处理表达资源字符串前缀描述资源的工具. 如: "classpath:". 有 getURL, getFile, isFileURL, isJarURL, extractJarFileURL</p>
+<h2 id="2">2.工具类</h2>
+<pre class="codehilite"><code>org.springframework.core.annotation.AnnotationUtils处理注解
+org.springframework.core.io.support.PathMatchingResourcePatternResolver用于处理 ant 匹配风格(com/*.jsp, com/**/*.jsp),找出所有的资源, 结合上面的resource的概念一起使用,对于遍历文件很有用. 具体请详细查看javadoc
+org.springframework.core.io.support.PropertiesLoaderUtils加载Properties资源工具类,和Resource结合
+org.springframework.core.BridgeMethodResolver桥接方法分析器. 关于桥接方法请参考: http://java.sun.com/docs/books/jls/third_edition/html/expressions.html#15.12.4.5
+org.springframework.core.GenericTypeResolver范型分析器, 在用于对范型方法, 参数分析.
+org.springframework.core.NestedExceptionUtils
+</code></pre>
+
+<h2 id="3xml">3.xml工具</h2>
+<pre class="codehilite"><code>org.springframework.util.xml.AbstractStaxContentHandler
+org.springframework.util.xml.AbstractStaxXMLReader
+org.springframework.util.xml.AbstractXMLReader
+org.springframework.util.xml.AbstractXMLStreamReader
+org.springframework.util.xml.DomUtils
+org.springframework.util.xml.SimpleNamespaceContext
+org.springframework.util.xml.SimpleSaxErrorHandler
+org.springframework.util.xml.SimpleTransformErrorListener
+org.springframework.util.xml.StaxUtils
+org.springframework.util.xml.TransformerUtils
+</code></pre>
+
+<h2 id="4web">4.web相关的工具</h2>
+<pre class="codehilite"><code>org.springframework.web.util.CookieGenerator
+org.springframework.web.util.HtmlCharacterEntityDecoder
+org.springframework.web.util.HtmlCharacterEntityReferences
+org.springframework.web.util.HtmlUtils
+org.springframework.web.util.HttpUrlTemplate 这个类用于用字符串模板构建url, 它会自动处理url里的汉字及其它相关的编码. 在读取别人提供的url资源时, 应该经常用
+String url = &amp;quot;http://localhost/myapp/{name}/{id}&amp;quot;
+
+org.springframework.web.util.JavaScriptUtils
+org.springframework.web.util.
+org.springframework.web.util.WebUtils
+org.springframework.web.util.UriUtils处理uri里特殊字符的编码
+org.springframework.web.util.UriTemplate
+用listener的方式来配制log4j在web环境下的初始化
+</code></pre>
+
+<h2 id="5">5.其它工具集</h2>
+<pre class="codehilite"><code>org.springframework.util.xml.AntPathMatcherant风格的处理
+org.springframework.util.xml.AntPathStringMatcher
+org.springframework.util.xml.Assert断言,在我们的参数判断时应该经常用
+org.springframework.util.xml.CachingMapDecorator
+org.springframework.util.xml.ClassUtils用于Class的处理
+org.springframework.util.xml.CollectionUtils用于处理集合的工具
+org.springframework.util.xml.CommonsLogWriter
+org.springframework.util.xml.CompositeIterator
+org.springframework.util.xml.ConcurrencyThrottleSupport
+org.springframework.util.xml.CustomizableThreadCreator
+org.springframework.util.xml.DefaultPropertiesPersister
+org.springframework.util.xml.DigestUtils摘要处理, 这里有用于md5处理信息的
+org.springframework.util.xml.FileCopyUtils文件的拷贝处理, 结合Resource的概念一起来处理, 真的是很方便
+org.springframework.util.xml.FileSystemUtils
+org.springframework.util.xml.LinkedCaseInsensitiveMap  key值不区分大小写的LinkedMap
+org.springframework.util.xml.LinkedMultiValueMap一个key可以存放多个值的LinkedMap
+org.springframework.util.xml.Log4jConfigurer一个log4j的启动加载指定配制文件的工具类
+org.springframework.util.xml.NumberUtils处理数字的工具类, 有parseNumber 可以把字符串处理成我们指定的数字格式, 还支持format格式, convertNumberToTargetClass 可以实现Number类型的转化.
+org.springframework.util.xml.ObjectUtils有很多处理null object的方法. 如nullSafeHashCode, nullSafeEquals, isArray, containsElement, addObjectToArray, 等有用的方法
+org.springframework.util.xml.PatternMatchUtilsspring里用于处理简单的匹配. 如 Spring's typical &amp;quot;xxx*&amp;quot;, &amp;quot;*xxx&amp;quot; and &amp;quot;*xxx*&amp;quot; pattern styles
+org.springframework.util.xml.PropertyPlaceholderHelper用于处理占位符的替换
+org.springframework.util.xml.ReflectionUtils反映常用工具方法. 有 findField, setField, getField, findMethod, invokeMethod等有用的方法
+org.springframework.util.xml.SerializationUtils用于java的序列化与反序列化. serialize与deserialize方法
+org.springframework.util.xml.StopWatch一个很好的用于记录执行时间的工具类, 且可以用于任务分阶段的测试时间. 最后支持一个很好看的打印格式. 这个类应该经常用
+org.springframework.util.xml.StringUtils
+org.springframework.util.xml.SystemPropertyUtils
+org.springframework.util.xml.TypeUtils用于类型相容的判断. isAssignable
+org.springframework.util.xml.WeakReferenceMonitor弱引用的监控
+
+org.springframework.web.bind.ServletRequestUtils
+//取请求参数的整数值：
+public static Integer getIntParameter(ServletRequest request, String name)
+public static int getIntParameter(ServletRequest request, String name, int defaultVal) --&gt;单个值
+public static int[] getIntParameters(ServletRequest request, String name) --&gt;数组
+还有譬如long、float、double、boolean、String的相关处理方法。
+
+对象序列化与反序列化 org.springframework.util.SerializationUtils
+public static byte[] serialize(Object object)
+public static Object deserialize(byte[] bytes)
+
+数字处理 org.springframework.util.NumberUtils
+字符串转换为Number并格式化，包括具体的Number实现类，如Long、Integer、Double，字符串支持16进制字符串，并且会自动去除字符串中的空格：
+public static &lt;T extends Number&gt; T parseNumber(String text, Class&lt;T&gt; targetClass)
+public static &lt;T extends Number&gt; T parseNumber(String text, Class&lt;T&gt; targetClass,NumberFormatnumberFormat)
+各种Number中的转换，如Long专为Integer，自动处理数字溢出（抛出异常）：
+public static &lt;T extends Number&gt; T convertNumberToTargetClass(Number number, Class&lt;T&gt; targetClass)
+
+文件复制 org.springframework.util.FileCopyUtils
+流与流之间、流到字符串、字节数组到流等的复制
+
+目录复制org.springframework.util.FileSystemUtils
+只有两个方法，递归复制和递归删除一个目录
+
+MD5加密org.springframework.util.DigestUtils
+字节数组的MD5加密public static String md5DigestAsHex(byte[] bytes)
+</code></pre>
+
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/9.%E5%BC%80%E6%BA%90/spring/9.Spring%20%E5%B7%A5%E5%85%B7%E7%B1%BB.html">https://lucksnow1989.github.io/article/9.开源/spring/9.Spring 工具类.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_1">资源文件</h2>
+<h3 id="_2">图片资源</h3>
+<ul>
+<li>暂无图片资源</li>
+</ul>
+<h3 id="_3">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_4">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/5.云原生&amp;云服务/">返回分类</a></li>
+</ul>
+<h2 id="_5">标签</h2>
+<p><code>5.云原生&amp;云服务</code> <code>Spring 工具类</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

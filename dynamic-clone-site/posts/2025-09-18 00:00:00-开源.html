@@ -1,0 +1,778 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开源 - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">开源</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-18 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 7.数据库
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="_1">开源</h1>
+<h1 id="_2">开源</h1>
+<p>学习的方式就是多看优秀的开源项目：</p>
+<ul>
+<li><a href="https://gitee.com/gvp/all">国产 gitee GVP</a></li>
+<li><a href="https://github.com/GrowingGit/GitHub-Chinese-Top-Charts">GitHub中文排行榜</a></li>
+<li><a href="https://www.oschina.net/project/tags">开源软件分类</a></li>
+<li><a href="https://zh-google-styleguide.readthedocs.io/en/latest/">Google 开源项目风格指南——中文版</a></li>
+</ul>
+<h2 id="_3">开源协议</h2>
+<p><strong>学开源，先学开源协议</strong></p>
+<p>百度百科： https://baike.baidu.com/item/开源协议/10642383?fr=aladdin</p>
+<p><img alt="" src="assets/images/开源_9082.png" /></p>
+<ul>
+<li>GPL: 软件免费，可以向别人收取费用。如果企业对源码进行了修改，也必须将其开源出来。算是比较严格的协议</li>
+<li>BSD: 可以作为商业用途，但是如果软件也开源的话，也必须遵循BSD。对于商业开发的软件，是非常友好的。</li>
+<li>Apache:相比BSD更加宽松，只有只要我们声明使用了Apache协议即可</li>
+<li>MIT: 目前最宽松的协议，只有在协议中保留作者的信息即可</li>
+</ul>
+<h2 id="_4">软件基金会</h2>
+<h3 id="apache">Apache</h3>
+<p>Apache软件基金会（Apache Software Foundation，简称 ASF）是专门为运作一个开源软件项目的 Apache 的团体提供支持的非盈利性组织，这个开源软件的项目就是 Apache 项目。</p>
+<p>官网：<a href="https://www.apache.org/">https://www.apache.org/</a></p>
+<h3 id="dromara">【推荐使用】Dromara</h3>
+<p>Java开源组织，致力于微服务云原生解决方案的组织，是由 Apache ShenYu（前身是Soul网关）的作者创立， 多位 Java 开源作者参与的一个Java开源组织。 在开源中国社区，很多 Java 开源作者都是各自为战，独立运营项目。 Domara 组织的诞生就是为了联合 Java 开源的力量，共建社区，资源共享，共同推行中国Java开源事业的发展。</p>
+<p>社区地址： <a href="https://dromara.org/">https://dromara.org/</a></p>
+<p>很多我们熟悉项目都是Dromara的，比如：</p>
+<ul>
+<li>hutool。小而全的Java工具类库</li>
+<li>jpom。简而轻的低侵入式在线构建、自动部署、日常运维、项目监控软件</li>
+<li>maxKey。业界领先的企业级开源IAM身份管理和身份认证产品</li>
+<li>LiteFlow。轻量，快速，稳定可编排的组件式规则引擎</li>
+<li>DynamicTp。基于配置中心的轻量级动态线程池，内置监控告警功能</li>
+<li>sms4j。让发送短信变的更简单</li>
+<li>hertzbeat。强大自定义监控能力，无需 Agent 的开源实时监控告警系统。</li>
+</ul>
+<h3 id="_5">开放原子开源基金会</h3>
+<p>2020 年 6 月在北京成立，由阿里巴巴、百度、华为、浪潮、360、腾讯、招商银行等多家龙头科技企业联合发起。 开放原子开源基金会本着以开发者为本的开源项目孵化平台、科技公益性服务机构的定位，遵循共建、共治、共享原则， 系统性打造开源开放框架，搭建国际开源社区，提升行业协作效率，赋能千行百业</p>
+<p><a href="https://www.openatom.org/project">https://www.openatom.org/project</a></p>
+<h3 id="cncf">CNCF</h3>
+<p>云原生计算基金会<a href="https://www.cncf.io/">https://www.cncf.io/</a></p>
+<p><a href="https://zhuanlan.zhihu.com/p/362727936">云原生计算基金会（CNCF）毕业的10大开源项目</a></p>
+<p>是Linux基金会旗下的非盈利组织，来推动云原生计算的发展，帮助云原生技术开发人员来构建出色的产品。</p>
+<p>CNCF的成立与一个重要项目密切相关，那就是Kubernetes。K8s最早是谷歌的内部容器编排项目Borg，为了推进其发展，谷歌决定将其开源，于是跟Linux基金会在2015年一起创办了CNCF。</p>
+<h3 id="owasp">OWASP</h3>
+<p>OWASP (开放 Web 软体安全项目 - Open Web Application Security Project) 是一个开放社群、非营利性组织， 其主要目标是研议协助解决 Web 软体安全之标准、工具与技术文件，长期 致力于协助政府或企业了解并改善网页应用程式与网页服务的安全性。 官网<a href="http://www.owasp.org/">http://www.owasp.org/</a></p>
+<p>目前 OWASP 有 30 多个进行中的计划，包括最知名的</p>
+<ul>
+<li>OWASP Top 10 (十大 Web 弱点)。美国联邦贸易委员会 (FTC) 强烈建议所有企业需遵循 OWASP 所发布的十大 Web 弱点防护守则</li>
+<li>WebGoat (代罪羔羊) 练习平台</li>
+<li>安全 PHP/Java/ASP.Net 等计划，针对不同的软体安全问题在进行讨论与研究。</li>
+</ul>
+<h3 id="_6">其他</h3>
+<ul>
+<li>【华为】鲲鹏开发者平台<a href="https://www.hikunpeng.com/zh/developer">https://www.hikunpeng.com/zh/developer</a></li>
+<li>openEuler:通过社区合作，打造创新平台，构建支持多处理器架构、统一和开放的操作系统openEuler，推动软硬件生态繁荣发展。<a href="https://www.openeuler.org/zh/">https://www.openeuler.org/zh/</a></li>
+<li>plume开源社区。致力于简单易用的开源项目的开源组织。<a href="https://gitee.com/plumeorg">https://gitee.com/plumeorg</a></li>
+</ul>
+<h2 id="_7">框架</h2>
+<h3 id="1">1.数据库相关</h3>
+<p>我们想要使用数据库的话，必须对数据库进行连接、数据通信（持久化）、数据分片、事务、连接管理等。</p>
+<h4 id="11">1.1.主流数据库</h4>
+<p>数据库分类如下：</p>
+<ul>
+<li>关系型数据库：Oracle、MySQL、SQLserver、db2、PostgreSQL、SQLlite等</li>
+<li>文档型数据库：MongoDB</li>
+<li>键值型数据库：Redis</li>
+<li>搜索类数据库：Lucene、Elasticsearch、Solr</li>
+<li>列式数据库：HBASE、Cassandra</li>
+</ul>
+<p>新型的数据库，比如TiDB，OceanBase等，都是兼容MySQL的分布式数据库。</p>
+<h4 id="12">1.2.数据库连接池</h4>
+<p>Java程序想要连接到数据库，需要使用到的技术也是不同的。</p>
+<ul>
+<li>关系型数据库：主要使用JNDI或者jdbc进行连接，数据库连接池可以提交效率</li>
+<li>Jdbc：对于关系型数据库，连接的基础就是jdbc。少量使用jndi。jdbc是JavaEE 企业级规范中的一个，定义了标准接口</li>
+<li>Dbcp</li>
+<li>C3p0</li>
+<li>Druid：阿里巴巴开源，功能非常强</li>
+<li>Hikair：Spring boot 模式使用的数据库连接池</li>
+<li>文档型数据库：MongoDB，使用官方提供的连接驱动</li>
+<li>键值型数据库：Redis，客户端较多，比如jedis、lettuce、Redisson等</li>
+<li>Jedis：基于socket实现的客户端，采用面向过程的方式，与Redis进行通信。调用的接口与Redis命令十分接近。</li>
+<li>Redisson：基于jedis实现的高级客户端。采用面向对象的流式方式。实现了很多分布式环境下的高级特性。</li>
+<li>Lettuce：基于socket实现的客户端。spring-data-Redis基于lettuce实现的RedisTemplate。</li>
+<li>搜索类数据库：Elasticsearch、Solr，使用官方提供的连接驱动</li>
+<li>列式数据库：HBASE、Cassandra，使用官方提供的连接驱动</li>
+</ul>
+<h4 id="13orm">1.3.ORM（持久层框架）</h4>
+<ul>
+<li>Hibernate：开放源代码的对象关系映射框架</li>
+<li>DbUtils：只是对JDBC简单封装，不支持事务</li>
+<li>MyBatis&amp;Ibatis：优秀的持久层框架，它支持定制化 SQL、存储过程以及高级映射·</li>
+<li>JPA：Java Persistent API，oracle官方规定的持久层规范，在开发中可能使用到的还有，hibernate就会jpa最好的一个实现方案。</li>
+<li>spring data jpa：spring对jpa的实现方案</li>
+<li>SpringJdbcTemplate：spring 对jdbc的简单封装</li>
+<li>Mybatis-Plus：国产 MyBatis 增强工具，简化开发、提高效率</li>
+</ul>
+<h4 id="14">1.4.数据分片（分库分表）</h4>
+<p>实现的分案很多：Cobar， MyCAT， TDDL， DRDS， Atlas， DBProxy， sharding-JDBC， Heisenberg， CDS， DDB， OneProxy， Oceanus， Vitess， Kingshard， MaxScale与MySQL Route</p>
+<ul>
+<li>sharding-sphere。分库分表的插件，包括Sharding-JDBC、Sharding-Proxy、Sharding-Sidecar 捐献给Apache，目前由京东维护</li>
+<li>MyCAT：数据库代理，可以实现分库分表</li>
+</ul>
+<h4 id="15id">1.5.分布式ID</h4>
+<p>数据分片后，最先要解决的就是ID的问题。 Snowflake是推特的一个完美解决方案，目前的实现方案如下： 注意：很多分库分表的框架也实现了分布式ID的功能，比如Sharding-JDBC。</p>
+<ul>
+<li>百度（uid-generator）：<https：//github.com/baidu/uid-generator></li>
+<li>美团（Leaf）：<https：//github.com/Meituan-Dianping/Leaf></li>
+<li>滴滴（TinyId）：<https：//github.com/didi/tinyid/wiki/tinyid原理介绍></li>
+</ul>
+<h4 id="16">1.6.分布式事务</h4>
+<p>一般事务的管理，都是orm框架封装实现，由spring进行隐式管理。这里只讲分布式事务。 很多分库分表的框架可以自带了分布式事务的功能，比如Sharding-JDBC。</p>
+<ul>
+<li>Atomikos：基于jta和数据库XA驱动的分布式事务插件，也就是在一个项目中调用多个数据源时可以使用的框架，实现的原理就是2pc</li>
+<li>Seata：阿里实现的分布式事务框架。</li>
+<li>TCC分布式事务：ByteTCC、himly、tcc-transaction</li>
+</ul>
+<h3 id="3">3.页面与控制层框架</h3>
+<ul>
+<li>Struts2 很久以前流行的框架，漏洞较多，现在很少有新的项目在使用</li>
+<li>jsf 全称java server face，oracle官方提供的基于事件的框架，有点像Struts2）</li>
+<li>dwr： 用于改善web页面与Java类交互的远程服务器端Ajax开源框架，使用js与Java代码直接交互的一种模式</li>
+<li>fckeditor 百度的开源前端文本编辑框架(有点小问题，需要修改)</li>
+<li>freemarker：文本生成类框架，可用于视图层，也可以用于文本类文件的生成模板。</li>
+<li>tiles2： jsp布局的框架。目前已经支持jsp、freemarker、volicity、thymeleaf的布局。</li>
+<li>thymeleaf spring boot：支持的页面渲染技术，支持页面模板、表达式、布局等等。</li>
+</ul>
+<h3 id="4">4.综合性框架</h3>
+<ul>
+<li>spring MVC 现在最流行的，spring 大家族的一员</li>
+<li>spring： 一个开放源代码的设计层面框架，它解决的是业务逻辑层和其他各层的松耦合问题</li>
+<li>spring boot spring提供敏捷开发的微服务框架</li>
+<li>spring cloud spring-boot的高级应用。</li>
+<li>Jfinal 国产orm+web框架，在国内有一定的用户量。</li>
+</ul>
+<h3 id="5">5.缓存</h3>
+<ul>
+<li>Ehcache 支持分布式缓存缓存框架</li>
+<li>memcache 支持分布式缓存缓存框架（一般推荐使用Ehcache）</li>
+<li>Caffeine 高性能缓存框架，可能是目前性能最高的缓存框架，作为springboot2+默认的缓存。</li>
+<li>J2Cache Java 两级缓存框架，可以让应用支持两级缓存框架 ehcache(Caffeine) + redis 。避免完全使用独立缓存系统所带来的网络IO开销问题</li>
+<li>GrahQL GraphQL 既是一种用于 API 的查询语言也是一个满足你数据查询的运行时</li>
+</ul>
+<h3 id="6">6.工作流</h3>
+<ul>
+<li>JBPM</li>
+<li>Activiti</li>
+<li>自研工作流：https://gitee.com/mldong/mldong</li>
+</ul>
+<h3 id="7">7.规则引擎</h3>
+<ul>
+<li>Ilog JRules</li>
+<li>Jess</li>
+<li>Visual Rules</li>
+<li>URule Pro</li>
+<li>Drools</li>
+<li>EasyRules</li>
+</ul>
+<h3 id="8">8.用户权限</h3>
+<ul>
+<li>shiro 简单的权限管理框架</li>
+<li>cas 开源的SOA</li>
+</ul>
+<h3 id="9">9.运维监控</h3>
+<ul>
+<li>siger 系统内存、cup、磁盘监控框架</li>
+<li>Arthas Arthas（阿尔萨斯）是阿里巴巴开源的 Java 监控与诊断工具</li>
+<li>Prometheus 开源的系统监控和报警的工具</li>
+<li>CAT 大众点评的实时监控系统</li>
+</ul>
+<h3 id="10">10.日志</h3>
+<ul>
+<li>Log4j</li>
+<li>Log4j2</li>
+<li>Logback</li>
+<li>commons-logging</li>
+<li>slf4j</li>
+</ul>
+<h3 id="11_1">11.项目管理</h3>
+<ul>
+<li>swagger restFull风格接口管理框架</li>
+<li>Git</li>
+<li>Svn</li>
+<li>ant 项目管理类框架，流程式管理，比较难管理，很古老的东西</li>
+<li>maven 项目管理类框架，声明式管理，是目前Java最流行的管理工具</li>
+</ul>
+<h3 id="12_1">12.数据编码&amp;解码（序列化）</h3>
+<ul>
+<li>JSON 包括json-jdk、fastJson、gson、jackson</li>
+<li>XML 包括 DOM、SAX、JDOM、DOM4J、XStream</li>
+<li>二进制 JAVA-serializable、FST、kryo、hessian</li>
+<li>Tika apache顶级项目，数据类解析。</li>
+</ul>
+<h3 id="13">13.网络通信</h3>
+<ul>
+<li>WebService 包括axis2、cxf等</li>
+<li>Jersey 专业的restFull风格的接口框架（不推荐使用）</li>
+<li>httpClient 是Apache Jakarta Common 下的子项目，支持 HTTP 协议的客户端编程工具包</li>
+<li>jsoup 是一款Java 的HTML解析器，可直接解析某个URL地址、HTML文本内容。</li>
+<li>nekohtml 功能与jsoup类型。</li>
+<li>okhttp/okio 一个处理网络请求的开源项目，是安卓端最火热的轻量级框架</li>
+<li>webSocket 是HTML5开始提供的一种浏览器与服务器间长连接双向实时通信。包括jdk、spring boot实现、GoEasy、Pushlets、Pushlet等</li>
+<li>邮件 常见的邮件库是jee自带的接口功能简单，比较好的有Apache email，已经spring 的 JavaMailSender。</li>
+<li>Netty。 基于Java NIO的高性能网络框架</li>
+</ul>
+<h3 id="14_1">14.定时任务</h3>
+<ul>
+<li>Quartz OpenSymphony的开源定时任务框架。</li>
+<li>XXL-JOB，国产轻量级分布式任务调度框架，国内用户较多，可商用。</li>
+<li>spring 的定时任务</li>
+<li>JDK 原生定时任务</li>
+<li>saturn 唯评会开源的任务调度框架</li>
+</ul>
+<h3 id="15">15.基础工具类框架</h3>
+<h4 id="151apache-commons">15.1.Apache Commons</h4>
+<p>包含了很多开源的工具，用于解决平时编程经常会遇到的问题，减少重复劳动</p>
+<ul>
+<li>BeanUtils 提供对弈Javabean进行各种操作，克隆对象属性等等</li>
+<li>codec 处理城建的编码方法的工具包，例如 DES，SHA1，MD5，Base6等</li>
+<li>collections java集合操作</li>
+<li>configuration java应用长须的配置管理库</li>
+<li>io io工具的封装</li>
+<li>lang java进本对象方法的工具包，比如StringUtils，ArrayUtils等</li>
+<li>logging java日志统一接口</li>
+<li>net 提供了客户端与服务端的数据校验框架</li>
+<li>fileupload 文件上传下载框架</li>
+</ul>
+<h4 id="152">15.2.应用类</h4>
+<ul>
+<li>jfreeChart 开源的报表框架</li>
+<li>excel 创建的框架有 poi， jxl， easyExcel等</li>
+<li>pdf 比较主流的Apache PDFBox、poi、jacob、jodconverter、iText 等工具。 <a href="https://mp.weixin.qq.com/s/TvU0Ny64NvmJL4-GKSaPpA">PDF 添加水印有哪些方案</a></li>
+<li>二维码 包括BarCode4j、SwetakeQRCode、zxing等</li>
+<li>pinyin4j 中文转拼音技术， pinyin4j，国产中文转拼音框架，简单使用还好，对多音字处理的不好</li>
+<li>图片处理 包括JDK，Thumbnailator ，ImageMagick</li>
+<li>数学公式&amp;表达式解析 Jep， Fast EL， jeval， 5.ik-expression(国产)， ExpressionJ， 7.expression-analyzer(国产)， BeanShell， Spads(国产)</li>
+</ul>
+<h4 id="153">15.3.其他</h4>
+<ul>
+<li>guava 谷歌开源的集合类框架，guava内置了缓存相关的技术</li>
+<li>Disruptor 并发编程框架，性能非常高。是LMAX(一种新型零售金融交易平台)的业务逻辑处理器的核心</li>
+<li>字节码加强 ASM、Javassist、cglib(基于字节码的动态代理工具类)</li>
+<li>lombok 简化代码开发内容。</li>
+</ul>
+<h4 id="154">15.4.对象转换</h4>
+<ul>
+<li>简单场景推荐：Spring的BeanUtils。</li>
+<li>复杂场景推荐：MapStruct。教程：https://mp.weixin.qq.com/s/gD21wceOWJvkiFshB8NweA</li>
+<li>不推荐：Apache commons的BeanUtils。bug较多，使用比较繁琐。</li>
+</ul>
+<h3 id="16_1">16.文件服务器</h3>
+<ul>
+<li>fastDFS 分布式的文件管理系统，用于存储较小，数量大的文件。</li>
+</ul>
+<h3 id="17">17.测试</h3>
+<ul>
+<li>JHM：基准测试，基于注解编写压测规则。</li>
+<li>Jmeter：是一款纯java编写负载功能测试和性能测试开源工具软件</li>
+<li>contiperf：是一个轻量级的测试工具，基于JUnit 4 开发，可用于效率测试等</li>
+<li>junit：最常用的单元测试工具</li>
+</ul>
+<h3 id="18">18.消息队列</h3>
+<ul>
+<li>ActiveMQ</li>
+<li>kafka</li>
+<li>rabbitMQ</li>
+<li>rocketMQ 阿里巴巴开源项目，贡献给Apache，推荐使用</li>
+</ul>
+<h3 id="19rpc">19.RPC服务</h3>
+<p>其实rpc是个广义定义。很多协议都算是RPC</p>
+<ul>
+<li>dubbo 阿里巴巴开源的RPC框架</li>
+<li>thrift Apache开源跨语言的RPC框架</li>
+<li>gRPC 一个高性能、开源和通用的 RPC 框架，目前提供 C、Java 和 Go 语言版本</li>
+</ul>
+<h3 id="20">20.服务发现与注册中心</h3>
+<ul>
+<li>zookeeper 开放源码的分布式应用程序协调服务</li>
+<li>curator zookeeper的开源客户端框架，提供分布式锁、主从选举等功能</li>
+<li>Eureka(尤里卡)，consul，Apollo(阿波罗)，nacos</li>
+</ul>
+<h3 id="21-gateway">21.网关 gateway</h3>
+<p>主要是私有云方案</p>
+<ul>
+<li>Kong</li>
+<li>Netflix Zuul</li>
+<li>orange</li>
+</ul>
+<h2 id="_8">国产开源项目</h2>
+<h3 id="_9">国内开源</h3>
+<ul>
+<li>阿里：Alibaba主推的开源项目，部分已经提供了商业化软件。<a href="https://github.com/alibaba">https://github.com/alibaba</a></li>
+<li>Druid：阿里巴巴数据库事业部出品，为监控而生的数据库连接池。</li>
+<li>Fastjson：JSON parser/generator for Java</li>
+<li>canal：阿里巴巴mysql数据库binlog的增量订阅&amp;消费组件。</li>
+<li>Sentinel：轻量级强大的流量控制组件，可实现微服务的可靠性和监控</li>
+<li>nacos： 一个更易于构建云原生应用的动态服务发现、配置管理和服务管理平台</li>
+<li>Dubbo：高性能Java RPC框架。目前已经贡献给Apache进行孵化</li>
+<li>Rocketmq： 目前主流的mq</li>
+<li>Arthas：Java诊断利器Arthas</li>
+<li>P3C：阿里巴巴Java编码指南pmd实现和IDE插件</li>
+<li>Chat2DB：开源免费的多数据库客户端工具</li>
+<li>SREWorks：云原生数智运维平台</li>
+<li>蚂蚁金服。</li>
+<li>SOFAStack。金融级云原生架构。<a href="https://github.com/sofastack">https://github.com/sofastack</a></li>
+<li>OceanBase。开源分布式数据库。<a href="https://github.com/oceanbase">https://github.com/oceanbase</a></li>
+<li>seata。分布式事务解决方案。<a href="https://github.com/seata">https://github.com/seata</a></li>
+<li>腾讯。侧重移动端。</li>
+<li>MMKV：mmap实现的kv数据库<a href="https://github.com/Tencent/MMKV">https://github.com/Tencent/MMKV</a></li>
+<li>APIJSON：基于api的orm框架<a href="https://github.com/Tencent/APIJSON">https://github.com/Tencent/APIJSON</a></li>
+<li>北极星：注册中心，支持多语言、多框架的云原生服务发现和治理中心。
+    &gt; - 官网:<a href="https://github.com/polarismesh/polaris">https://github.com/polarismesh/polaris</a>
+    &gt; - 文档:<a href="https://www.bookstack.cn/books/polarismesh-1.11-zh">https://www.bookstack.cn/books/polarismesh-1.11-zh</a></li>
+<li>蓝鲸智云:是一套用于构建企业研发运营一体化体系的PaaS<a href="https://gitee.com/Tencent-BlueKing">https://gitee.com/Tencent-BlueKing</a></li>
+<li>CodeDog：代码扫描</li>
+<li>搜狗：<a href="https://github.com/sogou">https://github.com/sogou</a></li>
+<li>Workflow：搜狗公司C++服务器引擎，编程范式</li>
+<li>SRPC：企业级RPC系统，目前每天承载上百亿的请求量</li>
+<li>京东：<a href="https://gitee.com/jd-platform-opensource">https://gitee.com/jd-platform-opensource</a></li>
+<li>asyncTool。并发编排工具。</li>
+<li>hotkey。热数据探测与通知。使用教程：https://juejin.cn/post/7427778132609024041</li>
+<li>Jlog。海量日志（秒级GB级）的搜集、传输、存储而设计的全套方案</li>
+<li>微服务前端。<a href="https://github.com/micro-zoe">https://github.com/micro-zoe</a></li>
+<li>sql-analysis。SQL分析组件。<a href="https://gitee.com/JD-opensource/sql-analysis">https://gitee.com/JD-opensource/sql-analysis</a></li>
+<li>美团： <a href="https://github.com/Meituan-Dianping">https://github.com/Meituan-Dianping</a></li>
+<li>Leaf。分布式id框架。支持Snowflake、号段模式等方式</li>
+<li>CAT。是基于 Java 开发的实时应用监控平台，为美团点评提供了全面的实时监控告警服务</li>
+<li>百度：<a href="https://github.com/baidu">https://github.com/baidu</a></li>
+<li>amis。前端设计器。</li>
+<li>brpc:<a href="https://github.com/brpc">https://github.com/brpc</a></li>
+<li>Apollo:<a href="https://github.com/ApolloAuto">https://github.com/ApolloAuto</a></li>
+<li>echarts team:<a href="https://github.com/ecomfe">https://github.com/ecomfe</a></li>
+<li>anji-plus。安吉佳佳公司开源产品，主要是低代码和大数据。<a href="https://gitee.com/anji-plus">https://gitee.com/anji-plus</a></li>
+<li>JVS。Java后端快速框架。<a href="https://gitee.com/software-minister">https://gitee.com/software-minister</a></li>
+<li>xxl。【个人开发者】地址：<a href="https://github.com/xuxueli">https://github.com/xuxueli</a></li>
+<li>XXL-JOB。著名的定时任务框架</li>
+<li>RuoYi。【个人开发者】地址：<a href="https://github.com/yangzongzhuan">https://github.com/yangzongzhuan</a></li>
+<li>RuoYi。通用型后台管理系统</li>
+<li>susantyp。【个人开发者】地址：<a href="https://gitee.com/susantyp">https://gitee.com/susantyp</a></li>
+<li>Remote Connection。网页版的Xshell，支持SFTP和FTP两种登录方式</li>
+<li>easy-jenkins。对vue和jar的部署工具，操作简单，实行一键部署，内部结构采用流水线形式架构。</li>
+<li>freakchick。【个人开发者】<a href="https://github.com/freakchick">https://github.com/freakchick</a></li>
+<li>DBApi。是面向数仓开发人员的低代码工具，只需编写sql，配置好参数，就可以自动生成http接口。帮助程序员快速的开发后端数据接口，尤其适用于BI报表、数据可视化大屏的后端接口开发。</li>
+<li>kafkaUI-lite。好用的kafka ui界面客户端工具，可以在生产消息、消费消息、管理topic、管理group;可以支持管理多个kafka集群。同时支持zk和redis的操作</li>
+<li>oldratlee。【个人开发者】dubbo核心开发者之一<a href="https://github.com/oldratlee">https://github.com/oldratlee</a></li>
+<li>useful-scripts。平时有用的手动操作做成脚本，以便捷地使用，让开发的日常生活更轻松些</li>
+<li>software-practice-thoughts。软件实践文集</li>
+</ul>
+<h3 id="_10">阿里开源</h3>
+<p>阿里为国内Java开发者提供了"开箱即用"的高质量工具，更通过输出方法论（如中台架构、云原生实践）重塑了技术体系。 这种"从业务中来，到开源中去"的路径，使得国内Java技术栈在分布式、高并发等领域达到国际领先水平。</p>
+<p><a href="/article/9.%E5%BC%80%E6%BA%90/file/kaiyuan/%E9%98%BF%E9%87%8C%E9%83%A8%E5%88%86%E9%9B%86%E5%9B%A2%E5%86%85%E9%83%A8%E4%B8%AD%E9%97%B4%E4%BB%B6%E7%AE%80%E4%BB%8B.html">阿里部分集团内部中间件简介</a></p>
+<h3 id="_11">基础工具</h3>
+<ul>
+<li>Hutool是一个Java工具包，也只是一个工具包，它帮助我们简化每一行代码，减少每一个方法，让Java语言也可以"甜甜的"。它最初是作者项目中"util"包的一个整理，后来慢慢积累并加入更多非业务相关功能，并广泛学习其它开源项目精髓，经过自己整理修改，最终形成丰富的开源工具集 <a href="https://gitee.com/loolly/hutool">https://gitee.com/loolly/hutool</a></li>
+<li>Xxl-job。一个轻量级分布式任务调度平台，其核心设计目标是开发迅速、学习简单、轻量级、易扩展。现已开放源代码并接入多家公司线上产品线，开箱即用。 <a href="http://www.xuxueli.com/xxl-job/#/">http://www.xuxueli.com/xxl-job/#/</a></li>
+<li>spring-boot-mail。邮件发送服务，文本，附件，模板，队列，多线程，定时任务实现多种功能。 <a href="https://gitee.com/52itstyle/spring-boot-mail">https://gitee.com/52itstyle/spring-boot-mail</a></li>
+<li>spring-boot-quartz。基于spring-boot+quartz的CRUD任务管理系统 。 <a href="https://gitee.com/52itstyle/spring-boot-quartz">https://gitee.com/52itstyle/spring-boot-quartz</a></li>
+<li>x-patrol。Github leaked patrol为一款github泄露巡航工具。<a href="https://github.com/MiSecurity/x-patrol">https://github.com/MiSecurity/x-patrol</a></li>
+<li>在线打车：<a href="https://github.com/OiPunk/OnlineTaxi">https://github.com/OiPunk/OnlineTaxi</a></li>
+<li>Spring-boot-pay。支付服务：支付宝、微信、银联详细代码案例。十分钟让你快速搭建一个支付服务，内附各种教程。 <a href="https://gitee.com/52itstyle/spring-boot-pay">https://gitee.com/52itstyle/spring-boot-pay</a></li>
+<li>spider-flow。平台以流程图的方式定义爬虫,是一个高度灵活可配置的爬虫平台。<a href="https://gitee.com/ssssssss-team/spider-flow">https://gitee.com/ssssssss-team/spider-flow</a></li>
+<li>DBAPI。是一个面向数仓开发人员的低代码工具，只需在页面上编写sql，并配置好参数，就可以自动生成http接口 <a href="https://www.51dbapi.com">https://www.51dbapi.com/</a></li>
+<li>分布式文件系统。集成了Fastdfs而已。项目地址：<a href="https://gitee.com/52itstyle/spring-boot-fastdfs">https://gitee.com/52itstyle/spring-boot-fastdfs</a></li>
+<li>minio-upload。使用vue3 elementplus minio springboot 实现大文件的分片上传、断点续传、秒传的功能demo。<a href="https://gitee.com/Gary2016/minio-upload">https://gitee.com/Gary2016/minio-upload</a></li>
+<li>Plumelog。无代码入侵的分布式日志系统，基于log4j、log4j2、logback搜集日志，设置链路ID，方便查询关联日志。 <a href="https://gitee.com/plumeorg/plumelog">https://gitee.com/plumeorg/plumelog</a></li>
+<li>spring-file-storage。通过简单的方式将文件存储到各种公有云、FTP、本地等操作。<a href="https://gitee.com/XYW1171736840/spring-file-storage">https://gitee.com/XYW1171736840/spring-file-storage</a></li>
+<li>db-api。零代码，通过SQL生成http api。<a href="https://gitee.com/freakchicken/db-api">https://gitee.com/freakchicken/db-api</a></li>
+<li>TrWebOCR。开源的离线OCR。<a href="https://gitee.com/alisen39/TrWebOCR">https://gitee.com/alisen39/TrWebOCR</a></li>
+<li>tianai-captcha。图形验证码。<a href="https://gitee.com/tianai/tianai-captcha">https://gitee.com/tianai/tianai-captcha</a></li>
+<li>bruce/flowable。基于flowable和bpmn.js封装的工作流引擎。<a href="https://gitee.com/lwj/flow">https://gitee.com/lwj/flow</a></li>
+<li>it-tools，前端项目，各种在线小工具，非常好用。<a href="https://github.com/CorentinTh/it-tools">https://github.com/CorentinTh/it-tools</a></li>
+</ul>
+<h3 id="_12">脚手架</h3>
+<ul>
+<li>智慧云智能教育平台。基于 SpringBoot + Mybatis + Shiro + mysql + redis构建的智慧云智能教育平台。 <a href="https://gitee.com/zhuimengshaonian/wisdom-education">https://gitee.com/zhuimengshaonian/wisdom-education</a></li>
+<li>Cloud-Platform：<a href="https://gitee.com/geek_qi/cloud-platform">https://gitee.com/geek_qi/cloud-platform</a></li>
+<li>SpringBlade 微服务开发平台。<a href="https://gitee.com/smallc/SpringBlade">https://gitee.com/smallc/SpringBlade</a></li>
+</ul>
+<h3 id="_13">后端管理</h3>
+<ul>
+<li>Ruoyi：基于SpringBoot2.0的权限管理系统 易读易懂、界面简洁美观。 核心技术采用Spring、MyBatis、Shiro没有任何其它重度依赖。 <a href="https://gitee.com/y_project/RuoYi">https://gitee.com/y_project/RuoYi</a></li>
+<li>SmartAdmin。SmartAdmin由河南·洛阳1024创新实验室团队研发的一套互联网企业级的通用型中后台解决方案！ <a href="https://gitee.com/lab1024/smart-admin">https://gitee.com/lab1024/smart-admin</a></li>
+<li>DataV。前端组件，Vue 大屏数据展示组件库。<a href="http://datav.jiaminghi.com/">http://datav.jiaminghi.com/</a></li>
+</ul>
+<h3 id="erp">ERP</h3>
+<ul>
+<li>管伊佳ERP（曾用名：华夏ERP，英文名：jshERP）是一款在国内广受欢迎的开源免费ERP系统。它深度整合了进销存、财务、生产等核心业务流程，为中小企业提供了一套完整、高效的管理解决方案。 <a href="https://gitee.com/jishenghua/JSH_ERP">https://gitee.com/jishenghua/JSH_ERP</a></li>
+</ul>
+<h3 id="_14">商城</h3>
+<p>当前的商城都是单商户版本的，适合小个体商使用。</p>
+<ul>
+<li>CRMEB。CRMEB 开源商城系统Java版基于Java+Vue+Uni-app开发，在微信公众号、小程序、H5移动端都能使用，代码全开源无加密， 独立部署，二开很方便，还支持免费商用，能满足企业新零售、分销推广、拼团、砍价、秒杀等多种经营需求，自用、做二开项目都很合适。 <a href="https://gitee.com/ZhongBangKeJi/crmeb_java">https://gitee.com/ZhongBangKeJi/crmeb_java</a></li>
+<li>Mall。mall项目是一套电商系统，包括前台商城系统及后台管理系统，基于SpringBoot+MyBatis实现。 <a href="https://github.com/macrozheng/mall">https://github.com/macrozheng/mall</a></li>
+<li>聚惠星商城。基于 微信小程序 + springboot + vue 技术构建 ，支持单店铺，多店铺入驻的商城平台。项目包含微信小程序，管理后台。基于java后台语言，已功能闭环，且达到商用标准的一套项目体系。 <a href="https://gitee.com/qiguliuxing/dts-shop">https://gitee.com/qiguliuxing/dts-shop</a></li>
+<li>Miaosha 。秒杀系统设计与实现.互联网工程师进阶与分析 <a href="https://github.com/qiurunze123/miaosha">https://github.com/qiurunze123/miaosha</a></li>
+<li>spring-boot-seckill 。从0到1构建分布式秒杀系统，脱离案例讲架构都是耍流氓，码云GVP项目。这个是自5月以来最上心的一个项目，尽管只是一个案例，但是从中也学到了不少知识。 项目地址：<a href="https://gitee.com/52itstyle/spring-boot-seckill">https://gitee.com/52itstyle/spring-boot-seckill</a></li>
+<li>分布式电商项目。<a href="https://github.com/SiGuiyang/spring-cloud-shop">https://github.com/SiGuiyang/spring-cloud-shop</a></li>
+</ul>
+<h3 id="oa">OA</h3>
+<ul>
+<li>企业OA。易上手的企业管理快速开发平台，持续研发14年，基于JAVA开发，spring boot框架。 <a href="https://gitee.com/bestfeng/yimioa.git">https://gitee.com/bestfeng/yimioa.git</a></li>
+<li>oasys。oasys是一个OA办公自动化系统，使用Maven进行项目管理，基于springboot框架开发的项目，mysql底层数据库，前端采用freemarker模板引擎，Bootstrap作为前端UI框架，集成了jpa、mybatis等框架。作为初学springboot的同学是一个很不错的项目，如果想在此基础上面进行OA的增强，也是一个不错的方案 <a href="https://gitee.com/aaluoxiang/oa_system">https://gitee.com/aaluoxiang/oa_system</a></li>
+</ul>
+<h3 id="_15">社区</h3>
+<ul>
+<li>Symphony。一款用 Java 实现的现代化社区（论坛/BBS/社交网络/博客）平台。 <a href="https://github.com/b3log/symphony">https://github.com/b3log/symphony</a></li>
+<li>高仿微信 iOS 版：Github 地址：https://github.com/nacker/LZEasemob3。 Android 版：Github 地址：<a href="https://github.com/GitLqr/LQRWeChat">https://github.com/GitLqr/LQRWeChat</a></li>
+<li>高仿微博 iOS 版：Github 地址：https://github.com/sam408130/DSLolita Android:Github 地址：<a href="https://github.com/wenmingvs/WeiBo">https://github.com/wenmingvs/WeiBo</a></li>
+<li>轻松阅读 。简单的移动端与pc端的项目 <a href="https://github.com/Zealon159/light-reading-cloud">https://github.com/Zealon159/light-reading-cloud</a></li>
+<li>NiterForum。可以说 NiterForum 提供了一个论坛所能提供的所有功能，功能特性覆盖的非常全面 Github 地址：<a href="https://github.com/yourkevin/NiterForum">https://github.com/yourkevin/NiterForum</a></li>
+<li>码问社区。Github 地址：<a href="https://github.com/codedrinker/community">https://github.com/codedrinker/community</a></li>
+<li>朋也社区 。采用主流的 Java Web 开发框架（SpringBoot）进行开发。个人觉得朋也社区最大的亮点是在设计层面上支持高度的可定制化。 Github 地址：<a href="https://github.com/tomoya92/pybbs">https://github.com/tomoya92/pybbs</a></li>
+<li>妖气山视频管理系统。第一款面向大众的java版的视频管理系统。 <a href="https://gitee.com/javaex/yaoqishan">https://gitee.com/javaex/yaoqishan</a></li>
+<li>讯飞语音。讯飞语音JavaWeb语音合成解决方案。 项目地址：<a href="https://gitee.com/52itstyle/xufei_msc">https://gitee.com/52itstyle/xufei_msc</a></li>
+<li>小说精品屋。小说精品屋-plus是在小说精品屋的基础上，去除了漫画和弹幕模块，专注于小说，是一个多端（PC、WAP）阅读、功能完善的原创文学CMS系统，由前台门户系统、作家后台管理系统、平台后台管理系统、爬虫管理系统等多个子系统构成，支持会员充值、订阅模式、新闻发布和实时统计报表等功能 官网：<a href="https://xiongxyang.gitee.io/home/">https://xiongxyang.gitee.io/home/</a></li>
+<li>高仿 youtube <a href="https://github.com/aslanyanhaik/youtube-iOS">https://github.com/aslanyanhaik/youtube-iOS</a> <a href="https://github.com/TeamNewPipe/NewPipe">https://github.com/TeamNewPipe/NewPipe</a></li>
+<li>音乐播放器 <a href="https://github.com/QuintGao/GKAudioPlayerDemo">https://github.com/QuintGao/GKAudioPlayerDemo</a> <a href="https://github.com/aa112901/remusic">https://github.com/aa112901/remusic</a></li>
+<li>高仿Bilibili iOS 版：Github 地址：https://github.com/MichaelHuyp/Bilibili_Wuxianda Android:Github 地址：https://github.com/HotBitmapGG/bilibili-android-client</li>
+<li>铭飞/MCMS。<a href="https://gitee.com/mingSoft/MCMS">https://gitee.com/mingSoft/MCMS</a></li>
+</ul>
+<h3 id="_16">文档</h3>
+<ul>
+<li>Mindoc：MinDoc 是一款针对IT团队开发的简单好用的文档管理系统。开箱即用。 <a href="https://github.com/lifei6671/mindoc">https://github.com/lifei6671/mindoc</a></li>
+<li>wps-view-java。wps在线编辑、预览后台服务 <a href="https://gitee.com/mose-x/wps-view-java">https://gitee.com/mose-x/wps-view-java</a></li>
+<li>在线文档管理系统。spring-boot-doc是一款针对IT团队开发的简单好用的文档管理系统。 项目地址：<a href="https://gitee.com/52itstyle/spring-boot-doc">https://gitee.com/52itstyle/spring-boot-doc</a></li>
+<li>tamguo。探果网（简称tamguo）是基于java开发的在线题库系统。包括书籍、试题、会员、后台管理等 <a href="https://gitee.com/smiletocandy/tamguo">https://gitee.com/smiletocandy/tamguo</a></li>
+<li>Luckysheet。Luckysheet，一款纯前端类似excel的在线表格，功能强大、配置简单、完全开源。 <a href="https://github.com/mengshukeji/Luckysheet">https://github.com/mengshukeji/Luckysheet</a></li>
+<li>kkFileView。文件文档在线预览解决方案。<a href="https://kkfileview.keking.cn/zh-cn/index.html">https://kkfileview.keking.cn/zh-cn/index.html</a></li>
+</ul>
+<h3 id="_17">网盘</h3>
+<ul>
+<li>Nextcloud。NextCloud以它的高安全性和法规遵从性作为它的一个独特的推崇的卖点，可以在浏览器中使用，也可以安装客户端，支持 Win、Mac、Android、iOS、Linux 全平台，且免费开源。 官网：https://github.com/nextcloud</li>
+<li>ownCloud。ownCloud是一个开源免费专业的私有云存储项目，它能帮你快速在个人电脑或服务器上架设一套专属的私有云文件同步网盘。 官网：https://github.com/owncloud</li>
+<li>DzzOffice。Dzzoffice是一套开源办公套件，适用于企业、团队搭建自己的，类似Google企业应用套件、微软Office365的企业协同办公平台。 官网：https://github.com/zyx0814/dzzoffice</li>
+<li>Cloudreve。支持本机、从机、七牛、阿里云 OSS、腾讯云 COS、又拍云、OneDrive (包括世纪互联版) 作为存储端。 官网：https://github.com/cloudreve/Cloudreve</li>
+<li>kiftd。一款便捷、开源、功能完善的个人&amp;团队&amp;小型团队网盘服务器系统。 官网：https://github.com/KOHGYLW/kiftd-source</li>
+<li>蓝眼云盘。蓝眼云盘是蓝眼开源系列代表作品之一，致力于打造精致，优雅，简约的云盘 官网：https://github.com/eyebluecn/tank</li>
+<li>Seafile。Seafile是一款强大优秀的云同步软件，拥有跨平台文件同步、移动端文件访问、挂载盘、文件共享和权限控制、文件锁定、文件版本管理和资料库镜像、在线编辑和协同编辑、审计日志等功能。 官网：https://github.com/haiwen/seafile</li>
+<li>qiwen-file。网盘。<a href="https://gitee.com/qiwen-cloud/qiwen-file">https://gitee.com/qiwen-cloud/qiwen-file</a></li>
+</ul>
+<h3 id="_18">低代码</h3>
+<ul>
+<li>smardaten无代码平台，有社区版，没有源码。<a href="https://s3.smardaten.com">https://s3.smardaten.com</a></li>
+</ul>
+<h3 id="_19">聊天</h3>
+<ul>
+<li>盒子IM聊天:<a href="https://gitee.com/bluexsx/box-im">https://gitee.com/bluexsx/box-im</a></li>
+</ul>
+<h3 id="_20">安全</h3>
+<ul>
+<li>雷池-SafeLine<a href="https://waf-ce.chaitin.cn/">https://waf-ce.chaitin.cn/</a></li>
+</ul>
+<h3 id="_21">财务</h3>
+<ul>
+<li>Invoify:10分钟部署、秒发邮件、支持多币种，独立开发者必备发票系统！<a href="http://github.com/al1abb/invoify">http://github.com/al1abb/invoify</a></li>
+</ul>
+<h3 id="_22">娱乐</h3>
+<ol>
+<li>一款专门揭露屎山代码的质量分析工具。<a href="https://github.com/Done-0/fuck-u-code">https://github.com/Done-0/fuck-u-code</a></li>
+</ol>
+<h2 id="_23">开源盈利模式</h2>
+<p><a href="https://blog.csdn.net/m0_46163918/article/details/127570388">全球 22 种开源商业收入模式</a></p>
+<p>国内的情况比较特殊，懂得都懂，所以传统的开源盈利模式在中国是行不通的，尤其是个人开源项目想要盈利更是难上加难。</p>
+<p>常见方式如下：</p>
+<ol>
+<li>项目中存在一些问题。比如删除了部分代码，然后再让你购买，才发完整的源码。</li>
+<li>项目开源一部分，或者给出一个体验版本，如果要获取完整的源码，就要付费</li>
+<li>项目使用起来非常复杂，官方文档提供不全。需要付费协助处理</li>
+</ol>
+<h2 id="_24">开源指南</h2>
+<ul>
+<li>开源指北： <a href="https://gitee.com/gitee-community/opensource-guide">https://gitee.com/gitee-community/opensource-guide</a></li>
+<li>开源治理：<a href="https://gitee.com/OSCYuanChuangHui/2018_lecturer_ppt/tree/master/2019.12.15%20深圳年终盛典/开源治理">https://gitee.com/OSCYuanChuangHui/2018_lecturer_ppt/tree/master/2019.12.15%20深圳年终盛典/开源治理</a></li>
+<li>内源：<a href="https://help.gitee.com/enterprise/inner-source">https://help.gitee.com/enterprise/inner-source</a></li>
+</ul>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/9.%E5%BC%80%E6%BA%90/0.%E5%BC%80%E6%BA%90.html">https://lucksnow1989.github.io/article/9.开源/0.开源.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_25">资源文件</h2>
+<h3 id="_26">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/开源_9082.png" /></li>
+</ul>
+<h3 id="_27">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_28">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/7.数据库/">返回分类</a></li>
+</ul>
+<h2 id="_29">标签</h2>
+<p><code>7.数据库</code> <code>开源</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

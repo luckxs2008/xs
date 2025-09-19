@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.JUC之四-Atomic - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">6.JUC之四-Atomic</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-18 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 7.数据库
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="6juc-atomic">6.JUC之四-Atomic</h1>
+<h1 id="6juc-atomic_1">6.JUC之四-Atomic</h1>
+<h2 id="1atomic">1.Atomic包</h2>
+<p>比如AtomicLongArray等数组的原子性类，也是很好用的。</p>
+<p><img alt="image" src="assets/images/6.JUC之四-Atomic_5605.png" /></p>
+<h2 id="2atomicinteger">2.AtomicInteger</h2>
+<p>实现方案：CAS算法，以AtomicInteger为例子，在调用incrementAndGet方法的时候调用下面的方法</p>
+<ul>
+<li>JDK 8实现方案： <img alt="image" src="assets/images/6.JUC之四-Atomic_5050.png" /></li>
+</ul>
+<p>其中unsafe类是sun.misc包下的类（JDK不提供源码），这个就是CAS算法的实现</p>
+<p><img alt="image" src="assets/images/6.JUC之四-Atomic_5543.png" /></p>
+<p>getIntVolatile和compareAndSwapInt都是底层实现的。</p>
+<p><img alt="image" src="assets/images/6.JUC之四-Atomic_1277.png" /></p>
+<ul>
+<li>JDK1.7及以下实现方案：</li>
+</ul>
+<p><img alt="image" src="assets/images/6.JUC之四-Atomic_1869.png" /></p>
+<p>以前是采用代码级别的cas实现。到1.8后采用完全的native方式。</p>
+<p>其实看到这里就不难理解了，count定义在主内存中，当我们使用多线程操作的时候，我们操作的是count变量的副本。</p>
+<p>当我们执行修改的时候，getAndAddInt方法会拿着副本中的变量与主线程中的变量对比，当值一致的时候，采取执行修改操作（注意这里是循环操作）</p>
+<h2 id="3longadder">3.LongAdder</h2>
+<p>原理解析：<a href="https://segmentfault.com/a/1190000015865714">https://segmentfault.com/a/1190000015865714</a></p>
+<p>AtomicLong，基于cas实现对一个值的修改，但是在并发大的时候，内部的自旋非常多，导致效率降低。</p>
+<p>实现原理：</p>
+<p>LongAdder，将每个线程的并发操作分别记录到一个数组call[]，就是将一个热操作，分成了多个简单操作。 之后对每个call进行操作，操作的时候再使用cas，最大程度的降低高并发时自旋导致的性能问题。 可能会动态地增加这组变量的数量。"sum"方法（等效于longValue方法）返回这组变量的"和"值。 同时call内部使用了伪共享解决方案，最大程度提高了执行的效率。</p>
+<p>JDK1.8新增的类，相比使用CAS算法(循环调用底层去判断是否都修改数据)的Atomic类，性能更高，但是数值的精确度会比较低， 不是有对数值精度要求高的情况。比如LongAdder、DoubleAdder等。这几个类更加适合使用在高并发的场景中，性能会更高。</p>
+<p>当我们的场景是为了统计技术，而不是为了更细粒度的同步控制时，并且是在多线程更新的场景时，LongAdder类比AtomicLong更好用。 在小并发的环境下，论更新的效率，两者都差不多。但是高并发的场景下，LongAdder有着明显更高的吞吐量，但是有着更高的空间复杂度。</p>
+<p>LongAdder减少冲突的方法以及在求和场景下比AtomicLong更高效的原因</p>
+<p>首先和AtomicLong一样，都会先采用cas方式更新值</p>
+<p>在初次cas方式失败的情况下(通常证明多个线程同时想更新这个值)，尝试将这个值分隔成多个cell（sum的时候求和就行）， 让这些竞争的线程只管更新自己所属的cell（因为在rehash之前，每个线程中存储的hashcode不会变，所以每次都应该会找到同一个cell）， 这样就将竞争压力分散了</p>
+<p>LongAdder适合的场景是统计求和计数的场景，而且LongAdder基本只提供了add方法， 而AtomicLong还具有cas方法(要使用cas，在不直接使用unsafe之外只能借助AtomicXXX了)</p>
+<h2 id="3atomicreferenceatomicintegerfieldupdater">3.AtomicReference和AtomicIntegerFieldUpdater</h2>
+<p>AtomicReference类中初始化的值，是使用volatile修饰的变量。简单的保证了数值的可见性。底层任然调用的是CAS算法。 相比普通的Atomic类，性能上没有什么变化。</p>
+<p>只是为pojo提供了一个可扩展的类。为自定义的对象提供一个将其修饰为原子性的方式。（实际场景使用较少）</p>
+<pre class="codehilite"><code>// 构造函数
+java.util.concurrent.atomic.AtomicReference.AtomicReference(V initialValue)
+
+// 返回当前的引用
+V java.util.concurrent.atomic.AtomicReference.get() 
+
+// 如果当前值与给定的expect相等，（注意是引用相等而不是equals()相等），更新为指定的update值。
+boolean java.util.concurrent.atomic.AtomicReference.compareAndSet(V expect, V update)
+
+// 原子地设为给定值并返回旧值。
+V java.util.concurrent.atomic.AtomicReference.getAndSet(V newValue)
+
+// 注意此方法不是原子的。不明白为什么要提供这个方法，很容易误用。
+void java.util.concurrent.atomic.AtomicReference.set(V newValue)
+</code></pre>
+
+<p>AtomicIntegerFieldUpdater类与AtomicReference类型，他能指定对象中某个field进行原子性修改。 但是要求这个field必须使用volatile修饰的，而且必须使用public修改。</p>
+<p><img alt="image" src="assets/images/6.JUC之四-Atomic_961.png" /></p>
+<h2 id="4atomicstampedreference">4.AtomicStampedReference</h2>
+<p>带有戳的AtomicReference，每次修改数值的时候，戳也可以进行修改。类似于数据库操作中的乐观锁。这样就避免了CAS算法的ABA问题。</p>
+<p><img alt="image" src="assets/images/6.JUC之四-Atomic_9518.png" /></p>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/3.%E5%A4%9A%E7%BA%BF%E7%A8%8B&amp;%E9%AB%98%E5%B9%B6%E5%8F%91/6.JUC%E4%B9%8B%E5%9B%9B-Atomic.html">https://lucksnow1989.github.io/article/3.多线程&amp;高并发/6.JUC之四-Atomic.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_1">资源文件</h2>
+<h3 id="_2">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/6.JUC之四-Atomic_5605.png" /></li>
+<li><img alt="图片" src="assets/images/6.JUC之四-Atomic_5050.png" /></li>
+<li><img alt="图片" src="assets/images/6.JUC之四-Atomic_5543.png" /></li>
+<li><img alt="图片" src="assets/images/6.JUC之四-Atomic_1277.png" /></li>
+<li><img alt="图片" src="assets/images/6.JUC之四-Atomic_1869.png" /></li>
+<li><img alt="图片" src="assets/images/6.JUC之四-Atomic_961.png" /></li>
+<li><img alt="图片" src="assets/images/6.JUC之四-Atomic_9518.png" /></li>
+</ul>
+<h3 id="_3">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_4">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/7.数据库/">返回分类</a></li>
+</ul>
+<h2 id="_5">标签</h2>
+<p><code>7.数据库</code> <code>6.JUC之四-Atomic</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

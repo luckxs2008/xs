@@ -1,0 +1,954 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.神经网络 - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">3.神经网络</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-17 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 5.云原生&云服务
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="3">3.神经网络</h1>
+<h1 id="3_1">3.神经网络</h1>
+<ul>
+<li>初学必看，帮助对神经网络有宏观的认识<a href="https://mp.weixin.qq.com/s/KSm1EDSsnhfT4Ht3YAYICg">从一个简单的神经网络模型开始</a></li>
+</ul>
+<h2 id="1">1.简介</h2>
+<p>【必读】神经网络模型并不是通用模型，不同的问题需要设计不同的神经网络模型，千万不要想着一个模型打天下</p>
+<p>神经网络，全称人工神经网络（Artificial Neural Network，即ANN ）。它从信息处理角度对人脑神经元网络进行抽象， 建立某种简单模型，按不同的连接方式组成不同的网络。 在工程与学术界也常直接简称为神经网络或类神经网络。</p>
+<p>神经网络是一种运算模型，由大量的节点（或称神经元）之间相互联接构成。每个节点代表一种特定的输出函数，称为激励函数（activation function）。 每两个节点间的连接都代表一个对于通过该连接信号的加权值，称之为权重，这相当于人工神经网络的记忆。 网络的输出则依网络的连接方式，权重值和激励函数的不同而不同。而网络自身通常都是对自然界某种算法或者函数的逼近，也可能是对一种逻辑策略的表达。</p>
+<p>最近十多年来，人工神经网络的研究工作不断深入，已经取得了很大的进展，其在模式识别、智能机器人、自动控制、预测估计、生物、医学、经济等领域已成功地解决了许多现代计算机难以解决的实际问题，表现出了良好的智能特性。</p>
+<p>当数据量越来越大的今天，深度学习的效果越来越明显。</p>
+<p><img alt="image" src="assets/images/3.神经网络_9154.png" /></p>
+<p>比如，无人驾驶，image transfer（图像合成），图像分类，自然语法识别</p>
+<h3 id="11">1.1.起源与发展</h3>
+<ul>
+<li>神经网络的研究起源于20世纪40年代，最早由沃伦·麦卡洛克（Warren McCulloch）和沃尔特·皮茨（Walter Pitts）提出了神经元的数学模型，标志着神经网络研究的开端。</li>
+<li>20世纪50年代末，弗兰克·罗森布拉特（Frank Rosenblatt）提出了感知机模型，这是一种简单的神经网络，能够进行简单的模式识别。</li>
+<li>20世纪80年代，随着反向传播算法的提出，神经网络迎来了新的发展高潮，能够处理更复杂的问题。</li>
+<li>21世纪以来，随着计算能力的提升和数据量的爆发式增长，深度学习作为神经网络的一个重要分支，取得了巨大的成功，在图像识别、语音识别、自然语言处理等领域取得了突破性的进展。</li>
+</ul>
+<h3 id="12">1.2.基本组成</h3>
+<ul>
+<li><strong>神经元</strong>：是神经网络的基本处理单元，类似于生物神经元。每个神经元接收多个输入信号，对这些信号进行加权求和，并通过一个激活函数处理，产生一个输出信号。</li>
+<li><strong>层</strong>：由多个神经元组成，神经网络通常包含多个层，如输入层、隐藏层和输出层。输入层负责接收外部数据，输出层给出最终的计算结果，隐藏层则在输入和输出之间进行复杂的特征提取和信息处理。</li>
+<li><strong>连接权重</strong>：神经元之间的连接带有权重，权重决定了一个神经元的输出对另一个神经元输入的影响程度。在神经网络的训练过程中，权重会不断调整，以优化网络的性能。</li>
+</ul>
+<h3 id="13">1.3.工作原理</h3>
+<ul>
+<li><strong>训练阶段</strong>：首先，将大量的标注数据输入到神经网络中。网络通过前向传播过程，根据当前的权重计算出输出结果，并将输出结果与真实标签进行比较，计算出误差。然后，通过反向传播算法，将误差从输出层反向传播到输入层，沿途根据误差来调整各个连接的权重，使得误差逐渐减小。这个过程会反复进行，直到网络的性能达到满意的水平。</li>
+<li><strong>预测阶段</strong>：在训练好神经网络后，将待预测的数据输入到网络中，经过前向传播计算，网络会输出预测结果。</li>
+</ul>
+<h3 id="14">1.4.应用领域</h3>
+<ul>
+<li><strong>图像识别</strong>：用于人脸识别、物体检测、图像分类等，如安防监控中的人脸识别系统、自动驾驶中的交通标志识别。</li>
+<li><strong>语音识别</strong>：将语音信号转换为文字，应用于语音助手、语音输入法等，如苹果的Siri、百度语音输入法。</li>
+<li><strong>自然语言处理</strong>：用于机器翻译、文本分类、情感分析等，如谷歌翻译、社交媒体上的舆情分析。</li>
+<li><strong>医疗领域</strong>：辅助疾病诊断、医学影像分析等，如通过分析X光片、CT图像来检测疾病。</li>
+<li><strong>金融领域</strong>：用于风险评估、股票预测、欺诈检测等。</li>
+</ul>
+<h3 id="15">1.5.神经网络类型</h3>
+<ul>
+<li><strong>前馈神经网络</strong>：数据只能从输入层向前传播到输出层，没有反馈连接，是最基本的神经网络类型。</li>
+<li><strong>循环神经网络（RNN）</strong>：具有反馈连接，能够处理序列数据，如文本、语音等，在自然语言处理和时间序列预测等领域有广泛应用。</li>
+<li><strong>卷积神经网络（CNN）</strong>：专门用于处理具有网格结构数据的神经网络，如图像、音频，通过卷积层、池化层等操作，能够自动提取数据的特征，在图像识别、目标检测等领域表现出色。</li>
+<li><strong>生成对抗网络（GAN）</strong>：由生成器和判别器组成，通过对抗训练的方式，能够生成逼真的图像、文本等数据，在图像生成、艺术创作等领域有独特的应用。</li>
+</ul>
+<p>新兴神经网络类型：大模型通常使用的是基于人工神经网络（ANN）发展而来的技术架构。</p>
+<ul>
+<li>脉冲神经网络（Spiking Neural Network，SNN）：SNN 是一种第三代神经网络，它模拟生物神经元的脉冲发放行为进行信息处理。</li>
+<li>SNN 中的神经元接收输入脉冲信号，当输入信号的累积达到一定阈值时，神经元会产生一个输出脉冲，然后进入不应期，等待下一次的输入信号积累。</li>
+<li>应用领域：图像识别与处理、语音识别与处理、机器人控制、神经科学研究等。</li>
+<li>人工神经网络（Artificial Neural Network，ANN）ANN 是一种模仿生物神经网络结构和功能的数学模型或计算模型。</li>
+<li>由大量的人工神经元相互连接组成，神经元之间通过权重来传递信息，通过调整权重来学习和适应输入数据中的模式和规律，以实现对数据的分类、预测、聚类等任务。</li>
+<li>应用领域：广泛应用于图像识别、语音识别、自然语言处理、金融预测、医疗诊断、智能控制等众多领域。</li>
+</ul>
+<h2 id="2">2.案例。图像分类</h2>
+<h3 id="21">2.1.图像分类：计算机视觉核心任务</h3>
+<p>图片由像素点组成，比如一张300x100的图片，就是有 300x100个像素点，每个像素点都是代表一种颜色，所以一张图片会被计算机识别成三维数组， 比如300x100x3。</p>
+<p>其中每个像素点都是一个三维向量， 比如RGB三个颜色通道。 在 RGB 颜色模式中，每个颜色通道都可以用 0 到 255 之间的数值来表示其强度。通常用十六进制来表示这些数值，0 对应十六进制的 00，255 对应十六进制的 FF。 所以，一个完整的 RGB 颜色值需要用六个十六进制数字来表示，分别对应 R、G、B 三个通道的值，格式为 RRGGBB。 例如，纯红色表示为 FF0000，纯绿色表示为 00FF00，纯蓝色表示为 0000FF，白色为 FFFFFF，黑色为 000000 等。</p>
+<p><img alt="image" src="assets/images/3.神经网络_9562.png" /></p>
+<p>实际中，照片的拍摄角度，光照亮度，动作，部分遮蔽，背景混入等都会影响结果</p>
+<p>而我们的处理过程还是沿用传统机器学习的方式：</p>
+<ol>
+<li>手机数据并给定标签</li>
+<li>训练一个分类器</li>
+<li>测试，评估</li>
+</ol>
+<h3 id="21k-">2.1.k-近邻</h3>
+<p>对于未知类型的数据集中的点。</p>
+<ol>
+<li>计算已知数据集中的点与未知点的距离</li>
+<li>按照距离排序</li>
+<li>选出与未知点距离最新的K个点</li>
+<li>确定当前K个点中各个分别出现的概率</li>
+<li>返回K个点中出现概率最大的类别，作为未知点的预测分类。</li>
+</ol>
+<p>【这里只是使用k-近邻举例，与神经网络无关】其实K-近邻无法用于视觉分类的算法。</p>
+<p>概述</p>
+<p>KNN算法本身简单有效，他是一种lazy-learning算法。分类器不需要使用训练集进行训练，训练时间复杂度为0。</p>
+<p>但是KNN的计算时间复杂度与训练集中的数据量成正比，也就是说，当训练集中文档的数据量是N的时候，KNN的计算时间复杂度为o(n)。</p>
+<h3 id="23cifar-10">2.3.数据集样例：CIFAR-10</h3>
+<p>CIFAR-10 是一个包含60000张图片的数据集（其中五万张图片被划分为训练集，剩下的一万张图片属于测试集。）。</p>
+<p>其中每张照片为32*32的彩色照片，每个像素点包括RGB三个数值，数值范围 0 ~ 255。</p>
+<p>所有照片分属10个不同的类别，分别是 ‘airplane', ‘automobile', ‘bird', ‘cat', ‘deer', ‘dog', ‘frog', ‘horse', ‘ship', ‘truck'</p>
+<p>官网：<a href="http://www.cs.toronto.edu/~kriz/cifar.html">http://www.cs.toronto.edu/~kriz/cifar.html</a></p>
+<ol>
+<li>如何计算</li>
+</ol>
+<p>k-近邻。使用CIFAR-10数据集进行分类。</p>
+<p>因为CIFAR-10单个数据是32*32像素的图片，所以我们将位置图片的像素点，与训练集中所有数据进行减法。</p>
+<p>比如将两张图片比作矩阵A[32][32],B[32][32]。我们进行矩阵的减法。C[32][32] = A[32][32]-B[32][32]。</p>
+<p>在求C[32][32]中所有点的累加和。</p>
+<p><img alt="image" src="assets/images/3.神经网络_8703.png" /></p>
+<h3 id="24">2.4.交叉验证</h3>
+<p>以CIFAR-10数据集为例子，我们可以知道，训练集为data_batch_1~5，测试数据集为test_batch，每个文件数据量大小为10000。</p>
+<p>交叉验证是指，测试集与训练集轮流交叉使用，可以提高结果的准确度</p>
+<table>
+<thead>
+<tr>
+<th>训练集</th>
+<th>测试集</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>data_batch_1 ~ data_batch_5</td>
+<td>test_batch</td>
+</tr>
+<tr>
+<td>1，2，3，4，test</td>
+<td>5</td>
+</tr>
+<tr>
+<td>1，2，3，5，test</td>
+<td>4</td>
+</tr>
+<tr>
+<td>1，2，4，5，test</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="25">2.5.神经网络</h3>
+<p>1.得分函数</p>
+<p>比如：一张图片是[32<em>32</em>3],已经有10个种类模型，现在有一个得分函数，可以计算该图片在10个种类模型中各自的得分。</p>
+<p>f(x, w) = wx (+b)， b是损失函数</p>
+<p>x是[32<em>32</em>3]的图片，我们把他降维到[3072 * 1],10个种类模型的在一个矩阵中[10 * 3072], 最终得要结果为[10 * 1]的矩阵，得分高的是该图片的分类。</p>
+<p><img alt="image" src="assets/images/3.神经网络_3281.png" /></p>
+<p>2.损失函数</p>
+<p><img alt="image" src="assets/images/3.神经网络_6896.png" /></p>
+<p>多个有大量样本的数据，损失函数计算各个样本的均值</p>
+<p><img alt="image" src="assets/images/3.神经网络_9912.png" /></p>
+<p>并且要消除W带来的影响，需要将正则化惩罚项</p>
+<p><img alt="image" src="assets/images/3.神经网络_6188.png" /></p>
+<p>神经网路算法最大的问题使，获得的结果容易过拟合，比如 入=0.001 的时候。</p>
+<p>一般我们认为，神经网路里面的神经元越多，与能表达复杂的数据模型，但是过拟合的现象就越明显</p>
+<p><img alt="image" src="assets/images/3.神经网络_1120.png" /></p>
+<p>js版的神经网路demo:<a href="https://cs.stanford.edu/people/karpathy/convnetjs/demo/classify2d.html">https://cs.stanford.edu/people/karpathy/convnetjs/demo/classify2d.html</a></p>
+<h3 id="26">2.6.神经网路处理流程</h3>
+<p>1.数据预处理</p>
+<p>数据的压缩，并且数据归一化</p>
+<p><img alt="image" src="assets/images/3.神经网络_1462.png" /></p>
+<p>2.权重初始化</p>
+<p>全部是随机值初始化</p>
+<p><img alt="image" src="assets/images/3.神经网络_1703.png" /></p>
+<h2 id="3_2">3.神经网络入门案例</h2>
+<p>以下是使用Keras（基于TensorFlow后端）实现前馈神经网络、循环神经网络（RNN）、卷积神经网络（CNN）和生成对抗网络（GAN）的入门学习案例。</p>
+<h3 id="1-feed-forward-neural-network">1. 前馈神经网络（Feed - Forward Neural Network）</h3>
+<pre class="codehilite"><code>import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras.datasets import mnist
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense, Flatten
+
+# 加载MNIST数据集
+(x_train, y_train), (x_test, y_test) = mnist.load_data()
+
+# 数据预处理
+x_train = x_train / 255.0
+x_test = x_test / 255.0
+
+# 构建前馈神经网络模型
+model = Sequential([
+    Flatten(input_shape=(28, 28)),
+    Dense(128, activation='relu'),
+    Dense(10, activation='softmax')
+])
+
+# 编译模型
+model.compile(optimizer='adam',
+              loss='sparse_categorical_crossentropy',
+              metrics=['accuracy'])
+
+# 训练模型
+model.fit(x_train, y_train, epochs=5)
+
+# 评估模型
+test_loss, test_acc = model.evaluate(x_test, y_test)
+print(f&quot;Test accuracy: {test_acc}&quot;)
+</code></pre>
+
+<h3 id="2-recurrent-neural-network">2. 循环神经网络（Recurrent Neural Network）</h3>
+<pre class="codehilite"><code>import numpy as np
+import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import SimpleRNN, Dense
+
+# 生成简单的序列数据
+data = np.array([[0.1, 0.2], [0.3, 0.4], [0.5, 0.6], [0.7, 0.8]])
+target = np.array([[0.9], [1.0], [1.1], [1.2]])
+
+# 调整数据形状以适应RNN输入 [样本数, 时间步长, 特征数]
+data = np.expand_dims(data, axis=1)
+
+# 构建RNN模型
+model = Sequential([
+    SimpleRNN(16, input_shape=(1, 2)),
+    Dense(1)
+])
+
+# 编译模型
+model.compile(optimizer='adam', loss='mse')
+
+# 训练模型
+model.fit(data, target, epochs=100, verbose=1)
+</code></pre>
+
+<h3 id="3-convolutional-neural-network">3. 卷积神经网络（Convolutional Neural Network）</h3>
+<pre class="codehilite"><code>import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras.datasets import mnist
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense
+
+# 加载MNIST数据集
+(x_train, y_train), (x_test, y_test) = mnist.load_data()
+
+# 数据预处理
+x_train = x_train.reshape(-1, 28, 28, 1).astype('float32') / 255.0
+x_test = x_test.reshape(-1, 28, 28, 1).astype('float32') / 255.0
+
+# 构建CNN模型
+model = Sequential([
+    Conv2D(10, kernel_size=(5, 5), activation='relu', input_shape=(28, 28, 1)),
+    MaxPooling2D(pool_size=(2, 2)),
+    Conv2D(20, kernel_size=(5, 5), activation='relu'),
+    MaxPooling2D(pool_size=(2, 2)),
+    Flatten(),
+    Dense(50, activation='relu'),
+    Dense(10, activation='softmax')
+])
+
+# 编译模型
+model.compile(optimizer='adam',
+              loss='sparse_categorical_crossentropy',
+              metrics=['accuracy'])
+
+# 训练模型
+model.fit(x_train, y_train, epochs=5)
+
+# 评估模型
+test_loss, test_acc = model.evaluate(x_test, y_test)
+print(f&quot;Test accuracy: {test_acc}&quot;)
+</code></pre>
+
+<h3 id="4-generative-adversarial-network">4. 生成对抗网络（Generative Adversarial Network）</h3>
+<pre class="codehilite"><code>import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras.datasets import mnist
+from tensorflow.keras.layers import Dense, Flatten, Reshape
+from tensorflow.keras.models import Sequential
+import numpy as np
+
+# 加载MNIST数据集
+(x_train, _), (_, _) = mnist.load_data()
+
+# 数据预处理
+x_train = x_train.reshape(-1, 784).astype('float32') / 255.0
+
+# 定义生成器
+generator = Sequential([
+    Dense(256, input_dim=100, activation='relu'),
+    Dense(784, activation='sigmoid'),
+    Reshape((28, 28))
+])
+
+# 定义判别器
+discriminator = Sequential([
+    Flatten(input_shape=(28, 28)),
+    Dense(128, activation='relu'),
+    Dense(1, activation='sigmoid')
+])
+
+# 编译判别器
+discriminator.compile(optimizer='adam', loss='binary_crossentropy')
+
+# 组合生成器和判别器
+discriminator.trainable = False
+gan_input = keras.Input(shape=(100,))
+x = generator(gan_input)
+gan_output = discriminator(x)
+gan = keras.Model(gan_input, gan_output)
+gan.compile(optimizer='adam', loss='binary_crossentropy')
+
+# 训练GAN
+batch_size = 64
+epochs = 5
+for epoch in range(epochs):
+    for _ in range(len(x_train) // batch_size):
+        # 训练判别器
+        noise = np.random.normal(0, 1, size=[batch_size, 100])
+        generated_images = generator.predict(noise)
+        real_images = x_train[np.random.randint(0, x_train.shape[0], size=batch_size)]
+        x = np.concatenate([real_images, generated_images])
+        y_dis = np.zeros(2 * batch_size)
+        y_dis[:batch_size] = 1
+        discriminator.trainable = True
+        discriminator.train_on_batch(x, y_dis)
+
+        # 训练生成器
+        noise = np.random.normal(0, 1, size=[batch_size, 100])
+        y_gen = np.ones(batch_size)
+        discriminator.trainable = False
+        gan.train_on_batch(noise, y_gen)
+
+    print(f'Epoch {epoch + 1} completed')
+</code></pre>
+
+<h2 id="4-cnn">4.卷积神经网络 CNN</h2>
+<ul>
+<li><a href="https://cloud.tencent.com/developer/article/2348481">CNN结构、训练与优化一文全解</a></li>
+<li><a href="https://cloud.tencent.com/developer/article/2104639">CNN卷积神经网络原理</a></li>
+<li><a href="https://cloud.tencent.com/developer/article/1625088">理解卷积神经网络中的四种卷积</a></li>
+</ul>
+<p>卷积神经网络（Convolutional Neural Network，简称 CNN）是一类专门为处理具有网格结构数据（如图像、音频等）而设计的深度学习模型。 在计算机视觉、自然语言处理等领域取得了巨大成功。</p>
+<h3 id="41">4.1.起源与发展</h3>
+<ul>
+<li>1980 年，福岛邦彦提出了神经认知机，它是卷积神经网络的雏形。神经认知机具有卷积层和池化层的概念，能够对图像进行一定程度的特征提取和模式识别。</li>
+<li>1998 年，杨立昆等人提出了 LeNet - 5 网络，这是第一个真正意义上的卷积神经网络，成功应用于手写数字识别任务，为 CNN 的发展奠定了基础。</li>
+<li>2012 年，AlexNet 在 ImageNet 图像分类竞赛中取得了巨大成功，它的出现引发了深度学习的热潮，使得卷积神经网络在学术界和工业界得到了广泛关注和应用。 此后，一系列更强大的 CNN 架构如 VGG、GoogLeNet、ResNet 等相继提出，不断推动着计算机视觉领域的发展。</li>
+</ul>
+<h3 id="42">4.2.工作原理</h3>
+<ul>
+<li><strong>特征提取</strong>：输入数据（如图像）首先经过卷积层，通过不同的卷积核提取出各种特征，形成特征图。激活函数层为特征图引入非线性，增加模型的表达能力。 池化层对特征图进行下采样，减少数据量。这个过程可以重复多次，通过多层卷积和池化操作，逐步提取出更高级、更抽象的特征。</li>
+<li><strong>分类或回归</strong>：经过多次卷积和池化操作后，将得到的特征图展平成一维向量，输入到全连接层中。全连接层根据输入的特征向量进行分类或回归计算，输出最终的结果。</li>
+</ul>
+<h3 id="43">4.3.优势</h3>
+<ul>
+<li><strong>自动特征提取</strong>：CNN 能够自动从输入数据中提取特征，无需手动设计特征，大大减少了人工干预和特征工程的工作量。</li>
+<li><strong>参数共享</strong>：卷积层的参数共享特性使得模型的参数数量大幅减少，降低了过拟合的风险，同时也提高了计算效率。</li>
+<li><strong>对平移、旋转和缩放具有一定的不变性</strong>：由于卷积和池化操作的特性，CNN 对输入数据的平移、旋转和缩放具有一定的不变性，能够更好地处理不同姿态和尺度的输入数据。</li>
+</ul>
+<h3 id="44">4.4.应用领域</h3>
+<ul>
+<li><strong>图像分类</strong>：对图像进行分类，判断图像所属的类别，如在安防监控中对不同类型的物体进行分类识别。</li>
+<li><strong>目标检测</strong>：在图像中检测出目标物体的位置和类别，如自动驾驶中的行人、车辆检测。</li>
+<li><strong>语义分割</strong>：将图像中的每个像素分配到不同的类别中，实现对图像的精细化分割，如医学影像分析中的器官分割。</li>
+<li><strong>人脸识别</strong>：识别图像或视频中的人脸身份，广泛应用于门禁系统、安防监控等领域。</li>
+</ul>
+<h3 id="45">4.5.基本结构与组件</h3>
+<h4 id="convolutional-layer">卷积层（Convolutional Layer）</h4>
+<ul>
+<li><strong>原理</strong>：卷积层是 CNN 的核心组件，它通过卷积核（也称为滤波器）在输入数据上滑动，进行卷积操作，从而提取输入数据的特征。 卷积核是一个小的矩阵，它在滑动过程中与输入数据的局部区域进行元素相乘并求和，得到一个输出值。通过不同的卷积核，可以提取出不同类型的特征，如边缘、纹理等。</li>
+<li><strong>特点</strong>：卷积操作具有参数共享和局部连接的特性，大大减少了模型的参数数量，降低了计算复杂度，同时也提高了模型的泛化能力。</li>
+</ul>
+<h4 id="_1">激活函数层</h4>
+<ul>
+<li><strong>作用</strong>：在卷积层之后，通常会添加激活函数层，用于引入非线性因素。常见的激活函数有 ReLU（Rectified Linear Unit）、Sigmoid、Tanh 等。 ReLU 函数由于其计算简单、收敛速度快等优点，在 CNN 中得到了广泛应用。</li>
+</ul>
+<h4 id="pooling-layer">池化层（Pooling Layer）</h4>
+<ul>
+<li><strong>原理</strong>：池化层主要用于对特征图进行下采样，减少数据的维度，降低计算量，同时增强模型的鲁棒性。常见的池化操作如下：</li>
+<li>最大池化（Max Pooling）在每个池化窗口中选择最大值作为输出</li>
+<li>平均池化（Average Pooling）平均池化则是计算池化窗口内所有元素的平均值作为输出。</li>
+</ul>
+<h4 id="fully-connected-layer">全连接层（Fully Connected Layer）</h4>
+<ul>
+<li><strong>作用</strong>：全连接层通常位于 CNN 的末尾，用于将前面卷积层和池化层提取的特征进行整合，并进行分类或回归等任务。在全连接层中，每个神经元与上一层的所有神经元都有连接。</li>
+</ul>
+<h4 id="_2">代码案例</h4>
+<pre class="codehilite"><code>import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras.datasets import mnist
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense
+
+# 1. 加载MNIST数据集
+(x_train, y_train), (x_test, y_test) = mnist.load_data()
+
+# 2. 数据预处理
+# 调整数据形状以适应CNN输入 [样本数, 高度, 宽度, 通道数]
+x_train = x_train.reshape(-1, 28, 28, 1).astype('float32')
+x_test = x_test.reshape(-1, 28, 28, 1).astype('float32')
+
+# 归一化处理，将像素值缩放到0 - 1之间
+x_train /= 255
+x_test /= 255
+
+# 3. 构建CNN模型
+model = Sequential([
+    # 第一个卷积层，使用32个3x3的卷积核，激活函数为ReLU
+    Conv2D(32, kernel_size=(3, 3), activation='relu', input_shape=(28, 28, 1)),
+    # 最大池化层，池化窗口大小为2x2
+    MaxPooling2D(pool_size=(2, 2)),
+    # 第二个卷积层，使用64个3x3的卷积核，激活函数为ReLU
+    Conv2D(64, kernel_size=(3, 3), activation='relu'),
+    # 最大池化层，池化窗口大小为2x2
+    MaxPooling2D(pool_size=(2, 2)),
+    # 将多维的特征图展平为一维向量
+    Flatten(),
+    # 全连接层，包含128个神经元，激活函数为ReLU
+    Dense(128, activation='relu'),
+    # 输出层，包含10个神经元，对应0 - 9的10个数字类别，激活函数为softmax
+    Dense(10, activation='softmax')
+])
+
+# 4. 编译模型
+model.compile(optimizer='adam',
+              loss='sparse_categorical_crossentropy',
+              metrics=['accuracy'])
+
+# 5. 训练模型
+model.fit(x_train, y_train, epochs=5, batch_size=64)
+
+# 6. 评估模型
+test_loss, test_acc = model.evaluate(x_test, y_test)
+print(f&quot;Test accuracy: {test_acc}&quot;)
+</code></pre>
+
+<h3 id="46">4.6.计算过程【数学讲解】</h3>
+<p>下面以一个简单的手写数字识别场景为例，用具体的矩阵数据，详细讲解卷积神经网络（CNN）的计算过程，这里主要涉及卷积层、激活层、池化层和全连接层。</p>
+<h4 id="461">4.6.1.输入数据</h4>
+<p>假设我们有一张 5x5 的灰度手写数字图像，图像数据用矩阵表示如下：</p>
+<pre class="codehilite"><code>[
+    [0 1 1 0 0]
+    [0 1 1 0 0]
+    [0 1 1 0 0]
+    [0 0 0 0 0]
+    [0 0 0 0 0]
+]
+</code></pre>
+
+<p>这是一个非常简单的图像，看起来类似数字"1"的简化版本。在实际的 CNN 中，输入图像通常会有多个通道（如彩色图像有 RGB 三个通道），这里为了简化，只考虑单通道的灰度图像。</p>
+<h4 id="462">4.6.2.卷积层</h4>
+<h5 id="_3">卷积核（滤波器）</h5>
+<p>我们使用一个 3x3 的卷积核，其矩阵表示如下：</p>
+<pre class="codehilite"><code>[
+    [1 0 1]
+    [0 1 0]
+    [1 0 1]
+]
+</code></pre>
+
+<p>这个卷积核可以用于检测图像中的垂直边缘特征。</p>
+<h5 id="_4">卷积操作</h5>
+<p>卷积操作是将卷积核在输入图像上滑动，每次与图像的局部区域进行元素相乘并求和，得到一个输出值。具体计算过程如下：</p>
+<p><strong>1.第一次滑动</strong>：卷积核与输入图像的左上角 3x3 区域重合，对应元素相乘并求和：</p>
+<pre class="codehilite"><code>(1x0 + 0x1 + 1x1) + (0x0 + 1x1 + 0x1) + (1x0 + 0x1 + 1x1)
+=(0 + 0 + 1) + (0 + 1 + 0) + (0 + 0 + 1)
+=3
+</code></pre>
+
+<p><strong>2.第二次滑动</strong>：卷积核向右移动一步，与新的 3x3 区域重合，再次进行元素相乘并求和：</p>
+<pre class="codehilite"><code>(1x1 + 0x1 + 1x0) + (0x1 + 1x1 + 0x0) + (1x1 + 0x1 + 1x0)
+=(1 + 0 + 0) + (0 + 1 + 0) + (1 + 0 + 0)
+=3
+</code></pre>
+
+<p><strong>3.以此类推</strong>，卷积核继续在输入图像上滑动，直到覆盖整个图像。最终得到一个 3x3 的特征图：</p>
+<pre class="codehilite"><code>[
+    [3 3 2]
+    [2 2 1]
+    [1 1 1]
+]
+</code></pre>
+
+<p>这里的步长（卷积核每次滑动的距离）为 1，且没有进行填充（即在输入图像周围添加额外的像素）。</p>
+<h4 id="463">4.6.3.激活层</h4>
+<p>在卷积层之后，通常会添加激活函数来引入非线性。这里我们使用 ReLU（Rectified Linear Unit）激活函数，其公式为 (f(x) = max(0, x))。 将特征图中的每个元素应用 ReLU 激活函数：</p>
+<pre class="codehilite"><code>[
+    max(0, 3) max(0, 3) max(0, 2)
+    max(0, 2) max(0, 2) max(0, 1)
+    max(0, 1) max(0, 1) max(0, 1)
+]
+= 
+[
+    [3 3 2]
+    [2 2 1]
+    [1 1 1]
+]
+</code></pre>
+
+<p>由于特征图中的元素都大于等于 0，所以经过 ReLU 激活函数后，特征图保持不变。但在实际应用中，ReLU 可以将负数元素置为 0，从而增加模型的非线性表达能力。</p>
+<h4 id="464">4.6.4.池化层</h4>
+<h5 id="_5">最大池化</h5>
+<p>使用 2x2 的最大池化窗口，步长为 2。最大池化的作用是对特征图进行下采样，减少数据的维度，同时保留重要的特征信息。</p>
+<ol>
+<li><strong>第一次池化</strong>：池化窗口覆盖特征图的左上角 2x2 区域，取其中的最大值：(max(3, 3, 2, 2) = 3)</li>
+<li><strong>第二次池化</strong>：池化窗口向右移动 2 步，覆盖新的 2x2 区域，取最大值：(max(2, 1) = 3) 【注意】这里是右移2步，移动后是1*2的区域，也就是右上角的两个</li>
+</ol>
+<p>最终得到一个 2x2 的池化后特征图：</p>
+<pre class="codehilite"><code>[
+    [3 2]
+    [1 1]
+]
+</code></pre>
+
+<h4 id="465">4.6.5.全连接层</h4>
+<h5 id="_6">展平操作</h5>
+<p>在将池化后的特征图输入到全连接层之前，需要将其展平为一维向量。将 2x2 的池化后特征图展平得到： <code>[ 3 2 1 1 ]</code></p>
+<h5 id="_7">全连接计算</h5>
+<p>假设全连接层有 3 个神经元，每个神经元与展平后的向量的每个元素都有连接，连接的权重矩阵如下：</p>
+<pre class="codehilite"><code>[
+    0.1  0.2  0.3  0.4
+    0.5  0.6  0.7  0.8
+    0.9  1.0  1.1  1.2
+]
+</code></pre>
+
+<p>每个神经元的计算是将展平后的向量与对应的权重向量进行元素相乘并求和，再加上一个偏置值（为了方便计算这里假设偏置值都为 0）。</p>
+<p><strong>1.第一个神经元的输出</strong>：</p>
+<pre class="codehilite"><code>3x0.1 + 2x0.2 + 1x0.3 + 1x0.4=0.3+0.4+0.3+0.4=1.4
+</code></pre>
+
+<p><strong>2.第二个神经元的输出</strong>：</p>
+<pre class="codehilite"><code>3x0.5 + 2x0.6 + 1x0.7 + 1x0.8 = 1.5 + 1.2 + 0.7 + 0.8=4.2
+</code></pre>
+
+<p><strong>3. 第三个神经元的输出</strong>：</p>
+<pre class="codehilite"><code>3x0.9 + 2x1.0 + 1x1.1 + 1x1.2 = 2.7 + 2.0 + 1.1 + 1.2 = 7.0
+</code></pre>
+
+<p>最终得到全连接层的输出向量：[1.4, 4.2, 7.0]</p>
+<h4 id="466">4.6.6.输出层</h4>
+<p>如果这是一个手写数字识别任务，输出层通常会有 10 个神经元，对应 0 - 9 的 10 个数字类别。</p>
+<p>可以使用 softmax 激活函数将输出向量转换为概率分布，表示输入图像属于每个类别的概率。但为了简化，这里就不详细展开 softmax 的计算过程了。</p>
+<p>通过以上步骤，我们详细展示了一个简单的卷积神经网络从输入图像到最终输出的计算过程，包括卷积层的特征提取、激活层的非线性变换、池化层的下采样以及全连接层的分类计算。</p>
+<h4 id="467">4.6.7.代码实现</h4>
+<pre class="codehilite"><code>import numpy as np
+
+# 输入数据。5x5 的二维数组。这里模拟的数字1
+data = np.array([
+    [0, 1, 1, 0, 0],
+    [0, 1, 1, 0, 0],
+    [0, 1, 1, 0, 0],
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0]
+])
+
+# 3x3 卷积核
+kernel = np.array([
+    [1, 0, 1],
+    [0, 1, 0],
+    [1, 0, 1]
+])
+
+k_raw = kernel.shape[0]
+k_col = kernel.shape[1]
+print(&quot;Kernel size:&quot;, k_col, k_raw)
+
+
+# 卷积计算操作
+def convolve(input, kernel):
+    # 输出的结果
+    output = np.zeros(kernel.shape)
+    # 第一层卷积计算
+    for i in range(len(output)):
+        for j in range(len(output[0])):
+            output[i][j] = (input[i:i + k_raw, j:j + k_col] * kernel).sum()
+    return output
+
+
+res1 = convolve(data, kernel)
+print(&quot;第一层:卷积后的特征图:&quot;, res1)
+
+
+# 激活层（ReLU）
+def relu(x):
+    return np.maximum(0, x)
+
+
+res1_relu = relu(res1)
+print(&quot;ReLU激活后的特征图:&quot;, res1_relu)
+
+
+# 池化层（最大池化）
+def max_pooling(input_data, pool_size=2, step=2):
+    output = np.zeros((pool_size, pool_size))
+    for i in range(pool_size):
+        for j in range(pool_size):
+            patch = input_data[i * step:i * step + pool_size, j * step:j * step + pool_size]
+            output[i, j] = np.max(patch)
+    return output
+
+
+res_1_maxpool = max_pooling(res1_relu)
+print(&quot;最大池化后的特征图:&quot;, res_1_maxpool)
+
+# 展平操作【二维转一维】
+res_1_flatten = res_1_maxpool.flatten()
+print(&quot;展平后的特征向量:&quot;, res_1_flatten)
+
+# 全连接层权重矩阵
+weights = np.array([
+    [0.1, 0.2, 0.3, 0.4],
+    [0.5, 0.6, 0.7, 0.8],
+    [0.9, 1.0, 1.1, 1.2]
+])
+
+
+# 全连接层计算
+def fully_connected(input_data, weights):
+    return np.dot(weights, input_data)
+
+
+# 全连接层输出
+res_1_dense = fully_connected(res_1_flatten, weights)
+print(&quot;全连接层输出向量:&quot;, res_1_dense)
+
+# 走这个输出的函数为数字1通过卷积神经网络计算后的特性，如果后续使用另一个数字1的图片，可以直接使用训练后的res_1_dense作为模型进行对比。
+</code></pre>
+
+<h3 id="47">4.7.重要概念</h3>
+<p>通过上述计算过程，可以知道其中有几个关键的因素。</p>
+<ol>
+<li>卷积核（Kernel）：用于提取图像特征的权重矩阵。内部的值是如何确定的？</li>
+<li>权重矩阵（Weights）：在全连接层中，权重矩阵是如何初始化的？</li>
+</ol>
+<h4 id="471">4.7.1.卷积核</h4>
+<p>卷积核内部的值确定方式主要分为初始化和训练调整两个阶段</p>
+<p>卷积核内部值的确定分两个阶段：</p>
+<ol>
+<li><strong>初始化</strong>：常见方式有随机初始化（如均匀分布、正态分布随机取值），可避免对称性问题；也有特定模式初始化，像边缘检测、高斯滤波器的特定模式，用于特定任务预处理或特征提取。</li>
+<li><strong>训练调整</strong>：先定义损失函数衡量预测与真实标签差异，再用反向传播算法计算损失函数相对卷积核权重的梯度，最后由优化器（如 SGD、Adam）根据梯度更新权重，使损失减小。</li>
+</ol>
+<p>训练调整过程主要涉及以下</p>
+<pre class="codehilite"><code># 编译模型
+# 指定优化器为adam，它是一种基于梯度下降的优化算法，具有自适应学习率。
+# 损失函数为sparse_categorical_crossentropy，适用于多分类问题，其中标签是整数。
+# 评估指标为accuracy，即正确分类的样本数占总样本数的比例。
+model.compile(optimizer='adam',
+              loss='sparse_categorical_crossentropy',
+              metrics=['accuracy'])
+</code></pre>
+
+<ol>
+<li>定义损失函数。损失函数用于衡量模型的预测结果与真实标签之间的差异。对于图像分类任务，常用的损失函数是交叉熵损失函数； 对于图像生成任务，可能会使用均方误差损失函数或对抗损失函数等。例如，在一个基于卷积神经网络的手写数字识别任务中，交叉熵损失函数可以衡量模型对数字分类的准确性。</li>
+<li>反向传播算法。该算法的核心是计算损失函数相对于每个卷积核权重的梯度，即确定每个权重对损失函数的影响程度。通过链式法则，从输出层开始，逐步将梯度反向传播到每一层的卷积核上。 例如，在一个多层卷积神经网络中，先计算输出层的误差，然后根据误差计算输出层卷积核的梯度，接着将误差传递到前一层卷积层，计算该层卷积核的梯度。</li>
+<li>优化器更新权重。计算得到的梯度来更新卷积核的值，目标是使损失函数逐渐减小。常见的优化器有随机梯度下降（SGD）、Adagrad、Adadelta、Adam 等。</li>
+</ol>
+<p>通过不断重复训练过程，卷积核内部的值会逐渐收敛到一个较优的状态，使得模型在训练数据和测试数据上都能取得较好的性能</p>
+<h4 id="472">4.7.2.权重矩阵</h4>
+<p>权重矩阵如何卷积核一样，分为初始化与训练两个阶段，也使用同样的损失函数、反向传播算法和优化器进行更新。</p>
+<h2 id="5keras">5.Keras</h2>
+<p>Keras是基于tensorflow的深度学习框架，是基于TensorFlow的高级API，通常直接调用一些封装好的函数就可以实现某些功能。</p>
+<p>Keras有两种类型的模型。</p>
+<ol>
+<li>序列模型（Sequential):单输入单输出，一条路通到底，层与层之间只有相邻关系，没有跨层连接。这种模型编译速度快，操作也比较简单，通常用于研究和学习，序列模型是函数式模型的一种特殊情况。</li>
+<li>函数式模型（Model）：多输入多输出，层与层之间任意连接。这种模型编译速度慢，但是灵活性高，可以构建更复杂的网络结构，应用更为广泛。</li>
+</ol>
+<p><img alt="" src="assets/images/3.神经网络_5702.png" /></p>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/18.%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/3.%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C.html">https://lucksnow1989.github.io/article/18.机器学习/3.神经网络.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_8">资源文件</h2>
+<h3 id="_9">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/3.神经网络_9154.png" /></li>
+<li><img alt="图片" src="assets/images/3.神经网络_9562.png" /></li>
+<li><img alt="图片" src="assets/images/3.神经网络_8703.png" /></li>
+<li><img alt="图片" src="assets/images/3.神经网络_3281.png" /></li>
+<li><img alt="图片" src="assets/images/3.神经网络_6896.png" /></li>
+<li><img alt="图片" src="assets/images/3.神经网络_9912.png" /></li>
+<li><img alt="图片" src="assets/images/3.神经网络_6188.png" /></li>
+<li><img alt="图片" src="assets/images/3.神经网络_1120.png" /></li>
+<li><img alt="图片" src="assets/images/3.神经网络_1462.png" /></li>
+<li><img alt="图片" src="assets/images/3.神经网络_1703.png" /></li>
+<li><img alt="图片" src="assets/images/3.神经网络_5702.png" /></li>
+</ul>
+<h3 id="_10">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_11">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/5.云原生&amp;云服务/">返回分类</a></li>
+</ul>
+<h2 id="_12">标签</h2>
+<p><code>5.云原生&amp;云服务</code> <code>3.神经网络</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

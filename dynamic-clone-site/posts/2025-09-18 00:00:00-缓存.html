@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>缓存 - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">缓存</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-18 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 7.数据库
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="_1">缓存</h1>
+<h1 id="_2">缓存</h1>
+<h2 id="_3">缓存技术</h2>
+<p>缓存技术是提升系统性能的重要手段。具有非常丰富的使用场景和技术。</p>
+<h3 id="_4">分类</h3>
+<ol>
+<li>客户端缓存：将数据存储在用户设备（如浏览器、手机 App）中，减少对服务端的请求。例如浏览器本地缓存、App的本地数据库等。</li>
+<li>边缘缓存：例如CDN静态文件加速等。</li>
+<li>服务端缓存：数据存储在服务端内存或磁盘中，为多个客户端请求提供共享缓存。例如分布式缓存和本地缓存等。</li>
+</ol>
+<p>服务端缓存又可以分为：集中式缓存（Redis）、本地缓存（堆内缓存 和 堆外缓存）等。</p>
+<p><img alt="" src="assets/images/缓存_6484.png" /></p>
+<h3 id="_5">缓存策略</h3>
+<p>缓存的数据都是临时的，需要采取一定的过期或者刷新策略，保障数据的有效性。</p>
+<p>缓存失效策略</p>
+<ol>
+<li>LRU（最近最少使用）</li>
+<li>LFU（最少频率使用）</li>
+<li>FIFO（先进先出）</li>
+<li>TTL（超时失效）</li>
+<li>主动更新。定时、事件等。</li>
+</ol>
+<h3 id="_6">常见问题</h3>
+<ol>
+<li>击穿：单个key未命中，导致查询直接打到数据库。</li>
+<li>穿透：多个key未命中，导致查询直接打到数据库。</li>
+<li>雪崩：同时多个key未命中，导致大量查询直接打到数据库，最终导致数据库宕机。</li>
+</ol>
+<p>击穿解决方案：热点数据预热、布隆过滤器防穿透、加锁排队等。</p>
+<h2 id="1-caffeine">1. Caffeine</h2>
+<p>Spring Boot 2.0 引入了缓存组件 Caffeine 舍弃了大家熟知的 Google Guava 想必 Spring 大佬必有他的理由，各大缓存组件性能 PR 图如下</p>
+<p><img alt="image" src="assets/images/缓存_2760.png" /></p>
+<pre class="codehilite"><code>&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-cache&lt;/artifactId&gt;
+&lt;/dependency&gt;
+
+&lt;dependency&gt;
+    &lt;groupId&gt;com.github.ben-manes.caffeine&lt;/groupId&gt;
+    &lt;artifactId&gt;caffeine&lt;/artifactId&gt;
+&lt;/dependency&gt;
+</code></pre>
+
+<p>caffeine性能为什么比guava cache好？</p>
+<ol>
+<li>guava采用的是分段锁，而caffeine更细粒度的锁。</li>
+<li>guava采用链表记录访问，每次访问都要调整链表顺序。而caffeine内部分为多个区域，新增的缓存项写入 Window Cache ，可以解决稀疏流量的缓存加载问题； 访问频率高的缓存项写入 Protected Cache，不会被淘汰。通过这个机制，平衡了访问频率和访问时间新鲜程度两个维度因素，能够尽可能地将新鲜的和访问频率高的缓存项保留在缓存中。</li>
+<li>采用了一种结合LRU、LFU优点的算法：W-TinyLFU，在性能上有明显的优越性</li>
+</ol>
+<h2 id="2ehcache">2.ehcache</h2>
+<p>Ehcache的功能非常强大，提供了in-heap、off-heap、on-disk、cluster四级缓存</p>
+<p>Ehcache企业级产品(BigMemory Max / BigMemory Go)实现的BigMemory也是Java堆外内存领域的先驱。</p>
+<h2 id="mapdb">MapDB</h2>
+<h2 id="ohc">OHC</h2>
+<p>OHC 全称为 off-heap-cache，即堆外缓存，是 2015 年针对 Apache Cassandra 开发的缓存框架，后来从 Cassandra 项目中独立出来，成为单独的类库，其项目地址为：</p>
+<p>https://github.com/snazy/ohc</p>
+<p>其特性如下：</p>
+<ul>
+<li>数据存储在堆外，只有少量元数据存储堆内，不影响 GC</li>
+<li>支持为每个缓存项设置过期时间</li>
+<li>支持配置 LRU、W_TinyLFU RM驱逐策略</li>
+<li>能够维护大量的缓存条目</li>
+<li>支持异步加载缓存</li>
+<li>读写速度在微秒级别</li>
+</ul>
+<p>堆内和堆外内存使用，需要根据使用场景选择，数据量越大，越适合堆外内存。</p>
+<ol>
+<li>堆外内存，因此可以避免因GC引起的性能下降和停顿。在高并发、高写入操作的场景下，堆外缓存可以提供更稳定的性能。</li>
+<li>配合合适的序列化工具，可以降低内存使用量。例如kryo、Protostuff、hessian</li>
+</ol>
+<p>性能：堆外缓存需要将数据序列化，而堆内缓存不需要，所以OHC的性能会差很多，所以序列化技术的选择尤为重要。 Guava和OHC的基准性能测试：</p>
+<pre class="codehilite"><code>Benchmark            (count)   Mode  Cnt   Score   Error  Units
+CacheTest.guava_put   100000  thrpt    5  17.795 ± 7.267  ops/s
+CacheTest.ohc_put     100000  thrpt    5   3.709 ± 1.293  ops/s
+</code></pre>
+
+<h2 id="jetcache">jetCache</h2>
+<ul>
+<li>源码<a href="https://github.com/alibaba/jetcache">https://github.com/alibaba/jetcache</a></li>
+<li><a href="https://blog.csdn.net/xhmico/article/details/125543762">教程</a></li>
+</ul>
+<p>JetCache 是由阿里巴巴开源的一款基于 Spring 和 Redis 的分布式缓存框架 ，提供了基于注解和 API 的操作方式，支持多种缓存实现（本地、分布式、复合缓存等）。 JetCache 提供了比 Spring Cache 更加强大的注解，可以原生的支持 TTL、两级缓存、分布式自动刷新，还提供了 Cache 接口用于手工缓存操作。</p>
+<p>支持本地缓存和远程缓存，且支持两级缓存</p>
+<ul>
+<li>远程缓存：RedisCache、TairCache（此部分未在 github 开源）</li>
+<li>本地缓存：CaffeineCache、LinkedHashMapCache</li>
+</ul>
+<h2 id="hotkey">Hotkey</h2>
+<ul>
+<li>源码：<a href="https://gitee.com/jd-platform-opensource/hotkey">https://gitee.com/jd-platform-opensource/hotkey</a></li>
+<li>介绍：<a href="https://mp.weixin.qq.com/s/xOzEj5HtCeh_ezHDPHw6Jw">京东毫秒级热key探测框架设计与实践，已实战于618大促</a></li>
+<li>教程：<a href="https://juejin.cn/post/7427778132609024041">热点终结者！Hotkey框架：一键解决项目突发危机</a></li>
+</ul>
+<p>HotKey框架的主要功能在于能够动态生成热点键（HotKey），并将其缓存，从而显著提升系统的响应速度。</p>
+<p>核心：将相关逻辑进行了封装，简化了使用。</p>
+<p>组件：客户端、worker(统计流量)、bashboard(管理)、etcd（充当配置中心）</p>
+<p>实现原理： <img alt="" src="assets/images/缓存_3082.png" /></p>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/9.%E5%BC%80%E6%BA%90/%E7%BC%93%E5%AD%98.html">https://lucksnow1989.github.io/article/9.开源/缓存.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_7">资源文件</h2>
+<h3 id="_8">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/缓存_6484.png" /></li>
+<li><img alt="图片" src="assets/images/缓存_2760.png" /></li>
+<li><img alt="图片" src="assets/images/缓存_3082.png" /></li>
+</ul>
+<h3 id="_9">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_10">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/7.数据库/">返回分类</a></li>
+</ul>
+<h2 id="_11">标签</h2>
+<p><code>7.数据库</code> <code>缓存</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

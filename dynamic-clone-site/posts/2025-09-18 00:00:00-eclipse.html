@@ -1,0 +1,510 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eclipse - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">eclipse</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-18 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 7.数据库
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="eclipse">eclipse</h1>
+<h1 id="eclipse_1">eclipse</h1>
+<p>官网<a href="https://www.eclipse.org/">https://www.eclipse.org/</a></p>
+<h2 id="1">1.新建工作空间之后的操作</h2>
+<ol>
+<li>General –&gt; Workspace –&gt; UTF-8</li>
+<li>General –&gt; Editors –&gt; Associations –&gt; JSP –&gt; MyEclipse JSP Editor</li>
+<li>搜索jsp –&gt; UTF-8</li>
+<li>Java –&gt; Installed JREs –&gt;添加自己安装的jdk</li>
+<li>配置自己的Tomcat</li>
+<li>配置maven (1) installations 选择自己的maven (2)user settings 选择自己的配置，需要最后点击update settings。</li>
+</ol>
+<p>7.关闭自动更新，windows-&gt;preferences-&gt;Inst all/Update取消勾选Automatically find new updates and notify me 即可</p>
+<ol>
+<li>关闭校验，可选。可以关闭关闭的校验</li>
+</ol>
+<p>如果你是win7系统，还要修改字体：</p>
+<p><a href="https://www.jetbrains.com/lp/mono/">https://www.jetbrains.com/lp/mono/</a></p>
+<p>推荐使用mono</p>
+<p>第一步：C:\Windows\Fonts，找到Courier New，鼠标右键–&gt;显示</p>
+<p>第二步：Ceneral –&gt; Appearance –&gt; Colors and Fonts –&gt; Basic –&gt; Text Font –&gt; Edit，选择 JetBrains Mono 字体</p>
+<p>Eclipse在高分屏下图标过小的解决方法</p>
+<p><a href="https://www.cnblogs.com/wenziii/p/5599310.html">https://www.cnblogs.com/wenziii/p/5599310.html</a></p>
+<h2 id="2">2.规范类注释和方法注释</h2>
+<p>preferences–&gt;java–&gt;code style–&gt;code templates</p>
+<p>选中右边框内的comments–&gt;Types,点击edit</p>
+<p>推荐的模板：</p>
+<pre class="codehilite"><code>/**
+ * @Project: ${project_name}
+ * @Title: ${type_name}
+ * @Description: ${todo}
+ * @author: ${user}
+ * @date: ${date}${time}
+ * @company: webyun
+ * @Copyright: Copyright (c) 2015
+ * @version v1.0
+ */
+</code></pre>
+
+<p>–&gt;ok–&gt;Apply</p>
+<p>方法的注释</p>
+<pre class="codehilite"><code>/**
+ * @Title: ${todo}
+ * ${tags}
+ * @Description: ${todo}
+ * @date: ${date}${time}
+ * @author: ${user}
+ */
+</code></pre>
+
+<h2 id="3">3.自定义代码自动补全</h2>
+<p>1.每次输入都自动提示</p>
+<p>设置Window-&gt;preferences-&gt;Java-&gt;Editor-&gt;Content Assist</p>
+<p>再右下角Auto activation triggers for Java里面改为</p>
+<pre class="codehilite"><code>abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ({[
+</code></pre>
+
+<p>这样每次输入上面字母都会自动提示了</p>
+<p>你还可以修改下Auto activation delay,修改一下提示的延迟。</p>
+<p>2.用alt+/手动控制自动提示（推荐）</p>
+<p>Window-&gt;preferences-&gt;General-&gt;Keys 找到Content Assist</p>
+<p>首先Remove Binding(移除绑定),然后再Binding（按下Alt+/）</p>
+<p>When中选Editing Text就可以，OK</p>
+<p>现在在写代码的时候按下Alt+/就会有自动提示了。</p>
+<h2 id="4">4.安装插件</h2>
+<p>eclipse marketplace加速</p>
+<p>Preferences&gt;General&gt;Network Connections，如图中红色区域添加"8.8.8.8"谷歌dns即可解决</p>
+<p><img alt="image" src="assets/images/eclipse_6098.png" /></p>
+<h3 id="41sts">4.1.sts</h3>
+<p>spring 工具集，包括spring boot创建功能</p>
+<p><img alt="image" src="assets/images/eclipse_8891.png" /></p>
+<p>安装之后，修改配置和类的试试，会自动更新spring。需要配置下关闭自动更新，beans support ,选择 disable auto config detection。</p>
+<h3 id="42mybatismybatipse">4.2.mybatis插件mybatipse</h3>
+<p><img alt="image" src="assets/images/eclipse_6655.png" /></p>
+<p>1：要查找某一个方法</p>
+<p>在dao接口中某一个方法中 按住 Ctrl键 鼠标指到方法名称上 选择open xml 就会自动跳转</p>
+<p>2：自动生成resultMap 安装键盘 alt + / 会弹出提示框</p>
+<p>3：引用resultMap</p>
+<p>4：对mapper文件进行检查 会自动根据 domain文件进行检查 每次修改xml文件时都会进行检查 很费性能。等写完以后可以在进行检查 检查完以后可以在关闭</p>
+<h3 id="43p3c">4.3.P3C</h3>
+<p>阿里巴巴的代码检验工具</p>
+<p>Help » Install New Software then enter this update site URL</p>
+<p><a href="https://p3c.alibaba.com/plugin/eclipse/update">https://p3c.alibaba.com/plugin/eclipse/update</a></p>
+<h3 id="44-mat">4.4. MAT</h3>
+<p>分析JVM dump 文件</p>
+<h3 id="45decompiler">4.5.Decompiler</h3>
+<p>反编译插件 <img alt="image" src="assets/images/eclipse_6079.png" /></p>
+<p>设置 <img alt="image" src="assets/images/eclipse_1110.png" /></p>
+<h3 id="46findbugs">4.6.findbugs</h3>
+<p>Help-&gt;InstallNew Software</p>
+<p><a href="http://findbugs.cs.umd.edu/eclipse">http://findbugs.cs.umd.edu/eclipse</a></p>
+<p><img alt="image" src="assets/images/eclipse_749.png" /></p>
+<h3 id="47lombok">4.7.lombok</h3>
+<p>1.下载 lombok.jar(https://projectlombok.org/download.html)</p>
+<p>2.将 lombok.jar 放在eclipse安装目录下，和 eclipse.ini 文件平级的。</p>
+<p><img alt="image" src="assets/images/eclipse_3953.png" /></p>
+<p>3.运行lombok.jar。在lombok.jar 的目录下，运行：</p>
+<p><code>java -jar lombok.jar</code></p>
+<p>a.运行后会弹框如下框，直接点确定</p>
+<p><img alt="image" src="assets/images/eclipse_8275.png" /></p>
+<p>b.点specify location 按钮，选择eclipse的安装目录，选择到eclipse层即可。</p>
+<p><img alt="image" src="assets/images/eclipse_7479.png" /></p>
+<p>按如下图步骤点击install即可</p>
+<p><img alt="image" src="assets/images/eclipse_721.png" /></p>
+<p>c.成功后如下图：</p>
+<p><img alt="image" src="assets/images/eclipse_8009.png" /></p>
+<p>黑框框也多了很多log：</p>
+<p><img alt="image" src="assets/images/eclipse_9891.png" /></p>
+<p>4.如果想看看是否真的安装成功，可以在 eclipse.ini 中看看，我的环境是多了一行(-javaagent:D:\Program Files\eclipse\lombok.jar)</p>
+<p><img alt="image" src="assets/images/eclipse_4241.png" /></p>
+<p>5.重启eclipse，再clean project。</p>
+<h3 id="48uml">4.8.uml</h3>
+<p>教程：<a href="https://www.jianshu.com/p/6239c916fc83">https://www.jianshu.com/p/6239c916fc83</a></p>
+<p>安装GEF:<a href="http://download.eclipse.org/tools/gef/gef4/updates/releases">http://download.eclipse.org/tools/gef/gef4/updates/releases</a></p>
+<p>安装AmaterasUML：<a href="https://takezoe.github.io/amateras-update-site/">https://takezoe.github.io/amateras-update-site/</a></p>
+<h2 id="5">5.书签</h2>
+<p>Eclipse中可以在编辑器的任意一行添加书签。您可以使用书签作为提示信息，或者使用书签快速定位到文件中的指定的行</p>
+<h3 id="51">5.1.添加书签</h3>
+<p>如果你想设置书签，你只需要在垂直标尺上右击鼠标并选择能 "Add Bookmark" 即可。</p>
+<p><img alt="image" src="assets/images/eclipse_9872.jpeg" /></p>
+<p>输入书签名称，如下图所示</p>
+<p><img alt="image" src="assets/images/eclipse_9479.jpeg" /></p>
+<p>垂直标尺中会出现书签图标。 此外，在"书签(Bookmark)"视图中的表中添加了一行。</p>
+<p><img alt="image" src="assets/images/eclipse_8893.jpeg" /></p>
+<h3 id="52">5.2.打开书签视图</h3>
+<p>要打开书签视图 - 单击窗口菜单，然后选择Show View → Other。</p>
+<p>在过滤器文本框中输入Bookmark。</p>
+<p>在General下，选择Bookmark。</p>
+<p>单击确定(Ok)。</p>
+<p><img alt="image" src="assets/images/eclipse_4747.jpeg" /></p>
+<p>使用书签视图</p>
+<p>"书签"视图显示在工作区中的资源中放置书签。</p>
+<p><img alt="image" src="assets/images/eclipse_7774.jpeg" /></p>
+<h2 id="6">6.任务管理</h2>
+<p>程序员喜欢在它们的代码中放置TODO标记，用作对需要完成的任务的提醒。其中包含单词TODO的Java代码中的注释将被识别为任务，并显示在标记栏和任务视图中。</p>
+<p><img alt="image" src="assets/images/eclipse_5738.jpeg" /></p>
+<h3 id="61">6.1.添加任务</h3>
+<p>Eclipse编辑器可用于通过右键单击标记栏并选择添加任务来将任务与正在编辑的文件相关联。 在出现的对话框中输入任务描述，并从优先级下拉列表中选择一个优先级，然后单击确定(Ok)按钮。</p>
+<p><img alt="image" src="assets/images/eclipse_679.jpeg" /></p>
+<h3 id="62">6.2.删除任务</h3>
+<p>要使用Eclipse编辑器删除任务，请右键单击标记栏中的任务图标，然后选择"删除任务(Remove task tag)"菜单项。</p>
+<p><img alt="image" src="assets/images/eclipse_9947.jpeg" /></p>
+<h3 id="63">6.3.打开任务视图</h3>
+<p>要打开"任务(Tasks)"视图 - 单击窗口菜单，然后选择Show View → Other。</p>
+<p>在过滤器文本框中输入Tasks。</p>
+<p>在General下，选择Tasks。</p>
+<p>单击"确定(OK)"。</p>
+<p><img alt="image" src="assets/images/eclipse_101.png" /></p>
+<p>使用任务视图</p>
+<p>任务视图可用于查看所有任务并添加与任何资源不相关的任务。</p>
+<p><img alt="image" src="assets/images/eclipse_8957.jpeg" /></p>
+<p>它也可以用于</p>
+<ul>
+<li>更改与任务相关联的优先级。</li>
+<li>将任务标记为已完成。</li>
+<li>删除任务或所有已完成的任务。</li>
+</ul>
+<h2 id="7">7.其他</h2>
+<h3 id="71jsp">7.1.创建jsp模板</h3>
+<p>eclipse默认创建的jsp，很多的时候不是我们希望要的。所以需要我们去创建新的模板</p>
+<p>设置步骤如下： eclipse – &gt;perferences - &gt;web -&gt;jsp - jsp files -Editor -&gt;templates 在这里可以设置模板。</p>
+<pre class="codehilite"><code>######################################  代码如下  #################################################
+&lt;%@ page language=&quot;java&quot; contentType=&quot;text/html; charset=UTF-8&quot; pageEncoding=&quot;UTF-8&quot;%&gt;
+&lt;%
+    String path = request.getContextPath();
+    String basePath = request.getScheme()+&quot;://&quot;+request.getServerName()+&quot;:&quot;+request.getServerPort()+path+&quot;/&quot;;
+    %&gt;
+&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.01 Transitional//EN&quot;&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;base href=&quot;&lt;%=basePath%&gt;&quot;&gt;
+&lt;title&gt;标题&lt;/title&gt;
+&lt;meta http-equiv=&quot;pragma&quot; content=&quot;no-cache&quot;&gt;
+&lt;meta http-equiv=&quot;cache-control&quot; content=&quot;no-cache&quot;&gt;
+&lt;meta http-equiv=&quot;expires&quot; content=&quot;0&quot;&gt;
+&lt;meta http-equiv=&quot;keywords&quot; content=&quot;keyword1,keyword2,keyword3&quot;&gt;
+&lt;meta http-equiv=&quot;description&quot; content=&quot;This is my page&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    ${cursor}
+&lt;/body&gt;
+&lt;/html&gt;
+######################################  代码 end  #################################################
+</code></pre>
+
+<p>注意要将：context设置成New JSP,之后创建jsp的时候，选择自己创建的模板就可以啦。</p>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/11.%E8%BE%85%E5%8A%A9%E5%BC%80%E5%8F%91/IDE/eclipse.html">https://lucksnow1989.github.io/article/11.辅助开发/IDE/eclipse.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_1">资源文件</h2>
+<h3 id="_2">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/eclipse_6098.png" /></li>
+<li><img alt="图片" src="assets/images/eclipse_8891.png" /></li>
+<li><img alt="图片" src="assets/images/eclipse_6655.png" /></li>
+<li><img alt="图片" src="assets/images/eclipse_6079.png" /></li>
+<li><img alt="图片" src="assets/images/eclipse_1110.png" /></li>
+<li><img alt="图片" src="assets/images/eclipse_749.png" /></li>
+<li><img alt="图片" src="assets/images/eclipse_3953.png" /></li>
+<li><img alt="图片" src="assets/images/eclipse_8275.png" /></li>
+<li><img alt="图片" src="assets/images/eclipse_7479.png" /></li>
+<li><img alt="图片" src="assets/images/eclipse_721.png" /></li>
+<li><img alt="图片" src="assets/images/eclipse_8009.png" /></li>
+<li><img alt="图片" src="assets/images/eclipse_9891.png" /></li>
+<li><img alt="图片" src="assets/images/eclipse_4241.png" /></li>
+<li><img alt="图片" src="assets/images/eclipse_9872.jpeg" /></li>
+<li><img alt="图片" src="assets/images/eclipse_9479.jpeg" /></li>
+<li><img alt="图片" src="assets/images/eclipse_8893.jpeg" /></li>
+<li><img alt="图片" src="assets/images/eclipse_4747.jpeg" /></li>
+<li><img alt="图片" src="assets/images/eclipse_7774.jpeg" /></li>
+<li><img alt="图片" src="assets/images/eclipse_5738.jpeg" /></li>
+<li><img alt="图片" src="assets/images/eclipse_679.jpeg" /></li>
+<li><img alt="图片" src="assets/images/eclipse_9947.jpeg" /></li>
+<li><img alt="图片" src="assets/images/eclipse_101.png" /></li>
+<li><img alt="图片" src="assets/images/eclipse_8957.jpeg" /></li>
+</ul>
+<h3 id="_3">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_4">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/7.数据库/">返回分类</a></li>
+</ul>
+<h2 id="_5">标签</h2>
+<p><code>7.数据库</code> <code>eclipse</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

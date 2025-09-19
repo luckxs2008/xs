@@ -1,0 +1,1052 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.JSP - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">3.JSP</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-18 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 7.数据库
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="3jsp">3.JSP</h1>
+<h1 id="3jsp_1">3.JSP</h1>
+<h2 id="1jsp">1.JSP基础</h2>
+<pre class="codehilite"><code>JSP基础
+
+1. jsp的作用：
+  * Servlet：
+    &gt; 缺点：不适合设置html响应体，需要大量的response.getWriter().print(&quot;&lt;html&gt;&quot;)
+    &gt; 优点：动态资源，可以编程。
+  * html：
+    &gt; 缺点：html是静态页面，不能包含动态信息
+    &gt; 优点：不用为输出html标签而发愁
+  * jsp(java server pages)：
+    &gt; 优点：在原有html的基础上添加java脚本，构成jsp页面。
+
+2. jsp和Servlet的分工：
+  * JSP：
+    &gt; 作为请求发起页面，例如显示表单、超链接。
+    &gt; 作为请求结束页面，例如显示数据。
+  * Servlet：
+    &gt; 作为请求中处理数据的环节。
+
+3. jsp的组成
+  * jsp = html + java脚本 + jsp标签(指令)
+  * jsp中无需创建即可使用的对象一共有9个，被称之为9大内置对象。例如：request对象、out对象
+  * 3种java脚本：
+    &gt; &lt;%...%&gt;：java代码片段(常用)，用于定义0~N条Java语句！方法内能写什么，它就可以放什么！
+    &gt; &lt;%=...%&gt;：java表达式，用于输出(常用)，用于输出一条表达式（或变量）的结果。response.getWriter().print( ... );这里能放什么，它就可以放什么！
+    &gt; &lt;%!...%&gt;：声明，用来创建类的成员变量和成员方法(基本不用，但容易被考到)，类体中可以放什么，它就可以放什么！
+
+
+    案例：演示jsp中java脚本的使用！
+    案例：演示jsp与servlet分工！
+
+4. jsp原理（理解）
+  * jsp其实是一种特殊的Servlet
+    &gt; 当jsp页面第一次被访问时，服务器会把jsp编译成java文件（这个java其实是一个servlet类）
+    &gt; 然后再把java编译成.class
+    &gt; 然后创建该类对象
+    &gt; 最后调用它的service()方法
+    &gt; 第二次请求同一jsp时，直接调用service()方法。
+  * 在tomcat的work目录下可以找到jsp对应的.java源代码。
+  * 查看jsp对应java文件：
+    &gt; java脚本
+    &gt; html
+5. jsp注释
+  * &lt;%-- ... --%&gt;：当服务器把jsp编译成java文件时已经忽略了注释部分！
+  &lt;!--fdsafdsa--&gt;：html注释
+
+＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝
+
+Cookie
+
+1. Http协议与Cookie（了解）
+  * Cookie是HTTP协议制定的！先由服务器保存Cookie到浏览器，再下次浏览器请求服务器时把上一次请求得到Cookie再归还给服务器
+  * 由服务器创建保存到客户端浏览器的一个键值对！服务器保存Cookie的响应头：Set-Cookie: aaa=AAA  Set-Cookie: bbb=BBB
+    &gt; response.addHeader(&quot;Set-Cookie&quot;, &quot;aaa=AAA&quot;);response.addHeader(&quot;Set-Cookie&quot;, &quot;bbb=BBB&quot;);
+  * 当浏览器请求服务器时，会把该服务器保存的Cookie随请求发送给服务器。浏览器归还Cookie的请求头：Cookie: aaa=AAA; bbb=BBB
+  * Http协议规定（保证不给浏览器太大压力）：
+    &gt; 1个Cookie最大4KB
+    &gt; 1个服务器最多向1个浏览器保存20个Cookie
+    &gt; 1个浏览器最多可以保存300个Cookie
+  * 浏览器大战：因为浏览器竞争很激励，所以很多浏览器都会在一定范围内违反HTTP规定，但也不会让一个Cookie为4GB！
+
+2. Cookie的用途
+  * 服务器使用Cookie来跟踪客户端状态！
+  * 保存购物车(购物车中的商品不能使用request保存，因为它是一个用户向服务器发送的多个请求信息)
+  * 显示上次登录名(也是一个用户多个请求)
+
+  **********Cookie是不能跨浏览器的！***********
+
+3. JavaWeb中使用Cookie
+  * 原始方式（了解）：
+    &gt; 使用response发送Set-Cookie响应头
+    &gt; 使用request获取Cookie请求头
+  * 便捷方式（精通）：
+    &gt; 使用repsonse.addCookie()方法向浏览器保存Cookie
+    &gt; 使用request.getCookies()方法获取浏览器归还的Cookie
+
+  Cookie第一例：
+    &gt; 一个jsp保存cookie, a.jsp
+    &gt; 另一个jsp获取浏览器归还的cookie！ b.jsp
+
+4. Cookie详解
+  * Cookie不只有name和value两个属性
+  * Cookie的maxAge（掌握）：Cookie的最大生命，即Cookie可保存的最大时长。以秒为单位，例如：cookie.setMaxAge(60)表示这个Cookie会被浏览器保存到硬盘上60秒
+    &gt; maxAge&gt;0：浏览器会把Cookie保存到客户机硬盘上，有效时长为maxAge的值决定。
+    &gt; maxAge&lt;0：Cookie只在浏览器内存中存在，当用户关闭浏览器时，浏览器进程结束，同时Cookie也就死亡了。
+    &gt; maxAge=0：浏览器会马上删除这个Cookie！
+  * Cookie的path（理解）：
+    &gt; Cookie的path并不是设置这个Cookie在客户端的保存路径！！！
+    &gt; Cookie的path由服务器创建Cookie时设置
+    &gt; 当浏览器访问服务器某个路径时，需要归还哪些Cookie给服务器呢？这由Cookie的path决定。
+    &gt; 浏览器访问服务器的路径，如果包含某个Cookie的路径，那么就会归还这个Cookie。
+    &gt; 例如：
+      &lt;&gt; aCookie.path=/day11_1/; bCookie.path=/day11_1/jsps/; cCookie.path=/day11_1/jsps/cookie/;
+      &lt;&gt; 访问：/day11_1/index.jsp时，归还：aCookie
+      &lt;&gt; 访问：/day11_1/jsps/a.jsp时，归还：aCookie、bCookie
+      &lt;&gt; 访问：/day11_1/jsps/cookie/b.jsp时，归还：aCookie、bCookie、cCookie
+    &gt; Cookie的path默认值：当前访问路径的父路径。例如在访问/day11_1/jsps/a.jsp时，响应的cookie，那么这个cookie的默认path为/day11_1/jsps/
+  * Cookie的domain（了解）
+    &gt; domain用来指定Cookie的域名！当多个二级域中共享Cookie时才有用。
+    &gt; 例如；www.baidu.com、zhidao.baidu.com、news.baidu.com、tieba.baidu.com之间共享Cookie时可以使用domain
+    &gt; 设置domain为：cookie.setDomain(&quot;.baidu.com&quot;);
+    &gt; 设置path为：cookie.setPath(&quot;/&quot;);
+
+
+Cookie中不能存在中文！！！
+
+// 保存
+Cookie c = new Cookie(&quot;username&quot;, URLEncoder.encode(&quot;张三&quot;, &quot;utf-8&quot;));//出错！
+response.addCookie(c);
+
+// 获取
+Cookie[] cs = request.getCookies();
+if(cs != null) {
+  for(Cookie c : cs){
+    if(&quot;username&quot;.equals(c.getName())) {
+      String username = c.getValue();
+      username = URLDecoder.decode(username, &quot;utf-8&quot;);
+    }
+  }
+}
+
+============================================
+
+HttpSession(*****)
+
+1. HttpSession概述
+  * HttpSession是由JavaWeb提供的，用来会话跟踪的类。session是服务器端对象，保存在服务器端！！！
+  * HttpSession是Servlet三大域对象之一(request、session、application(ServletContext))，所以它也有setAttribute()、getAttribute()、removeAttribute()方法
+  * HttpSession底层依赖Cookie，或是URL重写！
+
+2. HttpSession的作用
+  * 会话范围：会话范围是某个用户从首次访问服务器开始，到该用户关闭浏览器结束！
+    &gt; 会话：一个用户对服务器的多次连贯性请求！所谓连贯性请求，就是该用户多次请求中间没有关闭浏览器！
+  * 服务器会为每个客户端创建一个session对象，session就好比客户在服务器端的账户，它们被服务器保存到一个Map中，这个Map被称之为session缓存！
+    &gt; Servlet中得到session对象：HttpSession session = request.getSession();
+    &gt; Jsp中得到session对象：session是jsp内置对象之下，不用创建就可以直接使用！
+  * session域相关方法：
+    &gt; void setAttribute(String name, Object value);
+    &gt; Object getAttribute(String name);
+    &gt; void removeAttribute(String name);
+
+3. 案例1：演示session中会话的多次请求中共享数据
+  * AServlet：向session域中保存数据
+  * BServlet：从session域中获取数据
+  * 演示：
+    &gt; 第一个请求：访问AServlet
+    &gt; 第二个请求：访问BServlet
+
+4. 案例2：演示保存用户登录信息（精通）
+  * 案例相关页面和Servlet：
+    &gt; login.jsp：登录页面
+    &gt; succ1.jsp：只有登录成功才能访问的页面
+    &gt; succ2.jsp：只有登录成功才能访问的页面
+    &gt; LoginServlet：校验用户是否登录成功！
+  * 各页面和Servlet内容：
+    &gt; login.jsp：提供登录表单，提交表单请求LoginServlet
+    &gt; LoginServlet：获取请求参数，校验用户是否登录成功
+      &lt;&gt; 失败：保存错误信息到request域，转发到login.jsp(login.jsp显示request域中的错误信息)
+      &lt;&gt; 成功：保存用户信息到session域中，重定向到succ1.jsp页面，显示session域中的用户信息
+    &gt; succ1.jsp：从session域获取用户信息，如果不存在，显示&quot;您还没有登录&quot;。存在则显示用户信息
+    &gt; succ2.jsp：从session域获取用户信息，如果不存在，显示&quot;您还没有登录&quot;。存在则显示用户信息
+
+  只要用户没有关闭浏览器，session就一直存在，那么保存在session中的用户信息也就一起存在！那么用户访问succ1和succ2就会通过！
+
+5. HttpSession原理（理解）
+  * request.getSession()方法：
+    &gt; 获取Cookie中的JSESSIONID：
+      &lt;&gt; 如果sessionId不存在，创建session，把session保存起来，把新创建的sessionId保存到Cookie中
+      &lt;&gt; 如果sessionId存在，通过sessionId查找session对象，如果没有查找到，创建session，把session保存起来，把新创建的sessionId保存到Cookie中
+      &lt;&gt; 如果sessionId存在，通过sessionId查找到了session对象，那么就不会再创建session对象了。
+      &lt;&gt; 返回session
+    &gt; 如果创建了新的session，浏览器会得到一个包含了sessionId的Cookie，这个Cookie的生命为-1，即只在浏览器内存中存在，如果不关闭浏览器，那么Cookie就一直存在。
+    &gt; 下次请求时，再次执行request.getSession()方法时，因为可以通过Cookie中的sessionId找到session对象，所以与上一次请求使用的是同一session对象。
+
+  * 服务器不会马上给你创建session，在第一次获取session时，才会创建！request.getSession();
+
+  * request.getSession(false)、request.getSession(true)、request.getSession()，后两个方法效果相同，
+    &gt; 第一个方法：如果session缓存中(如果cookie不存在)，不存在session，那么返回null，而不会创建session对象。
+
+6. HttpSession其他方法： 
+  * String getId()：获取sessionId；
+  * int getMaxInactiveInterval()：获取session可以的最大不活动时间（秒），默认为30分钟。当session在30分钟内没有使用，那么Tomcat会在session池中移除这个session；
+  * void invalidate()：让session失效！调用这个方法会被session失效，当session失效后，客户端再次请求，服务器会给客户端创建一个新的session，并在响应中给客户端新session的sessionId；
+  * boolean isNew()：查看session是否为新。当客户端第一次请求时，服务器为客户端创建session，但这时服务器还没有响应客户端，也就是还没有把sessionId响应给客户端时，这时session的状态为新。
+
+7. web.xml中配置session的最大不活动时间
+    &lt;session-config&gt;
+        &lt;session-timeout&gt;30&lt;/session-timeout&gt;
+    &lt;/session-config&gt;
+
+8. URL重写（理解）
+
+　　就是把所有的页面中的路径，都使用response.encodeURL(&quot;..&quot;)处理一下！
+
+  * session依赖Cookie，目的是让客户端发出请求时归还sessionId，这样才能找到对应的session
+  * 如果客户端禁用了Cookie，那么就无法得到sessionId，那么session也就无用了！
+  * 也可以使用URL重写来替代Cookie
+    &gt; 让网站的所有超链接、表单中都添加一个特殊的请求参数，即sessionId
+    &gt; 这样服务器可以通过获取请求参数得到sessionId，从而找到session对象。
+  * response.encodeURL(String url)
+    &gt; 该方法会对url进行智能的重写：当请求中没有归还sessionid这个cookie，那么该方法会重写url，否则不重写！当然url必须是指向本站的url。
+
+9. 一次性图形验证码
+  * 编写VerifyCode，用来生成一次图形验证码
+  * 编写VerfiyServlet：
+    &gt; 使用VerfiyCode来生成图形验证码
+    &gt; 把文本保存到session中
+    &gt; 把图片响应给客户。
+  * 在login.jsp页面中
+    &gt; &lt;img&gt;元素请求VerfiyServlet，页面中显示图形验证码
+    &gt; 表单给出用户输入的验证码
+  * 在LoginServlet中
+    &gt; 获取用户输入的验证码，请求参数！！！
+    &gt; 获取session中保存的真正的验证码文本，这是在打开login.jsp时已经保存到session中的
+    &gt; 比较用户输入的验证码与session中真正的验证码
+</code></pre>
+
+<h2 id="2-jstl">2. JSTL</h2>
+<pre class="codehilite"><code>Apache提供的标签库，jar包：jstl-1.2.jar，如果傅MyEclipse，它会在我们导入jar包，无需自己导入，如果没有使用MyEclipse那么需要自行导入。
+
+------------------
+
+导入JSTL核心标签库
+&lt;%taglib prefix=&quot;c&quot; uri=&quot;http://java.sun.com/jstl/core&quot;%&gt;
+
+
+&lt;c:set&gt; 
+* &lt;c:set var=&quot;a&quot; value=&quot;hello&quot;/&gt; 创建名为a,值为hello的域属性，范围：page
+* &lt;c:set var=&quot;a&quot; value=&quot;hello&quot; scope=&quot;session&quot;/&gt; 范围为session
+
+&lt;c:out&gt;
+* &lt;c:out value=&quot;aaa&quot;/&gt; 输出字符串aaa
+* &lt;c:out value=&quot;${aaa&quot;/&gt; 输出域属性aaa，其中与${aaa}相同
+* &lt;c:out value=&quot;${aaa}&quot; default=&quot;xxx&quot;/&gt;如果${aaa}不存在，那么输出xxx字符串
+* &lt;c:out value=&quot;${aaa}&quot; escapeXml=&quot;true&quot;/&gt;如果${aaa}中包含特殊字符，那么转义它。这可以防止javascript攻击
+
+&lt;c:remove&gt;
+* &lt;c:remove var=&quot;a&quot;/&gt; 删除名为a的域属性
+* &lt;c:remove var=&quot;a&quot; scope=&quot;page&quot;/&gt; 删除page域中名为a的域属性
+
+&lt;c:url&gt;
+* &lt;c:url value=&quot;/AServlet&quot;/&gt; 输出URL：/项目名/AServlet
+* &lt;c:url value=&quot;/AServlet&quot; var=&quot;url&quot; scope=&quot;page&quot;/&gt; 把生成的url保存到page域中，而不会输出
+* &lt;c:url value=&quot;/AServlet&quot;&gt;：输出URL：/项目名/AServlet?username=%xx%xx%xx%xx%xx%xx，其中张三会被URL编码
+   &lt;c:param name=&quot;username&quot; value=&quot;张三&quot;/&gt;
+  &lt;/c:url/&gt;
+
+&lt;c:if&gt;
+* &lt;c:if test=&quot;${条件}&quot;&gt; 当条件为true时执行标签体内容
+    hello
+  &lt;/c:if&gt;
+
+&lt;c:choose&gt;
+* &lt;c:choose&gt;
+    &lt;c:when test=&quot;${条件1}&quot;&gt;a&lt;/c:when&gt;
+    &lt;c:when test=&quot;${条件2}&quot;&gt;b&lt;/c:when&gt;
+    &lt;c:when test=&quot;${条件3}&quot;&gt;c&lt;/c:when&gt;
+    &lt;c:otherwise&gt;d&lt;/c:otherwise&gt;
+  &lt;/c:choose&gt;
+
+  等同与：
+  if() {
+  } esle if() {
+  } esle if() {
+  } else if() {
+  } else {
+  }
+
+-------------
+
+&lt;c:forEach&gt;
+
+可以用来遍历数组、List、Map、
+
+1. 计数循环
+
+&lt;c:forEach begin=&quot;1&quot; end=&quot;10&quot; var=&quot;i&quot;&gt;
+ ${i}
+&lt;/c:forEach&gt;
+等同于
+for(int i = 1; i &lt;= 10; i++) {
+  out.println(i);
+}
+
+
+&lt;c:forEach begin=&quot;1&quot; end=&quot;10&quot; var=&quot;i&quot; step=&quot;2&quot;&gt;
+ ${i}
+&lt;/c:forEach&gt;
+等同于
+for(int i = 1; i &lt;= 10; i+=2) {
+  out.println(i);
+}
+
+-------------
+
+2. 遍历数组
+
+&lt;%
+String[] names = {&quot;zhangSan&quot;, &quot;liSi&quot;, &quot;wangWu&quot;, &quot;zhaoLiu&quot;};
+pageContext.setAttribute(&quot;ns&quot;, names);
+%&gt;
+&lt;c:forEach var=&quot;item &quot; items=&quot;${ns } &quot;&gt;
+    &lt;c:out value=&quot;name: ${item } &quot;/&gt;&lt;br/&gt;
+&lt;/c:forEach&gt;
+
+
+-------------
+
+3. 遍历List
+
+&lt;%
+    List&lt;String&gt; names = new ArrayList&lt;String&gt;();
+    names.add(&quot;zhangSan&quot;);
+    names.add(&quot;liSi&quot;);
+    names.add(&quot;wangWu&quot;);
+    names.add(&quot;zhaoLiu&quot;);
+    pageContext.setAttribute(&quot;ns&quot;, names);
+%&gt;
+&lt;c:forEach var=&quot;item&quot; items=&quot;${ns }&quot;&gt; 
+    &lt;c:out value=&quot;name: ${item }&quot;/&gt;&lt;br/&gt;
+&lt;/c:forEach&gt;
+
+-------------
+
+4. 遍历Map
+
+&lt;%
+    Map&lt;String,String&gt; stu = new LinkedHashMap&lt;String,String&gt;();
+    stu.put(&quot;number&quot;, &quot;N_1001&quot;);
+    stu.put(&quot;name&quot;, &quot;zhangSan&quot;);
+    stu.put(&quot;age&quot;, &quot;23&quot;);
+    stu.put(&quot;sex&quot;, &quot;male&quot;);
+    pageContext.setAttribute(&quot;stu&quot;, stu);
+%&gt;
+&lt;c:forEach var=&quot;item &quot; items=&quot;${stu }&quot;&gt;
+    &lt;c:out value=&quot;${item.key }: ${item.value } &quot;/&gt;&lt;br/&gt;
+&lt;/c:forEach&gt;
+
+
+-------------
+
+5. 循环状态对象
+
+循环状态对象是用来说明循环的状态的，属性如下：
+count：int类型，当前以遍历元素的个数；
+index：int类型，当前元素的下标；
+first：boolean类型，是否为第一个元素；
+last：boolean类型，是否为最后一个元素；
+current：Object类型，表示当前项目。
+
+&lt;c:forEach var=&quot;item&quot; items=&quot;${ns }&quot; varStatus=&quot;vs&quot; &gt;
+    &lt;c:if test=&quot;${vs.first } &quot;&gt;第一行：&lt;/c:if&gt;
+    &lt;c:if test=&quot;${vs.last } &quot;&gt;最后一行：&lt;/c:if&gt;
+    &lt;c:out value=&quot;第${vs.count } 行: &quot;/&gt;
+    &lt;c:out value=&quot;[${vs.index } ]: &quot;/&gt;
+    &lt;c:out value=&quot;name: ${vs.current } &quot;/&gt;&lt;br/&gt;
+&lt;/c:forEach&gt;
+
+
+------------------
+
+导入JSTL格式化标签库
+
+&lt;%@ taglib prefix=&quot;fmt&quot; uri=&quot;http://java.sun.com/jsp/jstl/fmt&quot; %&gt;
+
+&lt;%
+    Date date = new Date();
+    pageContext.setAttribute(&quot;d&quot;, date);
+%&gt;
+&lt;fmt:formatDate value=&quot;${d }&quot; pattern=&quot;yyyy-MM-dd HH:mm:ss &quot;/&gt;
+
+---------
+
+&lt;%
+    double d1 = 3.5;
+    double d2 = 4.4; 
+    pageContext.setAttribute(&quot;d1&quot;, d1);
+    pageContext.setAttribute(&quot;d2&quot;, d2);
+%&gt;
+&lt;fmt:formatNumber value=&quot;${d1 }&quot; pattern=&quot;0.00 &quot;/&gt;&lt;br/&gt;
+&lt;fmt:formatNumber value=&quot;${d2 }&quot; pattern=&quot;#.## &quot;/&gt;
+
+* pattern：0.00，表示小数不足两位时，使用0补足两位
+* pattern：#.##，表示小数不足两位时，有几位显示几位，不会补足
+
+
+============================
+============================
+============================
+
+
+自定义标签
+
+自定义标签：
+
+1. 实现Tag接口，即传统标签。不建议使用！
+2. 实现SimpleTag接口，即简单标签。建议使用！
+
+JavaWeb中还提供了SimpleTagSupport类，继承它要比实现SimpleTag接口方便。
+
+-----------------
+
+步骤：
+1. 标签处理类：继承SimpleTagSupport类
+public class HelloTag extends SimpleTagSupport {
+
+    public void doTag() throws JspException, IOException {
+        // 获取JspContext对象，再获取out对象，再向页面输出
+        // 获取到的JspContext其实就是当前页面的pageContext对象
+        this.getJspContext().getOut().write(&quot;&lt;p&gt;Hello SimpleTag!&lt;/p&gt;&quot;) ;
+    }
+}
+
+2. 标签描述符文件(tld)
+
+/WEB-INF/tlds/itcast.tld
+
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;taglib version=&quot;2.0&quot; xmlns=&quot;http://java.sun.com/xml/ns/j2ee&quot;
+    xmlns:xml=&quot;http://www.w3.org/XML/1998/namespace&quot; 
+    xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
+    xsi:schemaLocation=&quot;http://java.sun.com/xml/ns/j2ee 
+                        http://java.sun.com/xml/ns/j2ee/web-jsptaglibrary_2_0.xsd &quot;&gt;
+
+    &lt;tlib-version&gt;1.0&lt;/tlib-version&gt; 
+    &lt;short-name&gt;itcast&lt;/short-name&gt; 
+    &lt;uri&gt;http://www.itcast.cn/tags&lt;/uri&gt; 
+    &lt;tag&gt; 
+        &lt;name&gt;hello&lt;/name&gt; &lt;!--标签名称--&gt;
+        &lt;tag-class&gt;cn.itcast.tag.HelloTag&lt;/tag-class&gt; &lt;!--标签处理类名称--&gt;
+        &lt;body-content&gt;empty&lt;/body-content&gt; &lt;!--标签体为空，即空标签--&gt;
+    &lt;/tag&gt;
+&lt;/taglib&gt;
+
+3. jsp页面中使用自定义标签
+
+&lt;%@ taglib prefix=&quot;it&quot;  uri=&quot;/WEB-INF/hello.tld&quot;  %&gt;
+......
+&lt;it:hello/&gt;
+
+----------------------
+
+有标签体的标签
+
+1. 标签处理类
+public class HelloTag extends SimpleTagSupport {
+    public void doTag() throws JspException, IOException {
+        PageContext pc = (PageContext) this.getJspContext();
+        HttpServletRequest req = (HttpServletRequest) pc.getRequest();
+        String s = req.getParameter(&quot;exec&quot;);
+        if(s != null &amp;&amp; s.endsWith(&quot;true&quot;)) {
+            // 获取标签体对象
+            JspFragment body = this.getJspBody() ;
+            // 执行标签体
+            body.invoke (null);
+        }
+
+    }
+}
+
+2. tld
+
+    &lt;tag&gt;
+        &lt;name&gt;hello&lt;/name&gt;
+        &lt;tag-class&gt;cn.itcast.tags.HelloTag&lt;/tag-class&gt;
+        &lt;body-content&gt;scriptless&lt;/body-content&gt; &lt;!--标签体内容不可以是java脚本，但可以是el、jstl等--&gt;
+    &lt;/tag&gt;
+
+----------------------
+
+不执行标签下面的页面内容
+
+    public void doTag() throws JspException, IOException {
+        this.getJspContext().getOut().print(&quot;&lt;h1&gt;只能看到我！&lt;/h1&gt;&quot;);
+        throw new SkipPageException();
+    }
+
+----------------------
+
+带有属性的标签
+
+public class IfTag extends SimpleTagSupport {
+    private boolean test;//设置属性，提供getter/setter方法
+    public boolean isTest() {
+        return test;
+    }
+    public void setTest (boolean test) {
+        this.test = test;
+    }
+    @Override
+    public void doTag() throws JspException, IOException {
+        if(test) {//如果test为true，执行标签体内容
+            this.getJspBody().invoke(null);
+        } 
+    }
+}
+
+    &lt;tag&gt; 
+        &lt;name&gt;if&lt;/name&gt; 
+        &lt;tag-class&gt;cn.itcast.tag.IfTag&lt;/tag-class&gt; 
+        &lt;body-content&gt;scriptless&lt;/body-content&gt;
+        &lt;!--部署属性--&gt;
+        &lt;attribute&gt; 
+            &lt;name&gt;test&lt;/name&gt; &lt;!--属性名--&gt;
+            &lt;required&gt;true&lt;/required&gt; &lt;!--属性是否为必须的--&gt;
+            &lt;rtexprvalue&gt;true&lt;/rtexprvalue&gt; &lt;!--属性值是否可以为EL或JSTL等--&gt;
+        &lt;/attribute&gt; 
+    &lt;/tag&gt;
+
+-------------------
+
+MVC
+
+1. 什么是MVC
+　　MVC模式（Model-View-Controller）是软件工程中的一种软件架构模式，把软件系统分为三个基本部分：模型（Model）、视图（View）和控制器（Controller）。
+
+* 控制器Controller：对请求进行处理，负责请求转发；
+* 视图View：界面设计人员进行图形界面设计；
+* 模型Model：程序编写程序应用的功能（实现算法等等）、数据库管理；
+
+2. Java与MVC
+
+JSP Model1第一代：JSP + DB
+JSP Model1第二代：JSP + javabean + DB
+JSP Model2：JSP + Servlet + JavaBean + DB
+
+-------------------
+
+JavaWeb三层框架
+
+* Web层（表述层）：与Web相关的，例如jsp、servlet都是Web层
+* Business层（业务逻辑层）：封装业务逻辑，通常对应一个业务功能，例如登录、注册都是一个业务功能。
+* Data层（数据访问层）：封装对数据库的操作，通常对应一次对数据库的访问，例如添加、修改、删除、查询等。
+</code></pre>
+
+<h2 id="3jsp_2">3.jsp内置函数</h2>
+<pre class="codehilite"><code>JSP三大指令
+  一个jsp页面中，可以有0~N个指令的定义！
+
+1. page --&gt; 最复杂：&lt;%@page language=&quot;java&quot; info=&quot;xxx&quot;...%&gt;
+  * pageEncoding和contentType：
+    &gt; pageEncoding：它指定当前jsp页面的编码，只要不说谎，就不会有乱码！在服务器要把jsp编译成.java时需要使用pageEncoding!
+    &gt; contentType：它表示添加一个响应头：Content-Type！等同与response.setContentType(&quot;text/html;charset=utf-8&quot;);
+    &gt; 如果两个属性只提供一个，那么另一个的默认值为设置那一个。
+    &gt; 如果两个属性都没有设置，那么默认为iso
+  * import：导包！可以出现多次
+  * errorPage和isErrorPage
+    &gt; errorPage：当前页面如果抛出异常，那么要转发到哪一个页面，由errorPage来指定
+    &gt; isErrorPage：它指定当前页面是否为处理错误的页面！当该属性为true时，这个页面会设置状态码为500！而且这个页面可以使用9大内置对象中的exception!
+  *   &lt;error-page&gt;
+    &lt;error-code&gt;404&lt;/error-code&gt;
+    &lt;location&gt;/error/errorPage.jsp&lt;/location&gt;
+      &lt;/error-page&gt;
+      &lt;error-page&gt;
+        &lt;error-code&gt;500&lt;/error-code&gt;
+        &lt;location&gt;/error/errorPage.jsp&lt;/location&gt;
+      &lt;/error-page&gt;
+      &lt;error-page&gt;
+        &lt;exception-type&gt;java.lang.RuntimeException&lt;/exception-type&gt;
+        &lt;location&gt;/index.jsp&lt;/location&gt;
+      &lt;/error-page&gt;
+   * autoFlush和buffer
+     &gt; autoFlush：指定jsp的输出流缓冲区满时，是否自动刷新！默认为true，如果为false，那么在缓冲区满时抛出异常！
+     &gt; buffer：指定缓冲区大小，默认为8kb，通常不需要修改！
+   * isELIgnored：是否忽略el表达式，默认值为false，不忽略，即支持！
+   * 基本没有：
+     &gt; language：指定当前jsp编译后的语言类型，默认值为java。
+     &gt; info：信息！
+     &gt; isThreadSafe：当前的jsp是否支持并发访问！
+     &gt; session：当前页面是否支持session，如果为false，那么当前页面就没有session这个内置对象！
+     &gt; extends：让jsp生成的servlet去继承该属性指定的类！
+
+2. include --&gt; 静态包含
+  * 与RequestDispatcher的include()方法的功能相似！
+  * &lt;%@include%&gt; 它是在jsp编译成java文件时完成的！他们共同生成一个java(就是一个servlet)文件，然后再生成一个class！
+  * RequestDispatcher的include()是一个方法，包含和被包含的是两个servlet，即两个.class！他们只是把响应的内容在运行时合并了！
+  * 作用：把页面分解了，使用包含的方式组合在一起，这样一个页面中不变的部分，就是一个独立jsp，而我们只需要处理变化的页面。
+3. taglib --&gt; 导入标签库
+  * 两个属性：
+    &gt; prefix：指定标签库在本页面中的前缀！由我们自己来起名称！
+    &gt; uri: 指定标签库的位置！
+    &gt; &lt;%@taglib prefix=&quot;s&quot; uri=&quot;/struts-tags&quot;%&gt; 前缀的用法&lt;s:text&gt;
+
+=========================================
+
+九个内置对象
+
+* out --&gt; jsp的输出流，用来向客户端响应
+* page --&gt; 当前jsp对象！　它的引用类型是Object，即真身中有如下代码：Object page = this;
+* config --&gt; 它对应真身中的ServletConfig对象！
+* pageContext --&gt; 一个顶9个！
+* request --&gt; HttpServletEequest
+* response --&gt; HttpServletResponse
+* exception --&gt; Throwable
+* session --&gt; HttpSession
+* application --&gt; ServletContext
+
+1. pageContext
+  * 一个顶9个！
+  * Servlet中有三大域，而JSP中有四大域，它就是最后一个域对象！
+    &gt; ServletContext：整个应用程序
+    &gt; session：整个会话(一个会话中只有一个用户)
+    &gt; request：一个请求链！
+    &gt; pageContext：一个jsp页面！这个域是在当前jsp页面和当前jsp页面中使用的标签之间共享数据！
+      &gt; 域对象
+      &gt; 代理其他域：pageContext.setAttribute(&quot;xxx&quot;, &quot;XXX&quot;, PageContext.SESSION_SCOPE);
+      &gt; 全域查找：pageContext.findAttribute(&quot;xxx&quot;);从小到大，依赖查找！
+      &gt; 获取其他8个内置对象：
+
+=========================================
+
+JSP动作标签
+　　这些jsp的动作标签，与html提供的标签有本质的区别。
+　　* 动作标签是由tomcat(服务器)来解释执行！它与java代码一样，都是在服务器端执行的！
+　　* html由浏览器来执行！
+    * &lt;jsp:forward&gt;：转发！它与RequestDispatcher的forward方法是一样的，一个是在Servlet中使用，一个是在jsp中使用！
+    * &lt;jsp:include&gt;：包含：它与RequestDispatcher的include方法是一样的，一个是在Servlet中使用，一个是在jsp中使用！
+            &lt;%@include&gt;和&lt;jsp:include&gt;有什么不同！
+    * &lt;jsp:param&gt;：它用来作为forward和include的子标签！用来给转发或包含的页面传递参数！
+
+=========================================
+
+JavaBean
+
+javaBean的规范：
+  1. 必须要有一个默认构造器
+  2. 提供get/set方法，如果只有get方法，那么这个属性是只读属性！
+  3. 属性：有get/set方法的成员，还可以没有成员，只有get/set方法。属性名称由get/set方法来决定！而不是成员名称！
+  4. 方法名称满足一定的规范，那么它就是属性！boolean类型的属性，它的读方法可以是is开头，也可以是get开头！
+
+
+内省：
+  内省类 --&gt; Bean信息 --&gt; 属性描述符 --&gt; 属性的get/set对应的Method！ --- &gt; 可以反射了！
+
+-----------------------
+
+commons-beanutils，它是依赖内省完成！
+  * 导包：
+    &gt; commons-beanutils.jar
+    &gt; commons-logging.jar
+
+BeanUtils.getProperty(Object bean, String propertyName)
+BeanUtils.setProperty(Object bean, String propertyName, String propertyValue)
+BeanUtils.populate(Map map, Object bean)
+
+CommontUtils.toBean(Map map, Class class)
+
+-----------------------
+
+jsp中与javaBean相关的标签！
+
+* &lt;jsp:useBean&gt; --&gt; 创建或使用bean
+  * &lt;jsp:useBean id=&quot;user1&quot; class=&quot;cn.itcast.domain.User&quot; scope=&quot;session&quot;/&gt; 在session域中查找名为user1的bean，如果不存在，创建之
+  * &lt;jsp:useBean id=&quot;user1&quot; class=&quot;cn.itcast.domain.User&quot; scope=&quot;session&quot;/&gt;
+* &lt;jsp:setProperty&gt;
+  * &lt;jsp:setProperty property=&quot;username&quot; name=&quot;user1&quot; value=&quot;admin&quot;/&gt; 设置名为user1的这个javabean的username属性值为admin
+* &lt;jsp:getProperty&gt;
+  * &lt;jsp:getProperty property=&quot;username&quot; name=&quot;user1&quot;/&gt; 获取名为user1的javabean的名为username属性值
+
+=========================================
+
+EL表达式
+
+1. EL是JSP内置的表达式语言！
+  * jsp2.0开始，不让再使用java脚本，而是使用el表达式和动态标签来替代java脚本！
+  * EL替代的是&lt;%= ... %&gt;，也就是说，EL只能做输出！
+
+2. EL表达式来读取四大域
+  * ${xxx}，全域查找名为xxx的属性，如果不存在，输出空字符串，而不是null。
+  * ${pageScope.xxx}、${requestScope.xxx}、${sessionScope.xxx}、${applicationScope.xxx}，指定域获取属性！
+
+3. javaBean导航
+  &lt;%
+    Address address = new Address();
+    address.setCity(&quot;北京&quot;);
+    address.setStreet(&quot;西三旗&quot;);
+
+    Employee emp = new Employee();
+    emp.setName(&quot;李小四&quot;);
+    emp.setSalary(123456);
+    emp.setAddress(address);
+
+    request.setAttribute(&quot;emp&quot;, emp);
+  %&gt;
+
+&lt;h3&gt;使用el获取request域的emp&lt;/h3&gt;
+${requestScope.emp.address.street }&lt;!-- request.getAttribute(&quot;emp&quot;).getAddress().getStreet() --&gt;&lt;br/&gt;
+
+
+4. EL可以输出的东西都在11个内置对象中！11个内置对象，其中10个是Map！pageContext不是map，它就是PageContext类型，1个项9个。
+  * 我们已经学习了四个
+  * param：对应参数，它是一个Map，其中key参数名，value是参数值，适用于单值的参数。
+  * paramValues：对应参数，它是一个Map，其中key参数名，value是多个参数值，适用于多值的参数。
+  * header：对应请求头，它是一个Map，其中key表示头名称，value是单个头值，适用于单值请求头
+  * headerValues：对应请求头，它是一个Map，其中key表示头名称，value是多个头值，适用于多值请求头
+  * initParam：获取&lt;context-param&gt;内的参数！
+    &lt;context-param&gt;
+    &lt;param-name&gt;xxx&lt;/param-name&gt;
+    &lt;param-value&gt;XXX&lt;/param-value&gt;
+  &lt;/context-param&gt;
+  &lt;context-param&gt;
+    &lt;param-name&gt;yyy&lt;/param-name&gt;
+    &lt;param-value&gt;YYY&lt;/param-value&gt;
+  &lt;/context-param&gt;
+
+    ${initParam.xxx}
+
+  * cookie：Map&lt;String,Cookie&gt;类型，其中key是cookie的name，value是cookie对象。 ${cookie.username.value}
+  * pageContext：它是PageContext类型！${pageContext.request.contextPath}
+
+=========================================
+
+EL函数库（由JSTL提供的）
+  * 导入标签库：&lt;%@ tablib prefix=&quot;fn&quot; uri=&quot;http://java.sun.com/jsp/jstl/functions&quot;%&gt;
+    String toUpperCase(String input)：把参数转换成大写
+    String toLowerCase(String input)：把参数转换成小写
+    int indexOf(String input, String substring)：从大串，输出小串的位置！
+    boolean contains(String input, String substring)：查看大串中是否包含小串
+    boolean containsIgnoreCase(String input, String substring)：忽略大小写的，是否包含
+    boolean startsWith(String input, String substring)：是否以小串为前缀
+    boolean endsWith(String input, String substring)：是否以小串为后缀
+    String substring(String input, int beginIndex, int endIndex)：截取子串
+    String substringAfter(String input, String substring)：获取大串中，小串所在位置后面的字符串
+    substringBefore(String input, String substring)：获取大串中，小串所在位置前面的字符串
+    String escapeXml(String input)：把input中&quot;&lt;&quot;、&quot;&gt;&quot;、&quot;&amp;&quot;、&quot;'&quot;、&quot;&quot;&quot;，进行转义
+    String trim(String input)：去除前后空格
+    String replace(String input, String substringBefore, String substringAfter)：替换
+    String[] split(String input, String delimiters)：分割字符串，得到字符串数组
+    int length(Object obj)：可以获取字符串、数组、各种集合的长度！
+    String join(String array[], String separator)：联合字符串数组！
+
+=========================================
+
+自定义函数库
+ * 写一个java类，类中可以定义0~N个方法，但必须是static，而且有返回值的！
+ * 在WEB-INF目录下创建一个tld文件
+   &lt;function&gt;
+    &lt;name&gt;fun&lt;/name&gt;
+    &lt;function-class&gt;cn.itcast.fn.MyFunction&lt;/function-class&gt;
+    &lt;function-signature&gt;java.lang.String fun()&lt;/function-signature&gt;
+  &lt;/function&gt;
+
+ * 在jsp页面中导入标签库
+   &lt;%@ taglib prefix=&quot;it&quot; uri=&quot;/WEB-INF/tlds/itcast.tld&quot; %&gt;
+ * 在jsp页面中使用自定义的函数：${it:fun() }
+</code></pre>
+
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/2.JavaEE/3.JSP.html">https://lucksnow1989.github.io/article/2.JavaEE/3.JSP.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_1">资源文件</h2>
+<h3 id="_2">图片资源</h3>
+<ul>
+<li>暂无图片资源</li>
+</ul>
+<h3 id="_3">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_4">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/7.数据库/">返回分类</a></li>
+</ul>
+<h2 id="_5">标签</h2>
+<p><code>7.数据库</code> <code>3.JSP</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

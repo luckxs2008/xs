@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.Django - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">2.Django</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-17 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 5.云原生&云服务
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="2django">2.Django</h1>
+<h1 id="2django_1">2.Django</h1>
+<h2 id="1">1.介绍</h2>
+<p>教程：https://www.runoob.com/django/django-tutorial.html</p>
+<p>代码案例：https://gitee.com/luckSnow/django_demo/tree/master/</p>
+<ul>
+<li>Python下有许多款不同的 Web 框架。Django是重量级选手中最有代表性的一位。许多成功的网站和APP都基于 Django。</li>
+<li>Django是一个开放源代码的Web应用框架，由Python写成。</li>
+<li>Django遵守BSD版权，初次发布于2005年7月, 并于2008年9月发布了第一个正式版本1.0 。</li>
+<li>Django采用了MVC的软件设计模式，即模型M，视图V和控制器C。</li>
+</ul>
+<h3 id="111-web">1.1.1. web框架介绍</h3>
+<p>具体介绍Django之前，必须先介绍WEB框架等概念。</p>
+<p>web框架：别人已经设定好的一个web网站模板，你学习它的规则，然后"填空"或"修改"成你自己需要的样子。</p>
+<p>一般web框架的架构是这样的：</p>
+<p><img alt="" src="assets/images/2.Django_7659.jpeg" /></p>
+<p>其它基于python的web框架，如tornado、flask、webpy都是在这个范围内进行增删裁剪的。 例如tornado用的是自己的异步非阻塞"wsgi"，flask则只提供了最精简和基本的框架。 Django则是直接使用了WSGI，并实现了大部分功能。</p>
+<h3 id="122-mvcmtv">1.2.2. MVC/MTV介绍</h3>
+<p>MVC百度百科：全名Model View Controller，是模型(model)－视图(view)－控制器(controller)的缩写，一种软件设计典范， 用一种业务逻辑、数据、界面显示分离的方法组织代码，将业务逻辑聚集到一个部件里面，在改进和个性化定制界面及用户交互的同时， 不需要重新编写业务逻辑。</p>
+<p>通俗解释：一种文件的组织和管理形式！不要被缩写吓到了，这其实就是把不同类型的文件放到不同的目录下的一种方法，然后取了个高大上的名字。当然，它带来的好处有很多，比如前后端分离，松耦合等等，就不详细说明了。</p>
+<ul>
+<li>模型(model)：定义数据库相关的内容，一般放在models.py文件中。</li>
+<li>视图(view)：定义HTML等静态网页文件相关，也就是那些html、css、js等前端的东西。</li>
+<li>控制器(controller)：定义业务逻辑相关，就是你的主要代码。</li>
+</ul>
+<p>MTV:有些WEB框架觉得MVC的字面意思很别扭，就给它改了一下。view不再是HTML相关，而是主业务逻辑了，相当于控制器。 html被放在Templates中，称作模板，于是MVC就变成了MTV。这其实就是一个文字游戏，和MVC本质上是一样的，换了个名字和叫法而已，换汤不换药。</p>
+<h3 id="133djangomtv">1.3.3.Django的MTV模型组织</h3>
+<p>目录分开，就必须有机制将他们在内里进行耦合。在Django中，urls、orm、static、settings等起着重要的作用。一个典型的业务流程是如下图所示：</p>
+<p><img alt="" src="assets/images/2.Django_1373.jpeg" /></p>
+<p>那么我们学Django学的是什么？</p>
+<ol>
+<li>目录结构规范</li>
+<li>urls路由方式</li>
+<li>settings配置 4.ORM操作</li>
+<li>jinja2模板渲染 6.其它</li>
+</ol>
+<h2 id="2">2.项目实例</h2>
+<h3 id="21">2.1.程序安装</h3>
+<p>python3.5、pip3及pycharm专业版自行安装。pycharm不要使用免费版，它不支持Django。</p>
+<p>这里只介绍较为简单的pip3命令安装方式。自动安装Pypi提供的最新版本。</p>
+<pre class="codehilite"><code>pip3 install django
+</code></pre>
+
+<p>安装完成后如下图所示：</p>
+<p><img alt="" src="assets/images/2.Django_9136.png" /></p>
+<h3 id="22django">2.2.创建django项目</h3>
+<p>在linux等命令行界面下，使用django提供的命令和vim也能进行项目开发。但是，这里推荐使用pycharm这个目前最好的python开发IDE，它功能强大，界面友好。（下面所有的操作都在pycharm中进行。）</p>
+<p>点击：file–&gt;new project，出现下面的对话框。</p>
+<p><img alt="" src="assets/images/2.Django_9465.png" /></p>
+<p>选择Django栏目，输入项目名称，这里采用国际惯例的mysite。选择python解释器版本，点击create创建。</p>
+<p>Django将自动生成下面的目录结构：</p>
+<p><img alt="" src="assets/images/2.Django_6904.png" /></p>
+<p>与项目同名的目录中是配置文件，templates目录是html文件存放也就是MTV中的T。manage.py是django项目管理文件。</p>
+<ul>
+<li>settings.py 主配置文件（比如数据库配置，请求的中间件等等）</li>
+<li>urls.py URL路由文件</li>
+<li>wsgi.py 网络通信借口</li>
+<li>templates HTML模板文件</li>
+<li>manage.py django 管理主程序</li>
+</ul>
+<h3 id="23">2.3.创建一个应用</h3>
+<p>在每个django项目中可以包含多个APP，相当于一个大型项目中的分系统、子模块、功能部件等等，相互之间比较独立，但也有联系。</p>
+<p>所有的APP共享项目资源。</p>
+<p>pycharm下方的terminal终端中输入命令：</p>
+<p>python manage.py startapp appOne</p>
+<p>这样就创建了一个叫做cmdb的APP，django自动生成"appOne"文件夹。</p>
+<p><img alt="" src="assets/images/2.Django_2531.png" /></p>
+<p>刷新项目后，目录如下</p>
+<p><img alt="" src="assets/images/2.Django_778.png" /></p>
+<h3 id="24">2.4. 编写路由</h3>
+<p>路由都在urls文件里，它将浏览器输入的url映射到相应的业务处理逻辑。</p>
+<p>简单的urls编写方法如下图：</p>
+<p><img alt="" src="assets/images/2.Django_6603.png" /></p>
+<h3 id="25">2.5. 编写业务处理逻辑</h3>
+<p>业务处理逻辑都在views.py文件里。</p>
+<p><img alt="" src="assets/images/2.Django_6348.png" /></p>
+<p>通过上面两个步骤，我们将index这个url指向了views里的index（）函数，它接收用户请求，相应到对应的页面上。</p>
+<h3 id="26-web">2.6. 运行web服务</h3>
+<p>现在我们已经可以将web服务运行起来了。</p>
+<p>命令行的方式是：python manage.py runserver 127.0.0.1:8000</p>
+<p>但在pycharm中，你可以这么干：</p>
+<p>在上部工具栏中找到下面图示的图标。</p>
+<p><img alt="" src="assets/images/2.Django_168.png" /></p>
+<p>点击下拉箭头</p>
+<p><img alt="" src="assets/images/2.Django_8352.png" /></p>
+<p>点击edit configurations</p>
+<p><img alt="" src="assets/images/2.Django_674.png" /></p>
+<p>在host中填入：127.0.0.1 　　port中填入：8000</p>
+<p>OK确定之后，点击绿色的三角，web服务就运行起来了。</p>
+<p><img alt="" src="assets/images/2.Django_6179.png" /></p>
+<h2 id="3">3.请求的处理</h2>
+<h3 id="31http">3.1.http请求</h3>
+<pre class="codehilite"><code>## 1. 跳转到页面
+def demo1(request):
+  return render(request, 'demo1.html')
+
+## 2. 向页面返回数据
+def demo2(request):
+    context = {}
+    context['hello'] = 'demo2'
+    return render(request, 'demo2.html', context)
+
+## 3. 向页面返回多种数据
+def demo3(request):
+    context = {}
+    context['text'] = '1234567890'
+    context['user'] = {'id': 1, 'name': '张三', 'sex': 3}
+    context['list'] = ['AAA', 'BBB', 'CCC', 'DDD']
+    context['pub_date'] = datetime.datetime.now()
+    return render(request, 'demo3.html', context)
+
+## 4. 响应ajax
+def demo4(request):
+  return render(request, 'demo4.html')
+
+def demo4_ajax(request):
+  return HttpResponse(json.dumps({'id': 1, 'name': '张三', 'sex': 3}),
+                      content_type='application/json;charset=UTF-8')
+
+## 5. 接受页面的传值
+def demo5(request):
+  return render(request, 'demo5.html')
+
+def demo5_form(request):
+  context = {}
+  if request.method == &quot;POST&quot;:
+    name = request.POST.get(&quot;name&quot;, None)
+    print(name)
+    context[&quot;msg&quot;] = &quot;提交成功&quot;
+  else:
+    context[&quot;msg&quot;] = &quot;提交失败&quot;
+    return render(request, 'demo5.html', context)
+</code></pre>
+
+<p>注意：当我们使用post请求的时候。会报错，因为django有一个跨站请求保护机制，我们在settings文件中将它关闭。</p>
+<p><img alt="" src="assets/images/2.Django_8195.png" /></p>
+<h3 id="32django">3.2.Django内置对象</h3>
+<p>Django使用最多的请求处理方式</p>
+<p>from django.shortcuts import render 处理请求</p>
+<p>from django.shortcuts import redirect 将请求重定向</p>
+<p>from django.shortcuts import HttpResponse 对请求相应数据</p>
+<h4 id="321render">3.2.1.render</h4>
+<p>方法如下：</p>
+<pre class="codehilite"><code>render(request, template_name, context=None, content_type=None, status=None, using=None)
+</code></pre>
+
+<pre class="codehilite"><code>request 由django自动封装的对象，保存用户的请求。
+template_name 响应的页面
+context 请求响应的对象。是个map
+content_type 响应数据的类型，比如，json/application;charset=utf-8
+status 状态码，比如404,500等
+Using 不知道干嘛的
+</code></pre>
+
+<p>使用方式：</p>
+<pre class="codehilite"><code>def index(request):# request参数必须有,是django默认传入的，封装了用户所有的请求信息
+  return render(request, &quot;index.html&quot;)
+</code></pre>
+
+<h4 id="322redirect">3.2.2.redirect</h4>
+<pre class="codehilite"><code>def redirect(to, *args, permanent=False, **kwargs)
+</code></pre>
+
+<p>主要的参数是 to, 指的是重定向到某个页面。比如 to : ‘/index.html'</p>
+<h4 id="323httpresponse">3.2.3.HttpResponse</h4>
+<pre class="codehilite"><code>HttpResponse继承至HttpResponseBase。
+(self, content_type=None, status=None, reason=None, charset=None)
+</code></pre>
+
+<p><img alt="" src="assets/images/2.Django_5884.png" /></p>
+<h2 id="4">4.四、静态文件处理</h2>
+<h3 id="41html">4.1.HTML文件</h3>
+<p>1.配置HTML模板的存放位置</p>
+<p>为了让django知道我们的html文件在哪里，需要修改settings文件的相应内容。但默认情况下，它正好适用，你无需修改。正Template目录下的文件都不能被URL直接访问到，必须请求views中的方法才能响应这个文件。</p>
+<p><img alt="" src="assets/images/2.Django_7570.png" /></p>
+<h3 id="42">4.2.静态文件</h3>
+<p>我们已经可以将html文件返还给用户了，但是还不够，前端三大块，html、css、js还有各种插件，它们齐全才是一个完整</p>
+<p>的页面。在django中，一般将静态文件放在static目录中。接下来，在mysite中新建个static目录。</p>
+<p><img alt="" src="assets/images/2.Django_506.png" /></p>
+<p>你的CSS,JS和Image都可以放置在这个目录里。</p>
+<p>为了让django找到这个目录，依然需要对settings进行配置：</p>
+<p><img alt="" src="assets/images/2.Django_21.png" /></p>
+<p>直接访问：<a href="http://127.0.0.1:8000/static/img/1.jpg，显示图片">http://127.0.0.1:8000/static/img/1.jpg，显示图片</a></p>
+<p>页面使用方式一：</p>
+<pre class="codehilite"><code>&lt;img src=&quot;/static/img/1.jpg&quot;&gt;
+{# 加载静态文件方式二，加载static，动态拼接url #}
+{% load static %}
+&lt;script src=&quot;{% static &quot;/js/jquery.min.js&quot; %}&quot;&gt;&lt;/script&gt;
+</code></pre>
+
+<h2 id="5django">5.Django模板</h2>
+<p>django采用jinja2语言编写动态模板，jinja2会根据提供的数据，替换掉html中的相应部分。</p>
+<p>比如下面的代码，后端转发大量的数据到模板上，这些数据需要我们去处理。</p>
+<pre class="codehilite"><code>def demo3(request):
+    context = {}
+    context['text'] = '1234567890'
+    context['user'] = {'id': 1, 'name': '张三', 'sex': 3}
+    context['list'] = ['AAA', 'BBB', 'CCC', 'DDD']
+    context['pub_date'] = datetime.datetime.now()
+    return render(request, 'demo3.html', context)
+</code></pre>
+
+<h3 id="51">5.1.注释</h3>
+<ol>
+<li>{# 这是单行注释 #}</li>
+<li>{% comment %} 这是多行注释 {% endcomment %} {% rawend %}</li>
+</ol>
+<p>### 5.2.2. if判断
+3. if 语句，if 标签接受 and ， or 或者 not 关键字来对多个变量做判断，或者对变量取反（ not ),这是单行注释</p>
+<p>{% raw %}</p>
+<pre class="codehilite"><code>{% if  user != None %}
+    id: {{ user.id }}&lt;br/&gt;
+    name: {{ user.name }}&lt;br/&gt;
+    sex:
+        {% if user.sex == 1 %}
+            男
+        {% elif user.sex == 0 %}
+            女
+        {% else %}
+            未知
+        {% endif %}
+{% endif %}
+</code></pre>
+
+<h3 id="53for">5.3.for 语句</h3>
+<pre class="codehilite"><code>&lt;ul&gt;
+    {% for item in list %}
+        &lt;li&gt;{{ item }}&lt;/li&gt;
+    {% endfor %}
+&lt;/ul&gt;
+
+
+{#  for循环反转遍历  #}
+&lt;ul&gt;
+    {% for item in list reversed  %}
+        &lt;li&gt;{{ item }}&lt;/li&gt;
+    {% endfor %}
+&lt;/ul&gt;
+</code></pre>
+
+<h3 id="54ifequalifnotequal">5.4.ifequal/ifnotequal</h3>
+<p>{% ifequal %} 标签比较两个值，当他们相等时，显示在 {% ifequal %} 和 {% endifequal %} 之中所有的值。</p>
+<pre class="codehilite"><code>{% ifequal user user %}111{% endifequal %}&lt;br&gt;
+{% ifequal user list %}222{% endifequal %}&lt;br&gt;
+{% ifnotequal user list %}333{% endifnotequal %}&lt;br&gt;
+{% ifnotequal list list %}444{% endifnotequal %}&lt;br&gt;
+{% ifequal user.id 1 %}555{% endifequal %}&lt;br&gt;
+{% ifequal user.name '张三' %}666{% endifequal %}&lt;br&gt;
+</code></pre>
+
+<h3 id="55">5.5.过滤器</h3>
+<p>模板过滤器可以在变量被显示前修改它，过滤器使用管道字符，其实就是调用一些内置的方法</p>
+<p>过滤管道可以被* 套接*，既是说，一个过滤器管道的输出又可以作为下一个管道的输入</p>
+<pre class="codehilite"><code>大写--&gt;小写AAA&lt;br&gt;
+小写--&gt;大写aaa&lt;br&gt;
+多个过滤器管道(last最后一个/first第一个)&lt;br&gt;
+list前2个元素&lt;br&gt;
+单词之间必须空格隔开,后面的省略显 示 前 5 个...&lt;br&gt;
+字符串的长度&lt;br&gt;
+list的长度&lt;br&gt;
+添加反斜杠到任何反斜杠、单引号或者双引号前面\\a\\\\b\\\\\\c&lt;br&gt;
+按指定的格式字符串参数格式化 date 或者 datetime 对象&lt;br&gt;
+</code></pre>
+
+<h3 id="56include">5.6.include 包含其它的模板的内容</h3>
+<p>{% include "_include.html" %}</p>
+<h2 id="6">6.数据库操作</h2>
+<p>上面我们虽然和用户交互得很好，但并没有保存任何数据，页面一旦关闭，或服务器重启，一切都将回到原始状态。</p>
+<h3 id="61">6.1.注册应用</h3>
+<p>使用数据库是毫无疑问的，django通过自带的ORM框架操作数据库，并且自带轻量级的sqlite3数据库。下面我们来看一看：</p>
+<p>首先是注册app：在settings.py中增加一行</p>
+<p><img alt="" src="assets/images/2.Django_6773.png" /></p>
+<p>不注册它，你的数据库就不知道该给哪个app创建表（我们不建议使用创建表的功能）。</p>
+<h3 id="62">6.2.配置数据库</h3>
+<p>然后我们在settings中，配置数据库相关的参数，如果使用自带的sqlite，不需要修改。</p>
+<pre class="codehilite"><code>DATABASES = {
+    # 'default': {
+    #     'ENGINE': 'django.db.backends.sqlite3', #指定想要使用的数据库类型
+    #     'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
+    # }
+
+    # 数据库迁移
+    # python3不支持MySQLdb，可用pymysql代替。cmd安装pymysql：pip3 install pymysql。
+    # 在项目文件夹mysite下的_init_.py添加如下代码即可。
+    #   import pymysql
+    #   pymysql.install_as_MySQLdb()
+
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',   # 数据库引擎
+        'NAME': 'django_db',       # 你要存储数据的库名，事先要创建之
+        'USER': 'root',         # 数据库用户名
+        'PASSWORD': '4100107223',     # 密码
+        'HOST': 'localhost',    # 主机
+        'PORT': '3306',         # 数据库使用的端口
+        'OPTIONS':{'init_command': 'SELECT 1 FROM DUAL'}
+    }
+}
+</code></pre>
+
+<h3 id="63">6.3.编写实体类</h3>
+<p><img alt="" src="assets/images/2.Django_3719.png" /></p>
+<h3 id="64">6.4.生产数据库表</h3>
+<p>然后在Terminal中执行数据库迁移命令： 和 python manage.py migrate</p>
+<p>1.执行命令： python3 manage.py makemigrations</p>
+<p><img alt="" src="assets/images/2.Django_4012.png" /></p>
+<ol>
+<li>python3 manage.py migrate</li>
+</ol>
+<p>这个命令是创建表</p>
+<p><img alt="" src="assets/images/2.Django_4969.png" /></p>
+<h3 id="65">6.5.编写业务</h3>
+<p><img alt="" src="assets/images/2.Django_7862.png" /></p>
+<h3 id="66">6.6.编写页面</h3>
+<p><img alt="" src="assets/images/2.Django_5661.png" /></p>
+<h3 id="67">6.7.启动项目</h3>
+<p>重启web服务后，刷新浏览器页面，之后和用户交互的数据都能保存到数据库中。任何时候都可以从数据库中读取数据，展示到页面上。</p>
+<p><img alt="" src="assets/images/2.Django_8705.png" /></p>
+<h2 id="7">7.总结</h2>
+<p>作为python必须web框架的Django，它的功能强大，内容全面，但同时也意味着限制颇多，灵活性低，可修改性差，这就是鱼和熊掌不可兼得了。 我们学习Django，其实就是学习一个软件，要理解它的基本原理，把握它整体框架，牢记一些基本规则，剩下的就是不断深入细节， 然后熟能生巧、经验多少的问题了，不存在多高深的不可掌握技术。</p>
+<p>关于学习方法的建议：学习任何东西，不要直接扎入细节，应该先了解它的外围知识，看看它的整体架构，再学习它的基本内容，然后才是深入学习，打磨技巧！</p>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/2.Django.html">https://lucksnow1989.github.io/article/13.脚本语言/python/2.Django.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_1">资源文件</h2>
+<h3 id="_2">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/2.Django_7659.jpeg" /></li>
+<li><img alt="图片" src="assets/images/2.Django_1373.jpeg" /></li>
+<li><img alt="图片" src="assets/images/2.Django_9136.png" /></li>
+<li><img alt="图片" src="assets/images/2.Django_9465.png" /></li>
+<li><img alt="图片" src="assets/images/2.Django_6904.png" /></li>
+<li><img alt="图片" src="assets/images/2.Django_2531.png" /></li>
+<li><img alt="图片" src="assets/images/2.Django_778.png" /></li>
+<li><img alt="图片" src="assets/images/2.Django_6603.png" /></li>
+<li><img alt="图片" src="assets/images/2.Django_6348.png" /></li>
+<li><img alt="图片" src="assets/images/2.Django_168.png" /></li>
+<li><img alt="图片" src="assets/images/2.Django_8352.png" /></li>
+<li><img alt="图片" src="assets/images/2.Django_674.png" /></li>
+<li><img alt="图片" src="assets/images/2.Django_6179.png" /></li>
+<li><img alt="图片" src="assets/images/2.Django_8195.png" /></li>
+<li><img alt="图片" src="assets/images/2.Django_5884.png" /></li>
+<li><img alt="图片" src="assets/images/2.Django_7570.png" /></li>
+<li><img alt="图片" src="assets/images/2.Django_506.png" /></li>
+<li><img alt="图片" src="assets/images/2.Django_21.png" /></li>
+<li><img alt="图片" src="assets/images/2.Django_6773.png" /></li>
+<li><img alt="图片" src="assets/images/2.Django_3719.png" /></li>
+<li><img alt="图片" src="assets/images/2.Django_4012.png" /></li>
+<li><img alt="图片" src="assets/images/2.Django_4969.png" /></li>
+<li><img alt="图片" src="assets/images/2.Django_7862.png" /></li>
+<li><img alt="图片" src="assets/images/2.Django_5661.png" /></li>
+<li><img alt="图片" src="assets/images/2.Django_8705.png" /></li>
+</ul>
+<h3 id="_3">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_4">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/5.云原生&amp;云服务/">返回分类</a></li>
+</ul>
+<h2 id="_5">标签</h2>
+<p><code>5.云原生&amp;云服务</code> <code>2.Django</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

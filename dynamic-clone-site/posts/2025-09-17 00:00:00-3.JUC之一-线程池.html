@@ -1,0 +1,739 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.JUC之一-线程池 - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">3.JUC之一-线程池</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-17 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 5.云原生&云服务
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="3juc-">3.JUC之一-线程池</h1>
+<h1 id="3juc-_1">3.JUC之一-线程池</h1>
+<p>线程池灵魂8连问:<a href="https://mp.weixin.qq.com/s/5wovWdIwMVhlR9wrMKFP-w">https://mp.weixin.qq.com/s/5wovWdIwMVhlR9wrMKFP-w</a></p>
+<h2 id="1">1.线程池</h2>
+<p>系统启动一个线程的成本是比较高的，因为它涉及到与操作系统的交互。对于需要创建大量生命周期较短的线程的时候，应该考虑使用线程池。</p>
+<p>ExecutorService类是jdk 1.5添加的，是jdk默认线程池的公共接口。线程池虽然好，但是在同一个项目不要随意创建线程池。</p>
+<h3 id="11new-thread">1.1.new Thread的弊端</h3>
+<p><img alt="image" src="assets/images/3.JUC之一-线程池_3258.png" /></p>
+<h3 id="12">1.2.线程池的好处</h3>
+<p><img alt="image" src="assets/images/3.JUC之一-线程池_9764.png" /></p>
+<h3 id="13threadpoolexecutor">1.3.ThreadPoolExecutor方法</h3>
+<p><img alt="image" src="assets/images/3.JUC之一-线程池_1734.png" /></p>
+<p><img alt="image" src="assets/images/3.JUC之一-线程池_4544.png" /></p>
+<h2 id="2jdk">2.JDK的线程池</h2>
+<p>Executors框架下的四大线程池运行原理和适用场景: https://blog.csdn.net/qq_36520235/article/details/83514470</p>
+<h3 id="21newcachedthreadpool">2.1.newCachedThreadPool</h3>
+<pre class="codehilite"><code>ExecutorService p1 = Executors.newCachedThreadPool();
+// 实现的代码
+public static ExecutorService newCachedThreadPool() {
+    return new ThreadPoolExecutor(0, Integer.MAX_VALUE, 60L, TimeUnit.SECONDS, 
+        new SynchronousQueue&lt;Runnable&gt;());
+}
+</code></pre>
+
+<p>newCachedThreadPool工作原理（主要基于队列SynchronousQueue实现。）</p>
+<ul>
+<li>线程池运行后，因为核心线程数=0，所以第一步不会执行。</li>
+<li>第二步尝试放入队列，但是SynchronousQueue不存储元素，当没有消费者时，调用offer方法会返回false。所以第二步不会执行。</li>
+<li>第三步尝试创建非核心线程，但是最大线程数=Integer.MAX_VALUE，所以会创建一个线程执行任务。</li>
+<li>执行完成任务后，因为空闲时间=60秒，工作线程会调用队列的toke方法尝试通过阻塞的方式获得任务，等待时间为60秒，如果期间没有任务提交则线程会被销毁。 有任务提交过来，就继续执行。这就是缓存线程池的原理。</li>
+</ul>
+<p>总结：利用SynchronousQueue的特性，当没有工作线程的时候，会直接创建非核心线程执行任务，工作线程会调用队列的toke方法，尝试获得任务，线程处于阻塞状态， 这就是缓存60秒，如果期间没有任务提交则线程会被销毁。</p>
+<pre class="codehilite"><code>public void execute(Runnable command) {
+    int c = ctl.get();
+    //第一步：判断工作线程是否小于核心线程（线程池一开始就把所有核心线程创建出来）
+    // 当已经有足够的核心线程的时候，就不会执行这里了。
+    if (workerCountOf(c) &lt; corePoolSize) {
+        //则启动一个核心线程执行任务
+        if (addWorker(command, true)) {
+            return;
+        }
+        c = ctl.get();
+    }
+    //第二步：当已经有足够的核心线程的时候，提交的任务就直接加入任务队列
+    // 因为核心线程调用了workQueue#take或者poll方法阻塞等待新任务提交
+    if (isRunning(c) &amp;&amp; workQueue.offer(command)) {
+        int recheck = ctl.get();
+        if (!isRunning(recheck) &amp;&amp; remove(command)) {
+            reject(command);
+        } else if (workerCountOf(recheck) == 0) {
+            //启动非核心线程执行，注意这里任务是null，其实里面会去取任务队列里的任务执行
+            addWorker(null, false);
+        }
+    }
+    //第三步：加入不了队列（队列满了或者出现其他异常），尝试启动非核心线程（最大线程数开始被创建并启动）
+    else if (!addWorker(command, false)) {
+        //如果启动不了非核心线程执行，说明到达了最大线程数量的限制，会使用第7个参数抛出异常
+        reject(command);
+    }
+}
+</code></pre>
+
+<p>SynchronousQueued的特点</p>
+<ol>
+<li>队列容量为0： 它本质上是一个同步机制，用于线程间的直接数据交换，内部不存储数据。</li>
+<li>阻塞操作：插入（put）和删除（take）操作都是阻塞的。当一个线程试插入元素时，如果当前没有线程准备消费数据，则插入线程会被阻塞。 同样，当一个线程试图从队列中删除元素时，如果当前队列为空（即没有元素可供删除），则删除线程会被阻塞，直到有另一个线程执行插入操作并放入元素。</li>
+<li>线程间的同步与协作：提供了一种简单而有效的线程间通信方式，用于线程之间的数据传递和任务调度。它允许执行插入操作和删除操作的线程相互等待，从而实现了线程间的同步和协作。</li>
+<li>高效的直接传输：因为队列没有内部存储，它实现了线程间的即时数据交换，无需中间缓存。这确保了数据传输的实时性和准确性，并提高了系统的响应速度。</li>
+<li>公平模式与非公平模式：支持两种模式：公平模式和非公平模式。在公平模式下，线程按照先到先得的顺序进行数据交换，这通常通过内部队列（如TransferQueue）来实现。 而在非公平模式下，线程之间的数据交换顺序则不是严格按照先到先得的原则，这通常通过内部栈（如TransferStack）来实现。非公平模式可能会允许后来者插队，从而在某些情况下提高性能。</li>
+</ol>
+<p>SynchronousQueue使用场景</p>
+<ol>
+<li>适合用于需要线程直接交换数据的场景，如生产者-消费者模型。</li>
+<li>适合用于缓存线程池，可以根据需要动态地扩展和收缩线程数量。</li>
+</ol>
+<p><a href="https://blog.csdn.net/yanyan19880509/article/details/52562039">SynchronousQueue实现原理</a></p>
+<ol>
+<li>实现方式不使用AQS，是自己使用CAS实现</li>
+<li>公平模式与非公平模式，任务消费的顺序不一样，一个是队列，一个是栈，默认非公平的的栈</li>
+<li>一个线程提交任务后，如果没有被消费的话，这个线程会被阻塞。使用put方法提交任务</li>
+</ol>
+<h3 id="22newfixedthreadpool">2.2.newFixedThreadPool</h3>
+<pre class="codehilite"><code>// 创建一个定长线程池，可控制线程最大并发数，超出的线程会在队列中等待。
+ExecutorService p2 = Executors.newFixedThreadPool(6);
+
+// 实现的代码
+public static ExecutorService newFixedThreadPool(int nThreads) {
+      return new ThreadPoolExecutor(nThreads, nThreads, 0L, TimeUnit.MILLISECONDS,
+            new LinkedBlockingQueue&lt;Runnable&gt;());
+  } 
+</code></pre>
+
+<h3 id="23newsinglethreadexecutor">2.3.newSingleThreadExecutor</h3>
+<pre class="codehilite"><code>//创建一个单线程化的线程池，它只会用唯一的工作线程来执行任务，保证所有任务按照指定顺序(FIFO, LIFO, 优先级)执行。
+ExecutorService p3 = Executors.newSingleThreadExecutor();
+    public static ExecutorService newSingleThreadExecutor() {
+        return new FinalizableDelegatedExecutorService
+            (new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue&lt;Runnable&gt;()));
+    }
+</code></pre>
+
+<h3 id="24newscheduledthreadpool">2.4.newScheduledThreadPool</h3>
+<pre class="codehilite"><code>//创建一个定长线程池，支持定时及周期性任务执行。
+ScheduledExecutorService p4 = Executors.newScheduledThreadPool(6);
+
+public static ScheduledExecutorService newScheduledThreadPool(int corePoolSize) {
+    return new ScheduledThreadPoolExecutor(corePoolSize);
+}
+
+public static ScheduledExecutorService newScheduledThreadPool(int corePoolSize, ThreadFactory threadFactory) {
+    return new ScheduledThreadPoolExecutor(corePoolSize, threadFactory);
+}
+
+public ScheduledThreadPoolExecutor(int corePoolSize, ThreadFactory threadFactory) {
+    super(corePoolSize, Integer.MAX_VALUE, 0, TimeUnit.NANOSECONDS, new DelayedWorkQueue(), threadFactory);
+}
+</code></pre>
+
+<p><strong>实现原理</strong></p>
+<p>核心实现方式是在 DelayedWorkQueue中，抛去这个，ScheduleExecutorService与普通的线程池差不多也是基于现场池任务阻塞的方式实现。</p>
+<p>DelayedWorkQueue是采用最小堆实现有序队列，要执行的任务会放在队首，取出后，判断执行时间是否到了，到了或过了就执行，没过就使用Condition去等待执行的通知或者直接等待超时后，直接执行任务。</p>
+<p>DelayedWorkQueue与DelayedQueue相似，都是使用Condition作为延迟工具。</p>
+<p>Condition.awaitNanos(delayTime)延迟执行，最终还是调用Unsafe.park()进行实践延迟触发的条件是， 提交任务到线程池–ScheduledThreadPoolExecutor，线程池执行addWorker方法后，执行runWorker,会从队列中take任务， 这是ThreadPoolExecutor$Worker中的实现方式，这个getTask是阻塞的。</p>
+<p><img alt="image" src="assets/images/3.JUC之一-线程池_7223.png" /></p>
+<p>从队列中获得任务</p>
+<p><img alt="image" src="assets/images/3.JUC之一-线程池_5675.png" /></p>
+<p>延迟指定时间后，返回任务给上面的代码去执行任务</p>
+<p><img alt="image" src="assets/images/3.JUC之一-线程池_8228.png" /></p>
+<h3 id="25newsinglethreadscheduledexecutor">2.5.newSingleThreadScheduledExecutor</h3>
+<pre class="codehilite"><code>//创建一个单线程化的线程池，支持定时及周期性任务执行。
+ScheduledExecutorService p5 = Executors.newSingleThreadScheduledExecutor();
+</code></pre>
+
+<h3 id="26newworkstealingpool">2.6.newWorkStealingPool</h3>
+<p>创建一个 work-stealing 线程池，使用目前机器上可用的处理器作为它的并行级别，并可以使用多个队列来减少竞争。</p>
+<p>我的电脑有4个CPU，所以创建了4个线程，当然也可以使用newWorkStealingPool(parallelism)创建指定线程数量的线程池</p>
+<h3 id="28forkjoinpool">2.8.ForkJoinPool</h3>
+<p><img alt="" src="assets/images/3.JUC之一-线程池_8243.png" /></p>
+<h4 id="281forkjoin">2.8.1.什么是fork/join框架</h4>
+<p>1.7新增，是一种用于并发执行任务的框架，能够将一个大的任务分割为若干个小任务，分别运行，再将所有小任务的运行结果汇总得到预期结果的框架。</p>
+<h4 id="282forkjoin">2.8.2.Fork/Join框架的设计思路</h4>
+<ol>
+<li>分割任务。首先我们需要有一个fork类来把大任务分割成子任务，有可能子任务还是很大，所以还需要不停的分割，直到分割出的子任务足够小。</li>
+<li>第二步执行任务并合并结果。分割的子任务分别放在双端队列里，然后几个启动线程分别从双端队列里获取任务执行。 子任务执行完的结果都统一放在一个队列里，启动一个线程从队列里拿数据，然后合并这些数据。</li>
+</ol>
+<h4 id="283">2.8.3.任务类</h4>
+<ol>
+<li>ForkJoinTask：我们要使用ForkJoin框架，必须首先创建一个ForkJoin任务。它提供在任务中执行fork()和join()操作的机制， 通常情况下我们不需要直接继承ForkJoinTask类，而只需要继承它的子类， Fork/Join框架提供了以下两个子类：</li>
+<li>RecursiveAction：用于没有返回结果的任务。</li>
+<li>RecursiveTask ：用于有返回结果的任务。</li>
+<li>ForkJoinPool：ForkJoinTask需要通过ForkJoinPool来执行，任务分割出的子任务会添加到当前工作线程所维护的双端队列中， 进入队列的头部。当一个工作线程的队列里暂时没有任务时，它会随机从其他工作线程的队列的尾部获取一个任务。</li>
+</ol>
+<p>参考：http://www.infoq.com/cn/articles/fork-join-introduction</p>
+<h2 id="3">3.线程池原理</h2>
+<ol>
+<li>ThreadPoolExecutor作为java.util.concurrent包对外提供基础实现，以内部线程池的形式对外提供管理任务执行，线程调度，线程池管理等等服务；</li>
+<li>Executors方法提供的线程服务，都是通过参数设置来实现不同的线程池机制。</li>
+<li>先来了解其线程池管理的机制，有助于正确使用，避免错误使用导致严重故障。同时可以根据自己的需求实现自己的线程池</li>
+</ol>
+<h3 id="31">3.1.最核心的构造方法参数</h3>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>corePoolSize</td>
+<td>核心线程池大小</td>
+</tr>
+<tr>
+<td>maximumPoolSize</td>
+<td>最大线程池大小</td>
+</tr>
+<tr>
+<td>keepAliveTime</td>
+<td>线程池中超过corePoolSize数目的空闲线程最大存活时间；可以allowCoreThreadTimeOut(true)使得核心线程有效时间</td>
+</tr>
+<tr>
+<td>TimeUnit</td>
+<td>keepAliveTime时间单位</td>
+</tr>
+<tr>
+<td>workQueue</td>
+<td>任务队列</td>
+</tr>
+<tr>
+<td>threadFactory</td>
+<td>新建线程工厂</td>
+</tr>
+<tr>
+<td>RejectedExecutionHandler</td>
+<td>拒绝策略：当提交任务数超过maxmumPoolSize+workQueue之和时，任务会交给RejectedExecutionHandler来处理</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32rejectedexecutionhandler">3.2.拒绝策略RejectedExecutionHandler</h3>
+<p>Java 线程池必知的8 大拒绝策略： <a href="https://mp.weixin.qq.com/s/vnoJv79igBu1my9CoA71_A">https://mp.weixin.qq.com/s/vnoJv79igBu1my9CoA71_A</a></p>
+<p>JDK提供四种方案。第三方框架提供了多种拒绝策略，比如dubbo、activeMQ、netty、pinpoint</p>
+<p>JDK提供四种实现方案如下：</p>
+<ul>
+<li>AbortPolicy 抛出异常</li>
+</ul>
+<p>简单粗暴，直接抛出拒绝异常，这也是默认的拒绝策略</p>
+<p><img alt="image" src="assets/images/3.JUC之一-线程池_1663.png" /></p>
+<ul>
+<li>CallerRunsPolicy 线程池就不管这个任务了，提交任务的线程去执行任务</li>
+</ul>
+<p>如果线程池未关闭，则会在调用者线程中直接执行新任务，这会导致主线程提交线程性能变慢。</p>
+<p><img alt="image" src="assets/images/3.JUC之一-线程池_3668.png" /></p>
+<ul>
+<li>DiscardOldestPolicy 丢弃队列中最靠前的任务，好让任务提交进去</li>
+</ul>
+<p>抛弃最老的任务，就是从队列取出最老的任务然后放入新的任务进行执行</p>
+<p><img alt="image" src="assets/images/3.JUC之一-线程池_3627.png" /></p>
+<ul>
+<li>DiscardPolicy 丢弃这个提交的任务</li>
+</ul>
+<p>从方法看没做任务操作，即表示不处理新任务，即丢弃</p>
+<p><img alt="image" src="assets/images/3.JUC之一-线程池_4085.png" /></p>
+<h3 id="33shutdownshutdownnow">3.3.shutdown和shutdownNow</h3>
+<p>shutdown是按过去执行已提交任务的顺序发起一个有序的关闭，但是不接受新任务。如果已经关闭，则调用没有其他作用。</p>
+<p>shutdown被调用的时候，线程池会唤醒sleep或wait的线程，让他们赶紧执行任务 shutdownNow尝试停止所有的活动执行任务、暂停等待任务的处理，</p>
+<p>并返回等待执行的任务列表。在从此方法返回的任务队列中排空（移除）这些任务。并不保证能够停止正在处理的活动执行任务，但是会尽力尝试。 此实现通过 Thread.interrupt()取消任务，所以无法响应中断的任何任务可能永远无法终止。</p>
+<h3 id="34">3.4.线程池的状态</h3>
+<p><img alt="image" src="assets/images/3.JUC之一-线程池_8734.png" /></p>
+<p>runState的值有这样几种：</p>
+<ul>
+<li>RUNNING：　　接受新的任务，并处理队列中的任务</li>
+<li>SHUTDOWN：不接受新的任务，继续处理队列中的任务</li>
+<li>STOP： 不接受新的任务，也不处理队列中的任务，并且中断正在处理的任务</li>
+<li>TIDYING：所有任务都结束了，workerCount是0，通过调用terminated()方法转换状态</li>
+<li>TERMINATED：terminated()方法已经完成</li>
+</ul>
+<p><img alt="image" src="assets/images/3.JUC之一-线程池_8605.png" /></p>
+<p>状态之间的转换时这样的：</p>
+<ul>
+<li>RUNNING -&gt; SHUTDOWN：调用shutdown()方法，或者隐式的调用finalize()方法</li>
+<li>(RUNNING or SHUTDOWN) -&gt; STOP：调用shoutdownNow()方法</li>
+<li>SHUTDOWN -&gt; TIDYING：当队列和池都是空的时候</li>
+<li>STOP -&gt; TIDYING：当池是空的时候</li>
+<li>TIDYING -&gt; TERMINATED：当terminated()方法调用完成时</li>
+</ul>
+<h3 id="35">3.5.线程池执行过程</h3>
+<p>其中比较容易让人误解的是：corePoolSize，maximumPoolSize，workQueue之间关系。</p>
+<ol>
+<li>当线程池小于corePoolSize时，新提交任务将创建一个新线程执行任务，即使此时线程池中存在空闲线程。</li>
+<li>当线程池达到corePoolSize时，新提交任务将被放入workQueue中，等待线程池中任务调度执行</li>
+<li>当workQueue已满，且maximumPoolSize&gt;corePoolSize时，新提交任务会创建新线程执行任务</li>
+<li>当提交任务数超过maximumPoolSize时，新提交任务由RejectedExecutionHandler处理</li>
+<li>当线程池中超过corePoolSize线程，空闲时间达到keepAliveTime时，关闭空闲线程</li>
+<li>当设置allowCoreThreadTimeOut(true)时，线程池中corePoolSize线程空闲时间达到keepAliveTime也将关闭</li>
+</ol>
+<p>简图如下：</p>
+<p><img alt="image" src="assets/images/3.JUC之一-线程池_6625.jpeg" /></p>
+<p><img alt="image" src="assets/images/3.JUC之一-线程池_1602.png" /></p>
+<p>上图是一张线程池工作的精简图，实际的过程比这个要复杂的多，不过这些应该能够完全覆盖到线程池的整个工作流程了。</p>
+<h4 id="351">3.5.1.提交任务</h4>
+<p>当向线程池提交一个新的任务时，线程池有三种处理情况，分别是：创建一个工作线程来执行该任务、将任务加入阻塞队列、拒绝该任务。什么时候提交任务，什么时候开始创建核心线程</p>
+<p>提交任务的过程也可以拆分成以下几个部分：</p>
+<ul>
+<li>当工作线程数小于核心线程数时，直接创建新的核心工作线程</li>
+<li>当工作线程数不小于核心线程数时，就需要尝试将任务添加到阻塞队列中去</li>
+<li>如果能够加入成功，说明队列还没有满，那么需要做以下的二次验证来保证添加进去的任务能够成功被执行</li>
+<li>验证当前线程池的运行状态，如果是非RUNNING状态，则需要将任务从阻塞队列中移除，然后拒绝该任务</li>
+<li>验证当前线程池中的工作线程的个数，如果为0，则需要主动添加一个空工作线程来执行刚刚添加到阻塞队列中的任务</li>
+<li>如果加入失败，则说明队列已经满了，那么这时就需要创建新的"临时"工作线程来执行任务</li>
+<li>如果创建成功，则直接执行该任务</li>
+<li>如果创建失败，则说明工作线程数已经等于最大线程数了，则只能拒绝该任务了</li>
+</ul>
+<p><img alt="image" src="assets/images/3.JUC之一-线程池_3628.png" /></p>
+<h4 id="352">3.5.2.创建工作线程</h4>
+<p>创建工作线程需要做一系列的判断，需要确保当前线程池可以创建新的线程之后，才能创建。</p>
+<ul>
+<li>首先，当线程池的状态是 SHUTDOWN 或者 STOP 时，则不能创建新的线程。</li>
+<li>另外，当线程工厂创建线程失败时，也不能创建新的线程。</li>
+<li>还有就是当前工作线程的数量与核心线程数、最大线程数进行比较，如果前者大于后者的话，也不允许创建。</li>
+<li>除此之外，会尝试通过 CAS 来自增工作线程的个数，如果自增成功了，则会创建新的工作线程，即 Worker对象。</li>
+<li>然后加锁进行二次验证是否能够创建工作线程，最后如果创建成功，则会启动该工作线程。</li>
+</ul>
+<p>PS:核心线程数会一直增加到设置的数量，与并发无关</p>
+<h4 id="353">3.5.3.启动工作线程</h4>
+<p>当工作线程创建成功后，也就是 Worker 对象已经创建好了，这时就需要启动该工作线程，让线程开始干活了， Worker 对象中关联着一个 Thread，所以要启动工作线程的话，只要通过 worker.thread.start() 来启动该线程即可。</p>
+<p>启动完了之后，就会执行 Worker 对象的 run 方法，因为 Worker 实现了Runnable 接口，所以本质上 Worker 也是一个线程。</p>
+<p>通过线程 start 开启之后就会调用到 Runnable 的 run 方法，在 worker 对象的run 方法中， 调用了 runWorker(this) 方法，也就是把当前对象传递给了 runWorker 方法，让他来执行。</p>
+<h4 id="354">3.5.4.获取任务并执行</h4>
+<p>在 runWorker 方法被调用之后，就是执行具体的任务了，首先需要拿到一个可以执行的任务，而 Worker 对象中默认绑定了一个任务， 如果该任务不为空的话，那么就是直接执行。</p>
+<p>执行完了之后，就会去阻塞队列中获取任务来执行，而获取任务的过程，需要考虑当前工作线程的个数。</p>
+<p>如果工作线程数大于核心线程数，那么就需要通过 poll 来获取，因为这时需要对闲置的线程进行回收；</p>
+<p>如果工作线程数小于等于核心线程数，那么就可以通过 take 来获取了，因此这时所有的线程都是核心线程，不需要进行回收， 前提是没有设置 allowCoreThreadTimeOut</p>
+<h3 id="36executorserviceexecutesubmit">3.6.ExecutorService调用execute与submit</h3>
+<p>线程池中可以执行线程的方法execute与submit。 两个方法的区别如下：</p>
+<ol>
+<li>接受的参数类型不同</li>
+<li>submit有返回值，而execute没有。</li>
+</ol>
+<p>在接受返回值的时候，会使获得返回值的线程阻塞，直到获得结果用到返回值的例子，比如说我有很多个做validation的task， 我希望所有的task执行完，然后每个task告诉我它的执行结果，是成功还是失败，如果是失败，原因是什么。 然后我就可以把所有失败的原因综合起来发给调用者。</p>
+<h3 id="37">3.7.总结</h3>
+<p><strong>线程池其实算是生产消费者模式的应用案例。</strong></p>
+<ol>
+<li>用ThreadPoolExecutor自定义线程池，看线程是的用途，如果任务量不大，可以用无界队列，如果任务量非常大， 要用有界队列，防止OOM</li>
+<li>如果任务量很大，还要求每个任务都处理成功，要对提交的任务进行阻塞提交，重写拒绝机制，改为阻塞提交。保证不抛弃一个任务</li>
+<li>最大线程数一般设为2N+1最好，N是CPU核数，推荐使用Executors.newWorkStealingPool();（也不推荐）</li>
+<li>核心线程数，看应用，如果是任务，一天跑一次，设置为0，合适，因为跑完就停掉了，如果是常用线程池，看任务量， 是保留一个核心还是几个核心线程数</li>
+<li>如果要获取任务执行结果，用CompletionService，但是注意，获取任务的结果的要重新开一个线程获取，如果在主线程获取， 就要等任务都提交后才获取，就会阻塞大量任务结果，队列过大OOM，所以最好异步开个线程获取结果</li>
+</ol>
+<h2 id="4">4.线程池管理</h2>
+<h3 id="41">4.1.阻塞主线程等待多线程</h3>
+<p>常见的方案如下：</p>
+<ul>
+<li>使用awaitTermination查询线程池的状态阻塞主线程</li>
+<li>使用CountDownLatch阻塞主线程</li>
+<li>使用submit提交任务异步等待结果Future阻塞主线程</li>
+</ul>
+<h3 id="42">4.2.线程池监控</h3>
+<p>其实 ThreadPool 本身已经提供了不少 api 可以获取线程状态，很多方法看名字就知道其含义。</p>
+<p><img alt="image" src="assets/images/3.JUC之一-线程池_7730.png" /></p>
+<p>甚至我们可以继承线程池扩展其中的几个函数来自定义监控逻辑</p>
+<p><img alt="image" src="assets/images/3.JUC之一-线程池_8449.png" /></p>
+<p>看这些名称和定义都知道，这是让子类来实现的。可以在线程执行前、后、终止状态执行自定义逻辑。</p>
+<h3 id="43">4.3.线程池隔离</h3>
+<p>如果我们很多业务都依赖于同一个线程池,当其中一个业务因为各种不可控的原因消耗了所有的线程，导致线程池全部占满。</p>
+<p>这样其他的业务也就不能正常运转了，这对系统的打击是巨大的。</p>
+<p>比如我们 Tomcat 接受请求的线程池，假设其中一些响应特别慢，线程资源得不到回收释放；线程池慢慢被占满，最坏的情况就是整个应用都不能提供服务。</p>
+<p>所以我们需要将线程池进行隔离。</p>
+<p>通常的做法是按照业务进行划分：</p>
+<p>比如下单的任务用一个线程池，获取数据的任务用另一个线程池。这样即使其中一个出现问题把线程池耗尽，那也不会影响其他的任务运行。</p>
+<p>一般常使用hystrix 作为线程的隔离。 Hystrix 是一款开源的容错插件，具有依赖隔离、系统容错降级等功能。</p>
+<h3 id="44">4.4.动态线程池</h3>
+<p>方案1：dynamictp。轻量级动态线程池，内置监控告警功能，集成三方中间件线程池管理，基于主流配置中心（已支持 Nacos、Apollo，Zookeeper、Consul、Etcd，可通过 SPI 自定义实现）。</p>
+<ul>
+<li>官网：<a href="https://dynamictp.cn/">https://dynamictp.cn/</a></li>
+<li>源码：<a href="https://github.com/dromara/dynamic-tp">https://github.com/dromara/dynamic-tp</a></li>
+<li>实现方式：https://blog.csdn.net/qq_14926159/article/details/123991231#t3</li>
+</ul>
+<p>方案2：hippo4j。【推荐使用】。一款强大的动态线程池框架，解决了传统线程池使用存在的一些痛点比如线程池参数没办法动态修改、不支持运行时变量的传递、无法执行优雅关闭。 除了支持动态修改线程池参数、线程池任务传递上下文，还支持通知报警、运行监控等开箱即用的功能。</p>
+<ul>
+<li>官网：<a href="https://hippo4j.cn">https://hippo4j.cn</a></li>
+<li>源码：<a href="https://gitee.com/opengoofy/hippo4j">https://gitee.com/opengoofy/hippo4j</a></li>
+</ul>
+<h2 id="5">5.线程池常见问题</h2>
+<h3 id="51">5.1.多线程中的忙循环</h3>
+<p><a href="https://blog.csdn.net/A_Quiet_Evening/article/details/79373675">https://blog.csdn.net/A_Quiet_Evening/article/details/79373675</a></p>
+<h3 id="52">5.2.线程池中线程复用与回收？线程的空轮询</h3>
+<p><a href="https://mp.weixin.qq.com/s?__biz=MzU1OTgyMDc3Mg==&amp;mid=2247483834&amp;idx=1&amp;sn=db7cec29acba533cce79ec476b224a82&amp;chksm=fc103b31cb67b2273e97e1b6836664286a99c36e196027e32cc0d45f21e690b41e70a285b1cb&amp;token=347054940&amp;lang=zh_CN#rd">https://mp.weixin.qq.com/s?__biz=MzU1OTgyMDc3Mg==&amp;mid=2247483834&amp;idx=1&amp;sn=db7cec29acba533cce79ec476b224a82&amp;chksm=fc103b31cb67b2273e97e1b6836664286a99c36e196027e32cc0d45f21e690b41e70a285b1cb&amp;token=347054940&amp;lang=zh_CN#rd</a></p>
+<p><a href="https://www.cnblogs.com/kingsleylam/p/11241625.html">https://www.cnblogs.com/kingsleylam/p/11241625.html</a></p>
+<p>就是防止线程被回收。现在执行完的状态是不可逆的。所以为了防止线程被回收，只要是runWorker方法中，调用的getTask方法，会进行轮询直到获得任务（阻塞获得）。runWorker方法也是不停的轮询去调用getTask获得任务。getTask返回null的话，一般是线程可以回收的，或者线程池状态是关闭的。</p>
+<p>比如当前线程数小于等于核心线程数的时候，getTask是阻塞的。</p>
+<p>大于核心线程数的时候，getTask是指定了一个超时时间，这样第一个空闲达到存活时间的线程就可以回收了，所有，回收线程的时候是不区分线程是核心线程还是最大线程的，谁先完成任务，谁先回收。</p>
+<p>其实就是利用了队列的阻塞实现多线的回收与复用。</p>
+<h3 id="53">5.3.核心线程会被回收吗？</h3>
+<p>在JDK1.6之后，如果allowsCoreThreadTimeOut=true，核心线程也可以被终止。</p>
+<h3 id="54">5.4.线程池如何实现线程不被回收？</h3>
+<p>实现方式非常巧妙，核心线程（Worker）即使一直空闲也不终止，是通过workQueue.take()实现的，它会一直阻塞到从等待队列中取到新的任务。非核心线程空闲指定时间后终止是通过workQueue.poll(keepAliveTime, TimeUnit.NANOSECONDS)实现的，一个空闲的Worker只等待keepAliveTime，如果还没有取到任务则循环终止，线程也就运行结束了。</p>
+<h3 id="55">5.5.现场池中的非核心线程何时被回收</h3>
+<p>代码案例：</p>
+<p><a href="https://gitee.com/luckSnow/knowledge/blob/master/learn_code/src/main/java/com/zx/_02_thread/%E7%BA%BF%E7%A8%8B%E6%B1%A0/%E7%BA%BF%E7%A8%8B%E5%9B%9E%E6%94%B6%E6%97%B6%E6%9C%BA%E6%BC%94%E7%A4%BA.java">https://gitee.com/luckSnow/knowledge/blob/master/learn_code/src/main/java/com/zx/_02_thread/%E7%BA%BF%E7%A8%8B%E6%B1%A0/%E7%BA%BF%E7%A8%8B%E5%9B%9E%E6%94%B6%E6%97%B6%E6%9C%BA%E6%BC%94%E7%A4%BA.java</a></p>
+<p>线程池，工作线程为worker线程，start后就一直不停的在执行run方法。</p>
+<p>而run方法，这是一个while循环，不停的在从worker中或者从queue中获得任务，否则就worker线程就会被阻塞，直到有新提交。而非核心线程的回收，是从最好一次提交任务开始计时，存活时间内，没有新的任务提交就会立即回收所有到期的非核心线程。但是只有回收之前有新的任务提交，则一个线程也不会被回收</p>
+<h3 id="56springthreadpoolexecutor">5.6.Spring中有哪些和ThreadPoolExecutor类似的工具</h3>
+<table>
+<thead>
+<tr>
+<th>类名</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SimpleAsyncTaskExecutor</td>
+<td>使用的<a href="https://github.com/Async">@Async</a>注解，每次请求新开线程，没有最大线程数设置.不是真的线程池，这个类不重用线程，每次调用都会创建一个新的线程。</td>
+</tr>
+<tr>
+<td>SyncTaskExecutor</td>
+<td>不是异步的线程。同步可以用SyncTaskExecutor，但这个可以说不算一个线程池，因为还在原线程执行。这个类没有实现异步调用，只是一个同步操作。</td>
+</tr>
+<tr>
+<td>ConcurrentTaskExecutor</td>
+<td>Executor的适配类，不推荐使用。如果ThreadPoolTaskExecutor不满足要求时，才用考虑使用这个类。</td>
+</tr>
+<tr>
+<td>SimpleThreadPoolTaskExecutor</td>
+<td>监听Spring's lifecycle callbacks，并且可以和Quartz的Component兼容.是Quartz的SimpleThreadPool的类。线程池同时被quartz和非quartz使用，才需要使用此类。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6">6.最佳实践</h2>
+<h3 id="61">6.1.使用规范</h3>
+<p>以下内容来自《阿里Java开发规范》</p>
+<ul>
+<li>【强制】使用ThreadPoolExecutor的构造函数声明线程池，避免使用Executors类的newFixedThreadPool和newCachedThreadPool。</li>
+<li>【强制】创建线程或线程池时请指定有意义的线程名称，方便出错时回溯。即threadFactory参数要构造好。</li>
+<li>【建议】建议不同类别的业务用不同的线程池。尤其是父子线程不要共用线程池。</li>
+<li>【建议】CPU密集型任务(N+1)：这种任务消耗的主要是CPU资源，可以将线程数设置为N（CPU核心数）+1，比CPU核心数多出来的一个线程是为了防止线程偶发的缺页中断，或者其它原因导致的任务暂停而带来的影响。 一旦任务暂停，CPU就会处于空闲状态，而在这种情况下多出来的一个线程就可以充分利用CPU的空闲时间。</li>
+<li>【建议】I/O密集型任务(2N)：这种任务应用起来，系统会用大部分的时间来处理I/O交互，而线程在处理I/O的时间段内不会占用CPU来处理，这时就可以将CPU交出给其它线程使用。因此在I/O密集型任务的应用中，我们可以多配置一些线程，具体的计算方法是2N。</li>
+<li>【建议】workQueue不要使用无界队列，尽量使用有界队列。避免大量任务等待，造成OOM。</li>
+<li>【建议】如果是资源紧张的应用，使用allowsCoreThreadTimeOut可以提高资源利用率。</li>
+<li>【建议】虽然使用线程池有多种异常处理的方式，但在任务代码中，使用try-catch最通用，也能给不同任务的异常处理做精细化。</li>
+<li>【建议】对于资源紧张的应用，如果担心线程池资源使用不当，可以利用ThreadPoolExecutor的API实现简单的监控，然后进行分析和优化。</li>
+<li>【建议】线程池设置建议</li>
+<li>threadFactory：给出带业务语义的线程命名。</li>
+<li>corePoolSize：快速启动4个线程处理该业务，是足够的。</li>
+<li>maximumPoolSize：IO密集型业务，我的服务器是4C8G的，所以4*2=8。</li>
+<li>keepAliveTime：服务器资源紧张，让空闲的线程快速释放。</li>
+<li>pool.allowCoreThreadTimeOut(true)：也是为了在可以的时候，让线程释放，释放资源。</li>
+<li>workQueue：一个任务的执行时长在100~300ms，业务高峰期8个线程，按照10s超时（已经很高了）。10s，8个线程，可以处理10 * 1000ms / 200ms * 8 = 400个任务左右，往上再取一点，512已经很多了。 因为：队列中保存的对象为线程，对象大小为240B，而向普通队列插入数据的对象可以自行定义，最小可以16B，是线程的15倍。如果真实场景中队列的数据非常多的话， 可以选择使用自己实现生产者与消费者的模式。</li>
+<li>handler：极端情况下，一些任务只能丢弃，保护服务端。</li>
+</ul>
+<pre class="codehilite"><code>private static final ThreadPoolExecutor pool;
+static {
+    ThreadFactory threadFactory = new ThreadFactoryBuilder().setNameFormat(&quot;po-detail-pool-%d&quot;).build();
+    pool = new ThreadPoolExecutor(4, 8, 60L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue&lt;&gt;(512),
+        threadFactory, new ThreadPoolExecutor.AbortPolicy());
+    pool.allowCoreThreadTimeOut(true);
+}
+</code></pre>
+
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/3.%E5%A4%9A%E7%BA%BF%E7%A8%8B&amp;%E9%AB%98%E5%B9%B6%E5%8F%91/3.JUC%E4%B9%8B%E4%B8%80-%E7%BA%BF%E7%A8%8B%E6%B1%A0.html">https://lucksnow1989.github.io/article/3.多线程&amp;高并发/3.JUC之一-线程池.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_1">资源文件</h2>
+<h3 id="_2">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/3.JUC之一-线程池_3258.png" /></li>
+<li><img alt="图片" src="assets/images/3.JUC之一-线程池_9764.png" /></li>
+<li><img alt="图片" src="assets/images/3.JUC之一-线程池_1734.png" /></li>
+<li><img alt="图片" src="assets/images/3.JUC之一-线程池_4544.png" /></li>
+<li><img alt="图片" src="assets/images/3.JUC之一-线程池_7223.png" /></li>
+<li><img alt="图片" src="assets/images/3.JUC之一-线程池_5675.png" /></li>
+<li><img alt="图片" src="assets/images/3.JUC之一-线程池_8228.png" /></li>
+<li><img alt="图片" src="assets/images/3.JUC之一-线程池_8243.png" /></li>
+<li><img alt="图片" src="assets/images/3.JUC之一-线程池_1663.png" /></li>
+<li><img alt="图片" src="assets/images/3.JUC之一-线程池_3668.png" /></li>
+<li><img alt="图片" src="assets/images/3.JUC之一-线程池_3627.png" /></li>
+<li><img alt="图片" src="assets/images/3.JUC之一-线程池_4085.png" /></li>
+<li><img alt="图片" src="assets/images/3.JUC之一-线程池_8734.png" /></li>
+<li><img alt="图片" src="assets/images/3.JUC之一-线程池_8605.png" /></li>
+<li><img alt="图片" src="assets/images/3.JUC之一-线程池_6625.jpeg" /></li>
+<li><img alt="图片" src="assets/images/3.JUC之一-线程池_1602.png" /></li>
+<li><img alt="图片" src="assets/images/3.JUC之一-线程池_3628.png" /></li>
+<li><img alt="图片" src="assets/images/3.JUC之一-线程池_7730.png" /></li>
+<li><img alt="图片" src="assets/images/3.JUC之一-线程池_8449.png" /></li>
+</ul>
+<h3 id="_3">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_4">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/5.云原生&amp;云服务/">返回分类</a></li>
+</ul>
+<h2 id="_5">标签</h2>
+<p><code>5.云原生&amp;云服务</code> <code>3.JUC之一-线程池</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

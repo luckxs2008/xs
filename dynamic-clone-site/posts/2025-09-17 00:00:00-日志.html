@@ -1,0 +1,1018 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日志 - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">日志</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-17 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 5.云原生&云服务
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="_1">日志</h1>
+<h1 id="_2">日志</h1>
+<h2 id="1">1.基础</h2>
+<h3 id="11">1.1.介绍</h3>
+<p>目前Java应用常用的日志框架log4j, apache commons logging,log4j2, logBack,slf4j, JUL等。</p>
+<p>分布式环境针对日志实时分析统计的日志，一般采用apache flume、facebook scribe等</p>
+<p>1.日志框架：提供日志调用的接口，实际的日志输出托付给日志系统实现。</p>
+<ul>
+<li>JCL(Jakarta Commons Logging)：比較流行的日志框架，非常多框架都依赖JCL，比如Spring等。</li>
+<li>SLF4j：作为日志门面，初衷是配合Logback使用，但同一时候兼容Log4j，比如实现类slf4j-log4jl2。当前作为统一的日志工具，底层可以随意切换logback和log4j。</li>
+</ul>
+<p>2.日志系统：负责输出日志</p>
+<ul>
+<li>Log4j：经典的一种日志解决方式。内部把日志系统抽象封装成Logger 、appender 、pattern 等实现。我们能够通过配置文件轻松的实现日志系统的管理和多样化配置。</li>
+<li>Log4j2：Log4j的2.0版本号。对Log4j进行了优化。比方支持參数API、支持异步appender、插件式架构等</li>
+<li>Logback：Log4j的替代产品。须要配合日志框架SLF4j使用</li>
+<li>JUL(java.util.logging)：JDK提供的日志系统。较混乱，不经常使用</li>
+</ul>
+<p>3.Spring Boot项目的日志集成方案有以下几种：</p>
+<ul>
+<li>Logback：Logback是Spring Boot默认的日志框架，它是Log4j框架的改进版，具有更好的性能和可靠性。Logback提供了丰富的配置选项，可以灵活地配置日志输出格式、级别、滚动策略等。</li>
+<li>Log4j2：Log4j2是Log4j框架的升级版，它提供了更好的性能和可靠性，并支持异步日志记录。在Spring Boot中，可以使用Log4j2作为替代Logback的日志框架。</li>
+<li>JDK Logging：JDK Logging是Java标准库中提供的日志框架，它提供了基本的日志记录功能，并与Java平台紧密集成。在Spring Boot中，可以使用JDK Logging作为替代Logback的日志框架。</li>
+<li>SLF4J：SLF4J是一个日志门面（Logging Facade），它提供了统一的API，可以在运行时选择不同的日志实现。在Spring Boot中，可以使用SLF4J作为替代Logback的日志门面，并配合其他日志实现（如Log4j2等）使用。</li>
+</ul>
+<p>需要注意的是，Spring Boot默认使用Logback作为日志框架，但您可以使用上述任何一种日志框架替代它。如果您需要更高级的日志记录功能，例如异步日志记录、分布式日志记录等，您可以使用其他日志框架或扩展来满足需求。</p>
+<p>项目中可选的日志方案：其中SLF4J作为日志的门面统一管理api</p>
+<ul>
+<li>SLF4J+ Logback （简单的日志需求）</li>
+<li>SLF4J+ Log4j2 （高级的日志需求）</li>
+</ul>
+<p>4.maven依赖 Logback 和 Log4j2不能同时引入，会造成类冲突。因为SLF4J自动选择日志框架进行加载。</p>
+<pre class="codehilite"><code>&lt;properties&gt;
+    &lt;slf4j.version&gt;1.7.25&lt;/slf4j.version&gt;
+    &lt;logback.version&gt;1.2.3&lt;/logback.version&gt;
+    &lt;log4j.version&gt;2.10.0&lt;/log4j.version&gt;
+&lt;/properties&gt;
+
+&lt;dependencies&gt;
+    &lt;!--推荐使用slf4j作为门面--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.slf4j&lt;/groupId&gt;
+        &lt;artifactId&gt;jcl-over-slf4j&lt;/artifactId&gt;
+        &lt;version&gt;${slf4j.version}&lt;/version&gt;
+    &lt;/dependency&gt;
+
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.slf4j&lt;/groupId&gt;
+        &lt;artifactId&gt;slf4j-api&lt;/artifactId&gt;
+        &lt;version&gt;${slf4j.version}&lt;/version&gt;
+    &lt;/dependency&gt;
+
+    &lt;!-- logback --&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;ch.qos.logback&lt;/groupId&gt;
+        &lt;artifactId&gt;logback-classic&lt;/artifactId&gt;
+        &lt;version&gt;${logback.version}&lt;/version&gt;
+    &lt;/dependency&gt;
+
+    &lt;dependency&gt;
+        &lt;groupId&gt;ch.qos.logback&lt;/groupId&gt;
+        &lt;artifactId&gt;logback-core&lt;/artifactId&gt;
+        &lt;version&gt;${logback.version}&lt;/version&gt;
+    &lt;/dependency&gt;
+
+    &lt;!-- log4j2 --&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.apache.logging.log4j&lt;/groupId&gt;
+        &lt;artifactId&gt;log4j-api&lt;/artifactId&gt;
+        &lt;version&gt;${log4j.version}&lt;/version&gt;
+    &lt;/dependency&gt;
+
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.apache.logging.log4j&lt;/groupId&gt;
+        &lt;artifactId&gt;log4j-core&lt;/artifactId&gt;
+        &lt;version&gt;${log4j.version}&lt;/version&gt;
+    &lt;/dependency&gt;
+
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.apache.logging.log4j&lt;/groupId&gt;
+        &lt;artifactId&gt;log4j-web&lt;/artifactId&gt;
+        &lt;version&gt;${log4j.version}&lt;/version&gt;
+    &lt;/dependency&gt;
+
+    &lt;!--log4j2和slf4j的连接包 需要绑定到log4j2 core核心包上--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.apache.logging.log4j&lt;/groupId&gt;
+        &lt;artifactId&gt;log4j-slf4j-impl&lt;/artifactId&gt;
+        &lt;version&gt;${log4j.version}&lt;/version&gt;
+    &lt;/dependency&gt;
+
+    &lt;!--log4j2 异步appender须要--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;com.lmax&lt;/groupId&gt;
+        &lt;artifactId&gt;disruptor&lt;/artifactId&gt;
+        &lt;version&gt;3.2.0&lt;/version&gt;
+    &lt;/dependency&gt;
+&lt;/dependencies&gt;
+</code></pre>
+
+<h3 id="12">1.2.日志级别</h3>
+<ul>
+<li>TRACE：追踪。一般上对核心系统进行性能调试或者跟踪问题时有用，此级别很低，一般上是不开启的，开启后日志会很快就打满磁盘的。</li>
+<li>DEBUG:调试。这个大家应该不陌生了。开发过程中主要是打印记录一些运行信息之类的。</li>
+<li>INFO:信息。这个是最常见的了，大部分默认就是这个级别的日志。一般上记录了一些交互信息，一些请求参数等等。可方便定位问题，或者还原现场环境的时候使用。此日志相对来说是比较重要的。</li>
+<li>WARN:警告。这个一般上是记录潜在的可能会引发错误的信息。比如启动时，某某配置文件不存在或者某个参数未设置之类的。</li>
+<li>ERROR:错误。这个也是比较常见的，一般上是在捕获异常时输出，虽然发生了错误，但不影响系统的正常运行。但可能会导致系统出错或是宕机等。</li>
+</ul>
+<h2 id="2log4j2">2.log4j2</h2>
+<p>官网:<a href="https://logging.apache.org/log4j/2.x/">https://logging.apache.org/log4j/2.x/</a></p>
+<h3 id="21">2.1.配置</h3>
+<p>log4j 2.x版本不再支持像1.x中的.properties后缀的文件配置方式，2.x版本配置文件后缀名只能为".xml",".json"或者".jsn".</p>
+<p>系统选择配置文件的优先级(从先到后)如下：</p>
+<ul>
+<li>classpath下的名为log4j2-test.json 或者log4j2-test.jsn的文件.</li>
+<li>classpath下的名为log4j2-test.xml的文件.</li>
+<li>classpath下名为log4j2.json 或者log4j2.jsn的文件.</li>
+<li>classpath下名为log4j2.xml的文件.</li>
+</ul>
+<h3 id="22xml">2.2.xml配置说明</h3>
+<pre class="codehilite"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+ &lt;!--日志级别以及优先级排序: OFF &gt; FATAL &gt; ERROR &gt; WARN &gt; INFO &gt; DEBUG &gt; TRACE &gt; ALL --&gt;
+ &lt;!--Configuration后面的status，这个用于设置log4j2自身内部的信息输出，可以不设置，当设置成trace时，你会看到log4j2内部各种详细输出--&gt;
+ &lt;!--monitorInterval：Log4j能够自动检测修改配置 文件和重新配置本身，设置间隔秒数--&gt;
+ &lt;configuration status=&quot;WARN&quot; monitorInterval=&quot;30&quot;&gt;
+     &lt;!--先定义所有的appender--&gt;
+     &lt;appenders&gt;
+     &lt;!--这个输出控制台的配置--&gt;
+         &lt;console name=&quot;Console&quot; target=&quot;SYSTEM_OUT&quot;&gt;
+         &lt;!--输出日志的格式--&gt;
+             &lt;PatternLayout pattern=&quot;[%d{HH:mm:ss:SSS}] [%p] - %l - %m%n&quot;/&gt;
+         &lt;/console&gt;
+     &lt;!--文件会打印出所有信息，这个log每次运行程序会自动清空，由append属性决定，这个也挺有用的，适合临时测试用--&gt;
+     &lt;File name=&quot;log&quot; fileName=&quot;log/test.log&quot; append=&quot;false&quot; &gt;
+        &lt;PatternLayout pattern=&quot;%d{HH:mm:ss.SSS} %-5level %class{36} %L %M - %msg%xEx%n&quot;/&gt;
+     &lt;/File&gt;
+     &lt;!-- 这个会打印出所有的info及以下级别的信息，每次大小超过size，则这size大小的日志会自动存入按年份-月份建立的文件夹下面并进行压缩，作为存档--&gt;
+         &lt;RollingFile name=&quot;RollingFileInfo&quot; fileName=&quot;${sys:user.home}/logs/info.log&quot;
+                      filePattern=&quot;${sys:user.home}/logs/$${date:yyyy-MM}/info-%d{yyyy-MM-dd}-%i.log&quot;&gt;
+             &lt;!--控制台只输出level及以上级别的信息（onMatch），其他的直接拒绝（onMismatch）--&gt;        
+             &lt;ThresholdFilter level=&quot;info&quot; onMatch=&quot;ACCEPT&quot; onMismatch=&quot;DENY&quot;/&gt;
+             &lt;PatternLayout pattern=&quot;[%d{HH:mm:ss:SSS}] [%p] - %l - %m%n&quot;/&gt;
+             &lt;Policies&gt;
+                 &lt;TimeBasedTriggeringPolicy/&gt;
+                 &lt;SizeBasedTriggeringPolicy size=&quot;100 MB&quot;/&gt;
+             &lt;/Policies&gt;
+         &lt;/RollingFile&gt;
+         &lt;RollingFile name=&quot;RollingFileWarn&quot; fileName=&quot;${sys:user.home}/logs/warn.log&quot;
+                      filePattern=&quot;${sys:user.home}/logs/$${date:yyyy-MM}/warn-%d{yyyy-MM-dd}-%i.log&quot;&gt;
+             &lt;ThresholdFilter level=&quot;warn&quot; onMatch=&quot;ACCEPT&quot; onMismatch=&quot;DENY&quot;/&gt;
+             &lt;PatternLayout pattern=&quot;[%d{HH:mm:ss:SSS}] [%p] - %l - %m%n&quot;/&gt;
+             &lt;Policies&gt;
+                 &lt;TimeBasedTriggeringPolicy/&gt;
+                 &lt;SizeBasedTriggeringPolicy size=&quot;100 MB&quot;/&gt;
+             &lt;/Policies&gt;
+         &lt;!-- DefaultRolloverStrategy属性如不设置，则默认为最多同一文件夹下7个文件，这里设置了20 --&gt;
+             &lt;DefaultRolloverStrategy max=&quot;20&quot;/&gt;
+         &lt;/RollingFile&gt;
+         &lt;RollingFile name=&quot;RollingFileError&quot; fileName=&quot;${sys:user.home}/logs/error.log&quot;
+                      filePattern=&quot;${sys:user.home}/logs/$${date:yyyy-MM}/error-%d{yyyy-MM-dd}-%i.log&quot;&gt;
+             &lt;ThresholdFilter level=&quot;error&quot; onMatch=&quot;ACCEPT&quot; onMismatch=&quot;DENY&quot;/&gt;
+             &lt;PatternLayout pattern=&quot;[%d{HH:mm:ss:SSS}] [%p] - %l - %m%n&quot;/&gt;
+             &lt;Policies&gt;
+                 &lt;TimeBasedTriggeringPolicy/&gt;
+                 &lt;SizeBasedTriggeringPolicy size=&quot;100 MB&quot;/&gt;
+             &lt;/Policies&gt;
+         &lt;/RollingFile&gt;
+     &lt;/appenders&gt;
+     &lt;!--然后定义logger，只有定义了logger并引入的appender，appender才会生效--&gt;
+     &lt;loggers&gt;
+         &lt;!--过滤掉spring和mybatis的一些无用的DEBUG信息--&gt;
+         &lt;logger name=&quot;org.springframework&quot; level=&quot;INFO&quot;&gt;&lt;/logger&gt;
+         &lt;logger name=&quot;org.mybatis&quot; level=&quot;INFO&quot;&gt;&lt;/logger&gt;
+         &lt;!-- 自定义包下设置为INFO,则可以看见输出的日志不包含debug输出了 --&gt;
+         &lt;logger name=&quot;cn.lqdev.learning&quot; level=&quot;INFO&quot;/&gt;
+         &lt;root level=&quot;all&quot;&gt;
+             &lt;appender-ref ref=&quot;Console&quot;/&gt;
+             &lt;appender-ref ref=&quot;RollingFileInfo&quot;/&gt;
+             &lt;appender-ref ref=&quot;RollingFileWarn&quot;/&gt;
+             &lt;appender-ref ref=&quot;RollingFileError&quot;/&gt;
+         &lt;/root&gt;
+     &lt;/loggers&gt;
+ &lt;/configuration&gt;
+</code></pre>
+
+<h3 id="23properties">2.3.properties配置说明</h3>
+<pre class="codehilite"><code># log4j2内部自身的日志级别
+status = error
+# 配置日志信息输出到哪里：err表示作为标准错误输出，还可以是一个文件路径或者一个URL
+dest = err
+# 配置名称
+name = PropertiesConfig
+
+# 自定义属性名称，以便在之后的配置中使用，如${filename} 
+property.filename = target/rolling/rollingtest.log
+
+# 级别过滤（过滤日志记录） 
+filter.threshold.type = ThresholdFilter
+# 只记录debug级别以上的日志，大小写都可以
+filter.threshold.level = debug
+
+# 控制台类型的日志输出源 
+appender.console.type = Console
+# 名称 ：唯一
+appender.console.name = STDOUT
+# 布局类型
+appender.console.layout.type = PatternLayout
+# 输出模板格式 这是springboot
+appender.console.layout.pattern = %d{yyyy-MM-dd HH:mm:ss.SSS} -%5p ${PID:-} [%15.15t] %C{1.} [%t]: %m%n
+# 过滤级别 ThresholdFilter：低于级别的不输出
+appender.console.filter.threshold.type = ThresholdFilter
+# 记录日志的级别
+appender.console.filter.threshold.level = info
+
+ # 滚动文件，会根据配置如文件大小或者时间自动生成一个新文件
+appender.rolling.type = RollingFile
+appender.rolling.name = RollingFile
+# 日志文件名称
+appender.rolling.fileName = ${filename}
+# 日志回滚的文件命名规则
+appender.rolling.filePattern = target/rolling2/test1-%d{MM-dd-yyyy}-%i.log.gz
+appender.rolling.layout.type = PatternLayout
+# 输出格式
+appender.rolling.layout.pattern = %d %p %C{1.} [%t] %m%n
+# 滚动日志的策略，即设置何时新建日志文件输出日志
+appender.rolling.policies.type = Policies
+# 设置时间 
+appender.rolling.policies.time.type = TimeBasedTriggeringPolicy
+# 指定多久滚动一次 单位跟着filePattern配置精度最后一位 ，这里就是2秒了
+appender.rolling.policies.time.interval = 2
+appender.rolling.policies.time.modulate = true
+# 日志文件的大小 
+appender.rolling.policies.size.type = SizeBasedTriggeringPolicy
+# 为了测试设置小一点
+appender.rolling.policies.size.size=1kb
+
+##  还有其他的触发条件如:CronTriggeringPolicy 按Cron表达式进行的 具体使用可自行搜索
+
+# 指定同一个文件夹下最多有几个日志文件时开始删除最旧的，创建新的
+appender.rolling.strategy.type = DefaultRolloverStrategy
+# 最多5个文件,其实还是看filePattern的i的值，当大于5后，就会自动覆盖了
+appender.rolling.strategy.max = 5
+
+rootLogger.level = info
+rootLogger.appenderRef.stdout.ref = STDOUT
+</code></pre>
+
+<h3 id="24">2.4.格式化符号说明</h3>
+<pre class="codehilite"><code>######### 常见参数 #########
+//
+%c{参数} 或 %logger{参数}  ##输出日志名称
+%C{参数} 或 %class{参数    ##输出类型
+%d{参数}{时区te{参数}{时区} ##输出时间,如：%d{yyyy-MM-dd HH:mm:ss, SSS}
+%F|%file                  ##输出文件名
+highlight{pattern}{style} ##高亮显示
+%l  ##输出错误的完整位置
+%L  ##输出错误行号
+%m 或 %msg 或 %message ##输出错误信息
+%M 或 %method ##输出方法名
+%n            ##输出换行符
+%level{参数1}{参数2}{参数3} ##输出日志的级别
+%t 或 %thread              ##创建logging事件的线程名
+*/
+
+######### 特殊符号 ############
+#有些特殊符号不能直接打印，需要使用实体名称或者编号
+//
+&amp; —— &amp;amp; 或者 &amp;#38;
+&lt; —— &amp;lt;  或者 &amp;#60;
+&gt; —— &amp;gt;  或者 &amp;#62;
+&quot; —— &amp;quot; 或者 &amp;#34;
+‘ —— &amp;apos; 或者 &amp;#39;
+*/
+
+######## pattern对齐修饰 ##########
+
+// 对齐修饰，可以指定信息的输出格式，如是否左对齐，是否留空格等。
+## 编写格式为在任何pattern和%之间加入一个小数，可以是正数，也可以是负数。
+## 整数表示右对齐，负数表示左对齐；
+## 整数位表示输出信息的最小n个字符，如果输出信息不够n个字符，将用空格补齐；
+## 小数位表示输出信息的最大字符数，如果超过n个字符，则只保留最后n个字符的信息
+## （注意：保留的是后20个字符，而不是前20个字符）
+*/
+
+#示例如下
+//
+
+%20 —— 右对齐，不足20个字符则在信息前面用空格补足，超过20个字符则保留原信息
+%-20 —— 左对齐，不足20个字符则在信息后面用空格补足，超过20个字符则保留原信息
+%.30 —— 如果信息超过30个字符，则只保留最后30个字符
+%20.30 —— 右对齐，不足20个字符则在信息前面用空格补足，超过30个字符则只保留最后30个字符
+%-20.30 —— 左对齐，不足20个字符则在信息后面用空格补足，超过30个字符则只保留最后30个字符
+</code></pre>
+
+<h2 id="3logback">3.Logback</h2>
+<p>官网：<a href="https://logback.qos.ch/index.html">https://logback.qos.ch/index.html</a></p>
+<p>logback是由log4j创始人设计的又一个开源日志组件。同时也是SpringBoot默认记录日志的框架。 SpringBoot工程自带logback和slf4j的依赖，所以重点放在编写配置文件上，需要引入什么依赖，日志依赖冲突统统都不需要我们管了。</p>
+<p>全面讲解logback的使用和源码：<a href="https://mp.weixin.qq.com/s/3HVbJRr2SVDf4jrGUgaWpg">https://mp.weixin.qq.com/s/3HVbJRr2SVDf4jrGUgaWpg</a></p>
+<p>Logback分为三个模块：</p>
+<ul>
+<li>logback-core：核心代码模块，其他两个模块的核心功能和api。</li>
+<li>logback-classic：对Log4j的一个改良版本，同时实现了slf4j的接口，因此您可以轻松地在logback和其他日志框架（如log4j或java.util.logging）之间来回切换。</li>
+<li>logback-access：与Servlet容器（如Tomcat和Jetty）集成，以提供HTTP访问日志功能。</li>
+</ul>
+<h3 id="31">3.1.配置说明</h3>
+<p><a href="https://www.cnblogs.com/warking/p/5710303.html">logback的使用和logback.xml详解</a></p>
+<h3 id="32logback">3.2.logback格式化符号说明</h3>
+<pre class="codehilite"><code>%m：输出代码中指定的消息
+%p：输出优先级，即DEBUG，INFO，WARN，ERROR，FATAL
+%r：输出自应用启动到输出该log信息耗费的毫秒数
+%c：输出所属的类目，通常就是所在类的全名
+%t：输出产生该日志事件的线程名
+%n：输出一个回车换行符，Windows平台为&quot;\r\n&quot;，Unix平台为&quot;\n&quot;
+%d：输出日志时间点的日期或时间，默认格式为ISO8601，也可以在其后指定格式，比如：%d{yyy MMM dd HH\:mm\:ss,SSS}，输出类似：2002年10月18日 22：10：28，921
+%l：输出日志事件的发生位置，包括类目名、发生的线程，以及在代码中的行数。举例：Testlogback.main(TestLogback.java:10)
+</code></pre>
+
+<h3 id="33logback">3.3.logback 高级特性异步输出日志</h3>
+<p>之前的日志配置方式是基于同步的，每次日志输出到文件都会进行一次磁盘IO。采用异步写日志的方式而不让此次写日志发生磁盘IO， 阻塞线程从而造成不必要的性能损耗。异步输出日志的方式很简单，添加一个基于异步写日志的appender，并指向原先配置的appender即可</p>
+<pre class="codehilite"><code>&lt;!-- 异步输出 --&gt;
+&lt;appender name=&quot;ASYNC-INFO&quot; class=&quot;ch.qos.logback.classic.AsyncAppender&quot;&gt;
+    &lt;!-- 不丢失日志.默认的,如果队列的80%已满,则会丢弃TRACT、DEBUG、INFO级别的日志 --&gt;
+    &lt;discardingThreshold&gt;0&lt;/discardingThreshold&gt;
+    &lt;!-- 更改默认的队列的深度,该值会影响性能.默认值为256 --&gt;
+    &lt;queueSize&gt;256&lt;/queueSize&gt;
+    &lt;!-- 添加附加的appender,最多只能添加一个 --&gt;
+    &lt;appender-ref ref=&quot;INFO-LOG&quot;/&gt;
+&lt;/appender&gt;
+
+&lt;appender name=&quot;ASYNC-ERROR&quot; class=&quot;ch.qos.logback.classic.AsyncAppender&quot;&gt;
+    &lt;!-- 不丢失日志.默认的,如果队列的80%已满,则会丢弃TRACT、DEBUG、INFO级别的日志 --&gt;
+    &lt;discardingThreshold&gt;0&lt;/discardingThreshold&gt;
+    &lt;!-- 更改默认的队列的深度,该值会影响性能.默认值为256 --&gt;
+    &lt;queueSize&gt;256&lt;/queueSize&gt;
+    &lt;!-- 添加附加的appender,最多只能添加一个 --&gt;
+    &lt;appender-ref ref=&quot;ERROR-LOG&quot;/&gt;
+&lt;/appender&gt;
+</code></pre>
+
+<h2 id="4slf4j">4.slf4j</h2>
+<ul>
+<li>官网<a href="https://www.slf4j.org/">https://www.slf4j.org/</a></li>
+<li><a href="https://blog.csdn.net/I_r_o_n_M_a_n/article/details/125250828">框架整合与实现原理</a></li>
+<li>使用门面模式的日志框架，有利于维护和各个类的日志处理方式统一。</li>
+<li>实现方式统一使用： Logback、log4j、log4j2、jcl（java commons logging）、jul(jdk日志)</li>
+</ul>
+<h3 id="41">4.1.依赖关系</h3>
+<p>不同的日志框架之间，依赖的slf4j不同。</p>
+<pre class="codehilite"><code>1. slf4j 核心包
+&lt;!--slf4j core 使用slf4j必須添加， Logback 只引入这个就行了--&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.slf4j&lt;/groupId&gt;
+    &lt;artifactId&gt;slf4j-api&lt;/artifactId&gt;
+    &lt;version&gt;1.7.27&lt;/version&gt;
+&lt;/dependency&gt;
+
+2. 以下为各种日志框架的 绑定包：指定一个日志实现
+&lt;!--slf4j 自带的简单日志实现 --&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.slf4j&lt;/groupId&gt;
+    &lt;artifactId&gt;slf4j-simple&lt;/artifactId&gt;
+    &lt;version&gt;1.7.27&lt;/version&gt;
+&lt;/dependency&gt;
+
+&lt;!--log4j-1.2.x 适配包。即面向 slf4j 调用 API，然后它内部调用适配包，最后适配包调用 log4j--&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.slf4j&lt;/groupId&gt;
+    &lt;artifactId&gt;slf4j-log4j12&lt;/artifactId&gt;
+    &lt;version&gt;1.7.27&lt;/version&gt;
+&lt;/dependency&gt;
+
+&lt;!--log4j-2.x 提供的与slf4j桥接的包 --&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.apache.logging.log4j&lt;/groupId&gt;
+    &lt;artifactId&gt;log4j-slf4j-impl&lt;/artifactId&gt;
+    &lt;version&gt;2.18.0&lt;/version&gt;
+&lt;/dependency&gt;
+
+&lt;!-- 使用commons logging的依赖。引入次依赖后，原本项目中的使用JCL的日志都会重定向到slf4j--&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.slf4j&lt;/groupId&gt;
+    &lt;artifactId&gt;slf4j-jcl&lt;/artifactId&gt;
+     &lt;version&gt;1.7.27&lt;/version&gt;
+&lt;/dependency&gt;
+
+&lt;!-- jdk 日志的依赖 --&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.slf4j&lt;/groupId&gt;
+    &lt;artifactId&gt;slf4j-jdk14&lt;/artifactId&gt;
+    &lt;version&gt;1.7.27&lt;/version&gt;
+&lt;/dependency&gt;
+
+3.以下为各种各种框架的桥接包：重定向不同的日志到slf4j
+&lt;dependency&gt;
+    &lt;groupId&gt;org.slf4j&lt;/groupId&gt;
+    &lt;artifactId&gt;jcl-over-slf4j&lt;/artifactId&gt;
+     &lt;version&gt;1.7.27&lt;/version&gt;
+&lt;/dependency&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.slf4j&lt;/groupId&gt;
+    &lt;artifactId&gt;log4j-over-slf4j&lt;/artifactId&gt;
+     &lt;version&gt;1.7.27&lt;/version&gt;
+&lt;/dependency&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.slf4j&lt;/groupId&gt;
+    &lt;artifactId&gt;jul-over-slf4j&lt;/artifactId&gt;
+     &lt;version&gt;1.7.27&lt;/version&gt;
+&lt;/dependency&gt;
+</code></pre>
+
+<h3 id="42">4.2.原理</h3>
+<ul>
+<li>桥接：不是必须的，使用桥接，将不同日志框架的日志重定向到slf4j中。</li>
+<li>作用：项目中可能使用了很多中日志框架，日志文件配置混乱。所有可以引入slf4j对于的桥接模块，实现日志收敛，且不需要修改原本的代码。</li>
+<li>目的：桥接解决的是项目中日志的遗留问题，当系统中存在之前的日志API，可以通过桥接转换到slf4j的实现。</li>
+<li>迁移：使用SLF4J的桥接器替换原有的日志框架，需要做的就是删除掉原有项目中的日志框架的依赖。然后替换成SLF4J提供的桥接器。</li>
+<li>本质：桥接器的本质就是内部已经提供了对应日志框架的类，包路径也是完全相同，所有项目当中原本日志的代码不要改，只是这个类的包变成了桥接器的类。</li>
+<li>注意:<ul>
+<li>桥接和绑定不能同时使用。例如：jcl-over-slf4j.jar和 slf4j-jcl.jar不能同时部署。牵着将导致JCL将日志系统的选择委托给SLF4J，后者将SLF4J将日志系统的选择委托给JCL，从而导致无限循环。</li>
+<li>所有的桥接都只对Logger日志记录器对象有效，如果程序中调用了内部的配置类或者是Appender,Filter等对象，将无法产生效果。</li>
+</ul>
+</li>
+<li>绑定：必须的。使用绑定，将slf4j收集到的日志，将某个日志框架作为日志的实现。</li>
+<li>SLF4J通过LoggerFactory加载日志具体的实现对象。</li>
+<li>LoggerFactory在初始化的过程中，会通过performInitialization()方法绑定具体的日志实现。</li>
+<li>在绑定具体实现的时候，通过类加载器，加载org.slf4j.impl.StaticLoggerBinder.class</li>
+<li>每个绑定的依赖中都会有一个StaticLoggerBinder类，在其中提供具体日志实现的LoggerFactory就可以被SLF4J所加载</li>
+</ul>
+<h2 id="5log4j">5.log4j架构</h2>
+<p>以下主要介绍log4j。logback设计架构完全适用</p>
+<ul>
+<li><a href="https://mp.weixin.qq.com/s/e1OPnSP-7bnmTL4wM8C2Sg">log4j2 异步日志：AsyncAppender</a></li>
+<li><a href="https://mp.weixin.qq.com/s/2XIR4_2UdAMQk-BYVd--vw">log4j2 的全部组件</a></li>
+<li><a href="https://mp.weixin.qq.com/s/jitVlQqEhV4nAlAQqFNm0w">log4j2 异步日志</a></li>
+<li><a href="https://mp.weixin.qq.com/s/Xh13NZVoGalgfL1zZwKDWw">如何自定义 log4j2 各组件</a></li>
+<li><a href="https://mp.weixin.qq.com/s/CIRBJPODqf7J990Dv5sKEQ">log4j2、logback自定义Appender</a></li>
+</ul>
+<p>log4j2 由四部分构成：</p>
+<ul>
+<li>Logger：负责捕获日志记录，并传递给 Appender，他是日志行为的发起者。</li>
+<li>Appender：负责将日志事件进行分类处理，将日志发往他应该去的目标去向，因此也可以称为 Handler。</li>
+<li>Layout：Layout 负责在日志输出前决定日志的格式，因此也可以称为 Fomatter。</li>
+<li>Filter：Filter 是可选的组件，每一个 Logger、Appender 甚至全局都可以配置若干个 Filter，来决定相应的组件对当前的日志时间是否关心。</li>
+</ul>
+<h3 id="51appender">5.1.Appender</h3>
+<p>Appender 是 log4j2 的核心组件之一，他用来接收 LogEvent 并按照预先的配置打印到指定的位置。</p>
+<p>log4j2支持的Appender列表查看官网:<a href="https://logging.apache.org/log4j/2.x/manual/appenders.html">https://logging.apache.org/log4j/2.x/manual/appenders.html</a></p>
+<p>常用的 Appender</p>
+<ul>
+<li>【最基础】ConsoleAppender 与 FileAppender：向控制台或文件输出日志。</li>
+<li>【最常用】RollingFileAppender：对于一个线上持续工作的服务来说，持续向单个文件输出日志显然是不现实的。 所以RollingFileAppender 实现了滚动式的文件存储，他有三个策略：</li>
+<li>OnStartupTriggeringPolicy：每次 JVM 启动，都滚动到新的日志文件开始记录。</li>
+<li>TimeBasedTriggeringPolicy：根据日期时间进行滚动。</li>
+<li>SizeBasedTriggeringPolicy：按照日志文件大小进行滚动。</li>
+<li>JDBCAppender：将日志写入数据库</li>
+<li>FailoverAppender：写入文件还是写入数据库都是有可能写入失败的，当失败后的处理</li>
+<li>AsyncAppender：异步日志</li>
+<li>FlumeAppender：将几个不同源的日志汇集、集中到一处</li>
+<li>JMSQueueAppender &amp; JMSTopicAppender：JMS 相关的日志输出。</li>
+<li>RewriteAppender：对日志事件进行掩码注入。</li>
+<li>RoutingAppender：允许通过规则路由日志到不同的输出地。</li>
+<li>SMTPAppender：通过邮件发送日志。</li>
+<li>SocketAppender：以 socket 的方式发送到远程主机。</li>
+</ul>
+<p>其中重要的AsyncAppender的属性如下：</p>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>参数类型</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AppenderRef</td>
+<td>String</td>
+<td>最终执行日志写入的 appender，可配置多个</td>
+</tr>
+<tr>
+<td>blocking</td>
+<td>boolean</td>
+<td>如果为 true 或默认值，当队列满时，阻塞等待，否则将 logEvent 放入 ErrorAppender</td>
+</tr>
+<tr>
+<td>shutdownTimeout</td>
+<td>integer</td>
+<td>LogEvent 的最长等待时间（毫秒数），为 0 或默认值表示永远等待</td>
+</tr>
+<tr>
+<td>bufferSize</td>
+<td>integer</td>
+<td>队列长度，默认值为 1024</td>
+</tr>
+<tr>
+<td>errorRef</td>
+<td>String</td>
+<td>ErrorAppender，如果不配置，则丢弃所有 ErrorLogEvent</td>
+</tr>
+<tr>
+<td>filter</td>
+<td>Filter</td>
+<td>用来过滤 LogEvent，只有符合条件的事件才会被处理</td>
+</tr>
+<tr>
+<td>name</td>
+<td>String</td>
+<td>Appender 名称</td>
+</tr>
+<tr>
+<td>ignoreExceptions</td>
+<td>boolean</td>
+<td>需要被忽略的异常</td>
+</tr>
+<tr>
+<td>includeLocation</td>
+<td>boolean</td>
+<td>是否打印线程本地信息，默认为 false，如果为 true，会有一定的性能损耗</td>
+</tr>
+<tr>
+<td>BlockingQueueFactory</td>
+<td>BlockingQueueFactory</td>
+<td>BlockingQueue 的生产工厂类</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52layout">5.2.Layout</h3>
+<p>Appender 解决了日志打印到哪里的问题，而 Layout 则解决日志如何打印，也就是日志格式问题，这也就是 Layout 也被称为 Formatter 的原因。</p>
+<p>具体使用方式，参考官方。 log4j2 也同样提供了多种多样的，用来实现打印各种格式日志的丰富 Layout：</p>
+<ul>
+<li>PatternLayout：自定义格式化格式。</li>
+<li>CSVLayout：自动使用逗号隔开字段，并生成csv文件。</li>
+<li>JSONTamplateLayout：可自定义JSON模板的JSON格式</li>
+<li>JSONLayout：JSON格式</li>
+<li>GelfLayout：压缩格式</li>
+<li>HtmlLayout：HTML页面</li>
+<li>SerializedLayout：序列化其他的格式</li>
+<li>XMLLayout：xml格式</li>
+<li>YAMLLayout：yaml格式</li>
+</ul>
+<p>用法</p>
+<pre class="codehilite"><code>&lt;Console name=&quot;STDOUT&quot; target=&quot;SYSTEM_OUT&quot;&gt;
+ &lt;PatternLayout pattern=&quot;%m%n&quot;/&gt;
+&lt;/Console&gt;
+</code></pre>
+
+<h3 id="53filter">5.3.Filter</h3>
+<p>Filter 是可选的，log4j2 会在日志产生时自动调用预先配置的 Filter 的 filter 方法进行过滤，以便获得是否允许打印的标识。</p>
+<p>是否允许打印的标识是一个 Result 类型的枚举，他的值有三种：</p>
+<ul>
+<li>ACCEPT</li>
+<li>DENY</li>
+<li>NEUTRAL</li>
+</ul>
+<p>常见的filter</p>
+<ul>
+<li>BurstFilter：控制日志打印速度</li>
+<li>CompositeFilter：级联 Filter。扩展多个filter</li>
+<li>DynamicThresholdFilter：动态日志级别设置</li>
+<li>TimeFilter：限制时间的 filter</li>
+<li>MarkerFilter：过滤不同类型的日志</li>
+<li>MapFilter：与 DynamicThresholdFilter 类似，MapFilter 通过配置 kv 实现 MDC.get("key") == value 的情况下进行日志打印。</li>
+<li>RegexFilter：支持正则表达式的 MarkerFilter</li>
+<li>ScriptFilter：允许用户编写自己的 js 或 groovy 脚本决定是否 onMatch</li>
+<li>ThreadContextMapFilter：DynamicThresholdFilter 的线程上下文版本。</li>
+</ul>
+<h2 id="6logrotate">6.logrotate</h2>
+<p>logrotate是centos自带命令，其他linux操作系统可能需要自行安装，用来进行日志切割和定期删除，简单来说就是将某个日志文件按照时间或大小分割成多份，删除时间久远的日志。</p>
+<p><a href="https://blog.csdn.net/weixin_40547071/article/details/122298274">logrotate实现日志切割和清理（清晰易懂）</a></p>
+<p>使用命令，在启动命令后面追加，其实就是将控制台的日志收集起来</p>
+<pre class="codehilite"><code>nohup java -jar app.jar  | nohup /usr/sbin/rotatelogs log.%Y-%m-%d 86400 480 &gt;/dev/null 2&gt;&amp;1 &amp;
+</code></pre>
+
+<h2 id="7">7.最佳实践</h2>
+<h3 id="71">7.1.基本格式</h3>
+<p>使用slf4j作为门面打印日志。</p>
+<pre class="codehilite"><code>// 1.必须使用参数化信息的方式，使用[]进行参数变量隔离，这样的格式写法，可读性更好，对于排查问题更有帮助。
+logger.debug(&quot;Processingtradewithid:[{}]andsymbol:[{}]&quot;,id,symbol);
+
+// 2.对于debug日志，必须判断是否为debug级别后，才进行使用:
+if(logger.isDebugEnabled()){
+  logger.debug(&quot;Processingtradewithid:&quot;+id+&quot;symbol:&quot;+symbol);
+}
+
+3.不要进行字符串拼接,那样会产生很多String对象，占用空间，影响性能。反例(不要这么做):
+logger.debug(&quot;Processingtradewithid:&quot;+id+&quot;symbol:&quot;+symbol);
+</code></pre>
+
+<h3 id="72spring-boot">7.2.Spring Boot的日志集成</h3>
+<p>Spring Boot在所有内部日志中使用Commons Logging，但是默认配置也提供了对常用日志的支持，如：Java Util Logging，Log4J, Log4J2和Logback。每种Logger都可以通过配置使用控制台或者文件输出日志内容。</p>
+<ul>
+<li>格式化日志：</li>
+<li>多彩输出：设置spring.output.ansi.enabled参数来支持</li>
+<li>NEVER：禁用ANSI-colored输出（默认项）</li>
+<li>DETECT：会检查终端是否支持ANSI，是的话就采用彩色输出（推荐项）</li>
+<li>ALWAYS：总是使用ANSI-colored格式输出，若终端不支持的时候，会有很多干扰信息，不推荐使用</li>
+<li>文件输出：配置logging.file或logging.path属性。</li>
+<li>logging.file，设置文件，可以是绝对路径，也可以是相对路径。如：logging.file=my.log</li>
+<li>logging.path，设置目录，会在该目录下创建spring.log文件，并写入日志内容，如：logging.path=/var/log</li>
+<li>级别控制：设置logging.level.*=LEVEL。其中*可以是root或者包、类等</li>
+<li>自定义输出格式：</li>
+<li>logging.pattern.console：定义输出到控制台的样式（不支持JDK Logger）</li>
+<li>logging.pattern.file：定义输出到文件的样式（不支持JDK Logger）</li>
+<li>自定义日志配置：Spring Boot官方推荐优先使用带有-spring的文件名作为你的日志配置（如使用logback-spring.xml，而不是logback.xml）</li>
+<li>设置日志的配置文件：logging.config=classpath:log4j2.properties<ul>
+<li>Logback：logback-spring.xml, logback-spring.groovy, logback.xml, logback.groovy</li>
+</ul>
+</li>
+<li>Log4j：log4j-spring.properties, log4j-spring.xml, log4j.properties, log4j.xml</li>
+<li>Log4j2：log4j2-spring.xml, log4j2.xml</li>
+<li>JDK (Java Util Logging)：logging.properties</li>
+</ul>
+<p>使用log4j2的maven配置</p>
+<pre class="codehilite"><code>&lt;!-- 排除原本的日志依赖 --&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter&lt;/artifactId&gt;
+    &lt;exclusions&gt;
+        &lt;exclusion&gt;
+            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-boot-starter-logging&lt;/artifactId&gt;
+        &lt;/exclusion&gt;
+    &lt;/exclusions&gt;
+&lt;/dependency&gt;
+&lt;!-- 引入log4j2 --&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-log4j2&lt;/artifactId&gt;
+&lt;/dependency&gt;
+</code></pre>
+
+<h3 id="73juljavautillogging">7.3.JUL（java.util.logging）</h3>
+<p><a href="https://blog.csdn.net/DU87680258/article/details/102723095">Java日志——JUL（java.util.logging）的使用及原理</a></p>
+<p>JUL是JDK自带的一个日志实现,java.util.logging包下的各个类提供了原生的日志记录和输出支持。</p>
+<p>LogManager的作用是读取配置文件和管理Logger实例。LogManager类初始化时默认使用JVM系统属性java.util.logging.manager定义的类路径来加载配置类。 使用场景：</p>
+<ul>
+<li>各种java web 容器</li>
+<li>各种日志框架</li>
+</ul>
+<p>LogManager并不是同一个类的子类，而是不同的类。因为classloader在加载LogManager的时候，自动加载相关的配置。 例如，Tomcat中的应用使用了logj4，其实就是不同的classloader加载了不同的LogManager，正常情况下完全可以正常工作。 但是一个应用中，同时使用多个日志框架，因为classloader是同一个，所有会加载不同的LogManager以及配置文件，这样就会启动失败。</p>
+<pre class="codehilite"><code># jboss
+-Djava.util.logging.manager=org.jboss.logmanager.LogManager
+# Tomcat
+-Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+# log4j
+-Djava.util.logging.manager=org.apache.logging.log4j.jul.LogManager
+</code></pre>
+
+<h3 id="8">8.日志治理&amp;日志规范</h3>
+<ul>
+<li><a href="https://mp.weixin.qq.com/s/MIBHh5NO0GvWBOVJ_Jzn2w">阿里日志治理</a></li>
+</ul>
+<h3 id="81">8.1.日志治理</h3>
+<p>日志是日常开发中最有可能被忽视，最容易被滥用的一个模块。被忽视是因为打日志实在是一个再简单不过的事，被滥用是因为不同场景日志的格式内容千差万别。</p>
+<p>日志治理的问题主要有三个方面</p>
+<ol>
+<li>分类之乱</li>
+<li>格式之乱</li>
+<li>工具之乱</li>
+</ol>
+<p>治理方式</p>
+<ol>
+<li>日志分层。将日志简单分为入口，内核，出口 三层即可。异常日志单独再分离出去。</li>
+<li>格式设计。格式尽量简单，采用约定大于配置的原则，每一个维度占据一个固定的位置，用逗号分割。切忌设计一个大而全的模型，然后直接整个的序列化为一个JSON字符串。</li>
+<li>堆栈倒打。Java的异常堆栈，使用Caused by 进行倒序排序，导致真实异常位置是最后一个Caused，不好分析问题。最好可以控制下cause的层数</li>
+<li>堆栈压缩。异常日志中的类包名意义不大，可以进行缩写。com.zx.Demo.run(Demo.java:100) =&gt; c.z.Demo#run:100</li>
+</ol>
+<h3 id="82">8.2.日志规范</h3>
+<ul>
+<li><a href="https://mp.weixin.qq.com/s/V-TIT1Cw5fH8xSYAEMyukQ">实战总结｜系统日志规范及最佳实践</a></li>
+</ul>
+<h3 id="83">8.3.日志量降低</h3>
+<p>以下5条建议并不一定适用于全部的系统，一定要具体原因具体分析，必须要先定位到造成日志量大的原因，才可以对症下药。</p>
+<ol>
+<li>只打印必要的日志。</li>
+<li>日志合并。</li>
+<li>日志缩写、简化、压缩。</li>
+<li>控制日志输出频率。</li>
+<li>使用条件日志。</li>
+</ol>
+<p>一.只打印必要的日志</p>
+<ol>
+<li>生产环境禁止开启debug日志。</li>
+<li>关键的信息，使用info级别的日志。过程数据尽可能使用debug级别的日志。</li>
+<li>大对象打印，如果没有必要请谨慎打印，且只打印一次。例如请求的报文。</li>
+<li>生产环境禁止SQL打印。如有需求，可以在请求前后，打印一些标记类的日志，比如查询的参数、查询结果返回的行数、insert和update数据后的影响行数等。</li>
+<li>异常堆栈日志。有以下三点建议</li>
+<li>不要在逻辑判断的时候向外抛出异常。会导致日志量剧增。</li>
+<li>不要在循环的代码中使用try catch。只有出现异常就要退出循环。</li>
+<li>经常出现异常的代码，可以根据常见的出现异常的场景，提前判断处理，没有一直保留抛出异常的代码。例如JSON转换Java对象出现异常，完成可以提前判断JSON格式是否正常再进行转换。</li>
+</ol>
+<p>什么是必要日志。大量地输出无效日志，不利于系统性能提升，也不利于快速定位错误点。如何判断这条日志是否有必要，请考虑如下几个问题：</p>
+<ol>
+<li>这些日志真的有人看吗？</li>
+<li>看到这条日志你能做什么？</li>
+<li>能不能给问题排查带来好处？</li>
+</ol>
+<p>二.合并打印 对于一些频繁的日志输出，可以将多条日志合并为一条日志输出，避免输出过多的重复日志信息。</p>
+<p>三.日志缩写、简化、压缩</p>
+<p>某个日志非常有必要，但是打印的对象有些大（尤其是集合、JSON等对象），如果可以满足问题排查需求的情况下，我们可以：</p>
+<ul>
+<li>选择只打印其 ID</li>
+<li>创建一个只保留关键字段的日志专用对象，转化为日志专用对象，再打印。</li>
+<li>可以用缩写，如 write 简化为 w, read 简化为 r，execute 简化为 e 等；比如 pipeline 中有 20 个核心 bean ，打印日志时可以使用不同的编号替代 bean 全称，如 S1，S2 ，虽然没那么直观，但既可以查问题，又降低了日志量。</li>
+</ul>
+<p>四.控制日志输出频率 通过设置日志输出间隔时间。这样可以避免在短时间内输出大量的日志信息。 例如定时任务每小时一次，只关心其中几次的场景，可以控制某个时间输出日志，其他时间不打印。</p>
+<p>无.使用条件日志 条件日志是指只在特定条件下才输出日志。通过在代码中添加判断条件，如果条件满足则输出日志，否则不输出日志。这样可以减少不必要的日志输出。</p>
+<p>原因定位建议：以下提供几点建议，方便定位到造成日志量太多的原因：</p>
+<ol>
+<li>查看日志文件中的异常信息，判断数量比例是否较多。</li>
+<li>分析日志频率：可以分析日志记录的频率，尤其是高频的接口和功能。如果日志记录太频繁，则会导致日志量增加。可以考虑逐渐减少日志记录的次数，直到发现有用的信息才进行记录。</li>
+<li>使用性能分析工具来分析应用程序的运行情况，找出哪些操作或代码段可能导致了日志量增加。</li>
+<li>确保应用程序中没有多余或冗余的日志记录，例如不必要的调试信息或重复记录。</li>
+<li>确认日志级别是否为info，并且没有打印SQL</li>
+<li>检查日志配置，避免重复打印日志，浪费磁盘空间，如果有单独配置logger 的话请务必在 log4j.xml 中设置 additivity=false。案例：</li>
+</ol>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/9.%E5%BC%80%E6%BA%90/%E6%97%A5%E5%BF%97.html">https://lucksnow1989.github.io/article/9.开源/日志.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_3">资源文件</h2>
+<h3 id="_4">图片资源</h3>
+<ul>
+<li>暂无图片资源</li>
+</ul>
+<h3 id="_5">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_6">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/5.云原生&amp;云服务/">返回分类</a></li>
+</ul>
+<h2 id="_7">标签</h2>
+<p><code>5.云原生&amp;云服务</code> <code>日志</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

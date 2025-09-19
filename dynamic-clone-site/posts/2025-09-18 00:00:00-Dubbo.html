@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dubbo - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">Dubbo</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-18 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 7.数据库
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="dubbo">Dubbo</h1>
+<h1 id="dubbo_1">Dubbo</h1>
+<ul>
+<li>官网：<a href="https://cn.dubbo.apache.org/zh-cn/">https://cn.dubbo.apache.org/zh-cn/</a></li>
+<li>源码：<a href="https://github.com/apache/dubbo/">https://github.com/apache/dubbo/</a></li>
+<li>官方教程《Apache Dubbo 微服务开发从入门到精通》：<a href="https://developer.aliyun.com/ebook/7913">https://developer.aliyun.com/ebook/7913</a></li>
+</ul>
+<p>官方博客</p>
+<ul>
+<li><a href="https://mp.weixin.qq.com/s/GvDES9uXlboA8t3sk_ko1Q">5 分钟读懂开源服务框架 Dubbo 及其最新规划</a></li>
+<li><a href="https://mp.weixin.qq.com/s/WoqbJWw_Q3u6wWjWJ9UoGg">提升集群吞吐量与稳定性的秘诀： Dubbo 自适应负载均衡与限流策略实现解析</a></li>
+</ul>
+<h2 id="1">1.介绍</h2>
+<p>Apache Dubbo 是一款 RPC 微服务框架，提供了包括 Java、Golang 等在内的多种语言 SDK 实现。</p>
+<ol>
+<li>快速上手，让开发者专注业务开发：多语言 SDK 定义微服务开发范式，通信协议灵活切换，支持 HTTP/2、gRPC、REST、Thrift、TCP 等任一协议。</li>
+<li>服务治理，实时监测、管控集群状态：内置服务发现、负载均衡、路由等流量管控策略，提供全链路追踪、限流降级、一致性事务、日志、Metrics、服务网格、Admin 可视化控制台等一站式微服务生态。</li>
+<li>超高性能，面向百万实例集群设计：阿里巴巴每年双十一数百万实例、万亿次调用跑在 Dubbo 之上，从设计之初即将低延迟、高吞吐量、可伸缩性放在第一位。</li>
+<li>企业级解决方案，多年企业生产环境检验:用户群体遍布各行各业，典型代表包括工商银行、携程、海尔、金蝶、云厂商 (阿里云、腾讯云、华为云) 等，2022年 Dubbo3 在阿里巴巴已全面升级 HSF2 实现了框架统一。</li>
+</ol>
+<h2 id="2">2.原理</h2>
+<p>Dubbo值得学习的地方，是他自己实现了一套SPI，自己实现了一套IOC容器维护内部对象，可定制调用过程的所有功能。</p>
+<h3 id="21">2.1.原理解析</h3>
+<ol>
+<li><a href="https://cn.dubbo.apache.org/zh-cn/overview/mannual/java-sdk/reference-manual/architecture/multi-protocol/">单端口多协议实现原理解析</a></li>
+<li><a href="https://mp.weixin.qq.com/s/3Qr6diH6WJSwv8HIma7-eA">如何用一个端口同时暴露 HTTP1/2、gRPC、Dubbo 协议？</a></li>
+<li>dubbo3开始支持，需要使用triple协议，dubbo的信息交换层就可以自动识别协议，转发到对应协议的处理器进行处理。</li>
+<li><a href="https://cn.dubbo.apache.org/zh-cn/overview/mannual/java-sdk/reference-manual/architecture/code-architecture/">十层代码架构</a></li>
+<li>需要与dubbo调用过程和dubbo线程模型关联起来。</li>
+<li><a href="https://cn.dubbo.apache.org/zh-cn/overview/mannual/java-sdk/reference-manual/architecture/service-invocation/">服务调用扩展点</a></li>
+<li>dubbo的过滤器、集群规则、负载均衡、路由规则等都通过扩展点来实现。</li>
+<li>SPI原理<a href="https://cn.dubbo.apache.org/zh-cn/overview/mannual/java-sdk/reference-manual/architecture/dubbo-spi/">扩展点开发指南</a></li>
+<li>扩展点：https://cn.dubbo.apache.org/zh-cn/overview/mannual/java-sdk/reference-manual/spi/</li>
+</ol>
+<h3 id="22">2.2.集群容错规则</h3>
+<p>服务保护的原则上是避免发生类似雪崩效应，尽量将异常控制在服务周围，不要扩散开。</p>
+<p>dubbo自身的重试机制，默认3次，当失败时会进行重试，这样在某个时间点出现性能问题，然后调用方再连续重复调用，很容易引起雪崩， 建议的话还是很据业务情况规划好如何进行异常处理，何时进行重试。</p>
+<p>在生产环境，建议对于写入操作不进行重试，对于读取操作可以考虑进行重试。</p>
+<p>服务保护的话，目前我们主要从以下几个方面来实施：</p>
+<ol>
+<li>考虑服务的dubbo线程池类型（fix线程池的话考虑线程池大小）、数据库连接池、dubbo连接数限制是否都合适。</li>
+<li>考虑服务超时时间和重试的关系，设置合适的值。可以进行压力测试</li>
+<li>一定时间内服务异常数较大，则可考虑使用failfast让客户端请求直接返回或者让客户端不再请求。</li>
+</ol>
+<p>集群规则如下：【注意】集群模式中提到的异常是dubbo的RpcException才会触发重试，程序抛出的业务异常是不会触发集群模式。</p>
+<ol>
+<li>Failover Cluster 失败自动切换。调用实例失败后，继续调用其他实例。假如有 3 个实例：A, B, C，当调用 A 失败后，再调用 B。</li>
+<li>Failfast Cluster 快速失败，抛出异常。调用实例失败后，如果有异常，则直接抛出异常。</li>
+<li>Failsafe Cluster 快速失败，不抛出异常。调用实例失败后，如果有异常，则忽略掉异常，返回一个正常的空结果。</li>
+<li>Failback Cluster 失败后定时重试。 调用实例发生异常后，一段时间后重新再调用，直到调用成功。</li>
+<li>Forking Cluster 并行调用多个实例，只要一个成功就返回。只要一个成功即返回。通常用于实时性要求较高的读操作，但需要浪费更多服务资源。 可通过 forks=2 来设置最大并行数，并建议设置调用超时时间。</li>
+<li>Broadcast Cluster 广播调用所有实例，有一个报错则抛出异常。广播调用所有提供者，逐个调用，任意一台报错则报错。通常用于通知所有提供者更新缓存或日志等本地资源信息。</li>
+</ol>
+<h3 id="23mergeable-cluster">2.3.Mergeable Cluster 合并结果</h3>
+<p>该集群容错模式下，可以合并结果集，一般和 group 一起使用。</p>
+<p>假如有 4 个provider，2个group</p>
+<ul>
+<li>A(group=dubbo_provider_1) B(group=dubbo_provider_1)</li>
+<li>C(group=dubbo_provider_2) D(group=dubbo_provider_2)</li>
+</ul>
+<p>消费者 E(group=*)</p>
+<ul>
+<li>消费端配置：</li>
+</ul>
+<p>现在有两个分组，dubbo_provider_1 和 dubbo_provider_2 。消费者会从AB中选择一个调用，CD中选择一个调用。</p>
+<p>其实合并结果就是分组聚合。如果只有AB两个服务的话就只会调用其中一个。</p>
+<h3 id="24dubbo">2.4.Dubbo的异常</h3>
+<p>Dubbo的异常只有一个类型：RpcException</p>
+<p>Dubbo在设计的时候，使用RpcException代表的6中类型</p>
+<p><img alt="image" src="assets/images/Dubbo_8926.png" /></p>
+<h3 id="25zk">2.5.Zk的作用</h3>
+<p>zk在dubbo中是服务注册与发现的注册中心,dubbo的调用过程是consumer和provider在启动的时候就和注册中心建立一个socket长连接。 provider将自己的服务注册到注册中心上,注册中心将可用的提供者列表notify给consumer,consumer会将列表存储到本地缓存,consumer选举出一个要调用的提供者,去远程调用。</p>
+<p>如果zk宕机了,会发生什么呢？</p>
+<p>zk宕机后不会影响现有consumer和provider之间的调用,但是新的provider想要注册到注册中心上是不行的,因为zk已经宕机了。 因此单点zk一旦宕机就会影响新的提供者的注册,和新的消费者去订阅可用列表。</p>
+<h3 id="26">2.6. 调用过程</h3>
+<ul>
+<li><a href="https://www.cnblogs.com/aspirant/p/9002663.html">Dubbo学习(六) dubbo 架构图 以及调用过程</a></li>
+<li><a href="https://my.oschina.net/LucasZhu/blog/1928494">Dubbo 服务调用过程 —— 源码分析</a></li>
+</ul>
+<p>结合dubbo十层代码架构、dubbo线程模型 来分析dubbo的调用过程。</p>
+<ol>
+<li>服务暴露与引用。主要有protocol实现服务的导入导出。生产者是将实现类封装为invoker导出，注册信息到zk。引入是消费者通过zk上面拿到的URL信息封装为invoker。</li>
+<li>消费者调用就是将接口生成代理对象invocation。</li>
+<li>调用时是将就是经过接口代理对象invocation，通过路由策略、集群策略、负载均衡、过滤器等从directory（注册中心本地缓存）中找到可以调用的实例invoker对象。</li>
+<li>invoker是消费者端中，对生产者的抽象。主要作用是将用户线程转发到io线程（异步化），用户线程阻塞等待响应。IO线程中我们将请求进行序列化、通过netty构建的网路客户端发出请求。</li>
+<li>生产者接收到请求后，有IO线程进行反序列化，并提交给worker线程进行处理。并返回给消费者结果。</li>
+</ol>
+<p>以下为官网提供的代码分析过程：</p>
+<blockquote>
+<p>1.Consumer端的调用方法栈如下（集群模式）</p>
+</blockquote>
+<p><img alt="image" src="assets/images/Dubbo_3042.png" /></p>
+<blockquote>
+<p>2.Provider调用过程</p>
+</blockquote>
+<p><img alt="image" src="assets/images/Dubbo_3448.png" /></p>
+<h3 id="27">2.7.如何判断一个响应是哪个请求</h3>
+<p>dubbo的线程模型中，io线程负责请求序列化、发送等功能，所以业务线程完成请求的基础处理之后，会将请求提交到io线程池中，业务线程阻塞。</p>
+<ol>
+<li>在消费者端，请求被封装成一个request对象，其中包括一个唯一的id值，id是一个自增的id值，提交到io线程池的时候，id保存在map中，key=id, value=调用方信息封装成对象。 发送请求后，dubbo就会生产一个FutureTask的对象，通过condition的await方法阻塞式的等待消费返回。消息返回后，根据id找到找到调用方对象，获得FutureTask进行single， 线程运行，获得调用结果。这样就是一个同步阻塞式的接口调用。</li>
+<li>生产者端的话，接口请求的时候，包括这个id，通过RPCContext获得消费者的ip:port，后面的调用也一样，通过一个新的request的id，去执行service、dao等， 最终将结果根据id找到消费者的请求id，后面是一样的了</li>
+</ol>
+<h3 id="28">2.8.服务导入/导出（暴露/引入）</h3>
+<ul>
+<li>服务暴露：Provider 启动→向注册中心注册服务→暴露本地端口。</li>
+<li>服务引用：Consumer 启动→从注册中心订阅服务→生成代理对象调用远程服务。</li>
+<li>源码级扩展：ServiceConfig.export()触发服务暴露，ReferenceConfig.get()触发服务引用。</li>
+</ul>
+<h3 id="29">2.9.线程模型</h3>
+<h4 id="291">2.9.1.线程模型</h4>
+<p>dubbo netty作为底层通讯组件，使用了reactor io模型。其中dubbo2 和 3的线程模型也有所不同。</p>
+<p>涉及到的线程类型</p>
+<ul>
+<li>IO线程池：第一级线程池，默认CPU+1。</li>
+<li>dubbo线程：第二级线程池，会将请求提交到线程池中（默认200）处理业务</li>
+<li>业务线程：主要是消费者端，调用接口。</li>
+</ul>
+<p>dubbo2的线程模型，如果使用Tomcat运行，业务线程可以是Tomcat的线程，流程：客户端请求-&gt;Tomcat-&gt;controller调用dubbo接口-&gt;业务线程交互到io线程 <img alt="" src="assets/images/Dubbo_7534.png" /></p>
+<ul>
+<li>业务线程发出请求，拿到一个 Future 实例。</li>
+<li>业务线程紧接着调用 future.get 阻塞等待业务结果返回。</li>
+<li>当业务数据返回后，交由独立的 Consumer 端线程池进行反序列化等处理，并调用 future.set 将反序列化后的业务结果置回。</li>
+<li>业务线程拿到结果直接返回</li>
+</ul>
+<p>dubbo3的线程模式。相比于老的线程池模型，由业务线程自己负责监测并解析返回结果，免去了额外的消费端线程池开销。 <img alt="" src="assets/images/Dubbo_250.png" /></p>
+<ul>
+<li>业务线程发出请求，拿到一个 Future 实例。</li>
+<li>在调用 future.get() 之前，先调用 ThreadlessExecutor.waitAndDrain()，会使业务线程阻塞式从队列获得结果。</li>
+<li>当业务数据返回后，生成一个 Runnable Task 并放入 ThreadlessExecutor 队列</li>
+<li>业务线程将 Task 取出并在本线程中执行：反序列化业务数据并 set 到 Future。</li>
+<li>业务线程拿到结果直接返回</li>
+</ul>
+<h4 id="292dubbo">2.9.2.dubbo线程池</h4>
+<p>线程池：可以选择不同类型的线程池作为 dubbo线程池。</p>
+<ol>
+<li>fixed，默认线程池，默认核心线程数和最大线程数都是200</li>
+<li>cached 不限制数量空闲一分钟回收。默认核心线程为0，</li>
+<li>limited 可伸缩，核心线程0，最大数量Max，但是存活时间为Long.MAX_VALUE，也就是几乎只增加不减少。</li>
+<li>eager。dubbo自定义线程池 和 队列，核心线程0，最大数量Max，存活1分钟。 传统线程池是只有队列满之后才会offer失败，而eager是判断是有空闲的核心线程，有则提交，任务可以被执行，没有空闲核心线程则提交失败，触发创建新线程。</li>
+</ol>
+<p>线程池队列设置：以上线程池支持的队列配置逻辑一致如下：</p>
+<ol>
+<li>默认0表示任务不排队，使用队列：SynchronousQueue。提交任务时发现没有核心线程可以接受任务，就触发拒绝策略，也就是我们常见的线程不够的异常。</li>
+<li>小于0表示不限制数量，使用队列：MemorySafeLinkedBlockingQueue。内存安全的无边界队列，实现原理查看jvm空间堆内存是否小于256mb，不足就触发拒绝策略。</li>
+<li>大于0表示使用队列，使用队列：LinkedBlockingQueue。</li>
+</ol>
+<p>dubbo线程池为何这么设计？</p>
+<ol>
+<li>传统线程池，先创建核心，再加入队列，队列不足再创建新线程到最大值。目的是为了系统的稳定性，尽可能降低线程池负载。但是队列中排队的任务延迟就高了。</li>
+<li>dubbo的核心是高性能，为了保证吞吐量，就不能因为队列排队导致延迟降低。所以提供的线程池都是尽可能直接执行任务，而不去排队。 如果业务场景允许排队，则可以设置dubbo线程池的队列数量。</li>
+</ol>
+<h4 id="293providerdubbo">2.9.3.Provider的dubbo线程池工作模式</h4>
+<p>dubbo线程池的工作模式。为了提高请求的处理效率，用于分配数据由谁处理。dubbo将对channel的操作分为5种：建立连接、断开连接、发送请求、接受请求、捕获异常等。</p>
+<ul>
+<li>direct：【默认】IO线程处理这五种操作以及发送和序列化。</li>
+<li>all：dubbo线程池处理这五种操作。发送和序列化由IO线程处理。</li>
+<li>execution：dubbo线程池接收响应和反序列化。序列化、发送和剩余三种操作在IO线程上执行。</li>
+<li>message：和execution一样。</li>
+<li>Connection：io只负责发送和序列化，别的由dubbo线程池处理。</li>
+</ul>
+<h3 id="210">2.10.十层代码架构</h3>
+<ul>
+<li>服务层：为消费者提供接口入口</li>
+<li>配置层：主要指的是通过配置生成配置类。serviceConfig和referenceConfig。</li>
+<li>代理层：对接口生成代理对象，是调用dubbo的第一层。</li>
+<li>注册中心层：服务注册与发现，消费者会通过这一层获得所有可以调用的服务实例列表。</li>
+<li>集群路由层：集群策略、路由策略、负载均衡策略等。</li>
+<li>监控层：监控rpc调用次数与调用时间。</li>
+<li>协议层：将请求封装为invocation，进行远程调用。</li>
+<li>信息交换层：采用异步，将用户线程切换为IO线程，请求封装为request。</li>
+<li>网路传输层：由netty发送请求。</li>
+</ul>
+<p><img alt="" src="assets/images/Dubbo_7194.png" /></p>
+<h3 id="211">2.11.平滑迁移</h3>
+<p>双注册中心方案。比如zk迁移到nacos。官网提供详细的方案。</p>
+<h3 id="212spi">2.12.SPI扩展机制</h3>
+<ol>
+<li>Java SPI：通过META-INF/services文件加载实现类，一次性加载所有实现。</li>
+<li>Dubbo SPI：按需加载，通过<a href="https://github.com/SPI">@SPI</a>注解指定默认实现；支持扩展点自动包装（Wrapper）、自适应扩展（<a href="https://github.com/Adaptive">@Adaptive</a>）、自动激活（<a href="https://github.com/Activate">@Activate</a>）。</li>
+</ol>
+<p>例如：过滤器在生产者和消费者两边都支持，可以实现全链路ID的传递、数据解压缩、埋点统计、流量控制等。</p>
+<h2 id="3">3.管理工具</h2>
+<ol>
+<li>Dubbo Admin.通过dubbo监控中心和后台管理可以很好的监控dubbo服务，监控服务端服务和客户端调用情况，调用次数，调用日志， 方便问题查找。下面我们看看dubbo的管理后台和监控中心怎么部署。</li>
+<li>dubbo-monitor。用于服务被调用情况统计，图表等</li>
+</ol>
+<h2 id="5">5.最佳实践</h2>
+<h3 id="51dubbo">5.1.dubbo一个提供方和一个消费方，默认使用单一长连接</h3>
+<p>如果消费方调用提供方其中一个服务比较慢，则会造成其它服务缓慢，解决办法是设置多个连接。</p>
+<p>但连接数过多也会造成服务端连接暴满的问题，需要根据实际情况设置。</p>
+<p>全局设置：</p>
+<p>单个服务设置：</p>
+<p><dubbo:service connections="2">或<dubbo:reference connections="2">表示该服务使用独立两条长连接。</p>
+<h3 id="52">5.2.线程池配置</h3>
+<ul>
+<li>fixed 【默认】固定大小线程池，默认200，启动时建立线程，不关闭，一直持有，默认队列数量为0，并发200时会触发拒绝策略，提示线程耗尽。</li>
+<li>cached 缓存线程池，空闲一分钟自动删除，需要时重建。</li>
+<li>limited 可伸缩线程池，但池中的线程数只会增长不会收缩。只增长不收缩的目的是为了避免收缩时突然来了大流量引起的性能问题。</li>
+<li>eager 优先创建Worker线程池。在任务数量大于corePoolSize但是小于maximumPoolSize时，优先创建Worker来处理任务。当任务数量大于maximumPoolSize时，将任务放入阻塞队列中。阻塞队列充满时抛出RejectedExecutionException。(相比于cached:cached在任务数量超过maximumPoolSize时直接抛出异常而不是将任务放入阻塞队列)</li>
+</ul>
+<pre class="codehilite"><code>&lt;dubbo:protocol name=&quot;dubbo&quot; port=&quot;${dubbo.protocol.port}&quot;
+    server=&quot;netty&quot; client=&quot;netty&quot; serialization=&quot;dubbo&quot; charset=&quot;UTF-8&quot;
+    threadpool=&quot;fixed&quot; threads=&quot;500&quot; queues=&quot;0&quot; buffer=&quot;8192&quot; accepts=&quot;0&quot;
+    payload=&quot;8388608&quot;
+    iothreads=&quot;9&quot; /&gt;
+</code></pre>
+
+<p>默认线程池核心线程数为：200,最大线程数为200,queue为SyncronouseQueue。</p>
+<p>考虑下，如果出现请求200个处理线程都不够，再来一个请求会发生什么情况？</p>
+<p>底层会抛一个RejectedExecutionException，使用的是dubbo自己的拒绝策略：AbortPolicyWithReport。</p>
+<p>这里最好不要设置queues。</p>
+<p>如果设置了，因为在请求比较多时，如果服务提供方处理不过来，会将请求存储在queue，但因为是先进先出，所以之前早点的请求会被先处理，处理完后由于有dubbo超时时间这批请求实际是无效的。</p>
+<p>接着导致之后新的请求就算服务已经恢复正常速度，由于还要先处理之前旧的请求导致这批请求都无效。</p>
+<h3 id="53">5.3.超时时间设置</h3>
+<p>根据不同业务设置超时时间，有些后台任务，需要设置长点。默认超时时间为6秒。</p>
+<p>面向用户的服务，超时时间不能过长，如果这个服务出现问题，会导致雪崩。</p>
+<p>项目超时一般的场景</p>
+<ol>
+<li>客户端耗时大，也就是超时异常时的client elapsed xxx，这个是从创建Future对象开始到使用channel发出请求的这段时间，中间没有复杂操作，只要CPU没问题基本不会出现大耗时，顶多1ms属于正常</li>
+<li>IOThread繁忙，默认情况下，dubbo协议一个客户端与一个服务提供者会建立一个共享长连接，如果某个客户端处于特别繁忙而且一直往一个服务提供者塞请求，可能造成IOThread阻塞，一般非常特殊的情况才会出现</li>
+<li>服务端工作线程池中线程全部繁忙，接收消息后塞入队列等待，如果等待时间比预想长会引起超时</li>
+<li>网络抖动，如果上述情况都排除了，还出现在请求发出后，服务接收请求前超过预想时间，只能归类到网络抖动了，需要SA一起查看问题</li>
+<li>服务自身耗时大，这个需要应用自身做好耗时统计，当出现这种情况的时候需要用数据来说明问题及规划优化方案，建议采用缓存埋点的方式统计服务中各个执行阶段的耗时情况，最终如果超过预想时间则把缓存统计的耗时情况打日志，减少日志量，且能够得到更明确的信息</li>
+</ol>
+<h3 id="54">5.4.请求响应数据大小限制</h3>
+<p>dubbo适合短频快的请求场景。P和C之间采用单个TCP长连接，单个请求数据包大小不能超过16M。如果使用大数据体的话，会影响连接的请求效率。</p>
+<h3 id="55">5.5.限流和熔断</h3>
+<p>dubbo默认不提供，可以使用sentinel</p>
+<h3 id="56">5.6.限制并发数</h3>
+<pre class="codehilite"><code>//限制服务端，这个服务可以同时并发的线程数
+&lt;dubbo:service interface=&quot;com.foo.BarService&quot; executes=&quot;10&quot; /&gt;
+
+//限制服务端，这个服务可以同时存在的连接数
+&lt;dubbo:service interface=&quot;com.foo.BarService&quot; actives=&quot;10&quot; /&gt;
+&lt;dubbo:reference interface=&quot;com.foo.BarService&quot; actives=&quot;10&quot; /&gt;
+</code></pre>
+
+<h3 id="57dubbo">5.7.dubbo心跳检测</h3>
+<p>dubbo本身上层有心跳，底层还设置了tcp的keepAlive。 这样做的原因可能是担心dubbo线程池无可用线程用于心跳检测，导致服务端连接不释放。</p>
+<h3 id="58">5.8.灰度发布</h3>
+<p>1.基于dubbo version/group。服务提供方，通过设置分组策略实现多个版本的服务同时可以使用。</p>
+<ul>
+<li>version。P端升级版本。C端可以也升级版本，也可以订阅所有版本group="*"。</li>
+<li>group。P端固定几个分组，例如Prod，Gray等。C端可以选择性升级。适合灰度环境是固定的场景。</li>
+</ul>
+<p>2.基于标签规则、条件路由(标识、版本、权重、IP、参数等作为分流条件)。通过 dubbo-admin 或配置中心添加路由规则。</p>
+<pre class="codehilite"><code>1. 环境隔离：为应用隔离出了一套独立的灰度环境。服务JVM参数-Ddubbo.labels = &quot;tag1=value1;tag2=value2&quot;
+tags:
+  - name: gray
+    match:
+      - key: env
+        value:
+          exact: gray
+
+2. 参数路由：表示 getItem 方法 第二个参数等于a，选择标签为myKey=v2的服务。
+conditions:
+  - method=getItem &amp; arguments[1]=a =&gt; myKey=v2
+  当然实际中我们可以选择隐式参数：attachments[key]=张三*
+
+3.动态调整权重，基于标签调整流量比例。
+configs:
+  - side: provider
+    match:
+      param:
+        - key: env
+          value:
+            exact: gray
+    parameters:
+      weight: 25
+</code></pre>
+
+<p>3.动态调整权重，调整流量比例。 通过 Dubbo 控制台或配置中心动态修改路由规则的权重，逐步增加新版本流量（如从 20% 到 50% 再到 100%）。</p>
+<p>4.监控与验证</p>
+<ul>
+<li>结合监控系统（如 Prometheus + Grafana）跟踪新版本的性能指标（响应时间、成功率、错误率等）。</li>
+<li>验证灰度发布效果，确保新版本稳定后再扩大流量。</li>
+</ul>
+<p>5.全量发布或回滚</p>
+<ul>
+<li>全量发布：当新版本验证通过后，将流量权重调整为 100%。</li>
+<li>回滚：若发现问题，直接删除或禁用新版本的路由规则，流量自动切回旧版本。</li>
+</ul>
+<h2 id="6">6.事故分析</h2>
+<p>Dubbo请求拥堵场景分析&amp;优化</p>
+<ul>
+<li><a href="https://blog.51cto.com/nxlhero/2515849">一次Dubbo拥堵的分析</a></li>
+<li><a href="https://mp.weixin.qq.com/s/dPbLLrltH5K7ul82lkxHUg">卧槽！生产环境因突发流量，造成Dubbo拥堵，该怎么办？</a></li>
+<li><a href="https://mp.weixin.qq.com/s/yUe30i4qVopD0LEpaQbbPw">突发流量引发的Dubbo拥堵，该怎么办？</a></li>
+<li><a href="assets/docs/Dubbo_7496.docx">dubbo线程池耗尽问题</a></li>
+<li><a href="assets/docs/Dubbo_7406.docx">zookeeper网络异常引发的dubbo服务provider丢失事故</a></li>
+<li><a href="assets/docs/Dubbo_1954.docx">【携程案例】dubbo升级采坑</a></li>
+<li><a href="assets/docs/Dubbo_3195.docx">【有利网案例】基于dubbo实现分布式定时任务管理</a></li>
+</ul>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/8.%E5%BE%AE%E6%9C%8D%E5%8A%A1/5.RPC/Dubbo.html">https://lucksnow1989.github.io/article/8.微服务/5.RPC/Dubbo.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_1">资源文件</h2>
+<h3 id="_2">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/Dubbo_8926.png" /></li>
+<li><img alt="图片" src="assets/images/Dubbo_3042.png" /></li>
+<li><img alt="图片" src="assets/images/Dubbo_3448.png" /></li>
+<li><img alt="图片" src="assets/images/Dubbo_7534.png" /></li>
+<li><img alt="图片" src="assets/images/Dubbo_250.png" /></li>
+<li><img alt="图片" src="assets/images/Dubbo_7194.png" /></li>
+</ul>
+<h3 id="_3">文档资源</h3>
+<ul>
+<li><a href="assets/docs/Dubbo_7496.docx">文档</a></li>
+<li><a href="assets/docs/Dubbo_7406.docx">文档</a></li>
+<li><a href="assets/docs/Dubbo_1954.docx">文档</a></li>
+<li><a href="assets/docs/Dubbo_3195.docx">文档</a></li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_4">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/7.数据库/">返回分类</a></li>
+</ul>
+<h2 id="_5">标签</h2>
+<p><code>7.数据库</code> <code>Dubbo</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

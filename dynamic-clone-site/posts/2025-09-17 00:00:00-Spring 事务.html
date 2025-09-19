@@ -1,0 +1,746 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring 事务 - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">Spring 事务</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-17 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 5.云原生&云服务
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="spring">Spring 事务</h1>
+<h1 id="spring_1">Spring 事务</h1>
+<h2 id="1">1. 使用事务</h2>
+<p>Spring 支持两种类型的事务，声明式事务和编程式事务。</p>
+<ul>
+<li>编程式事务：类似于 Jdbc 事务的写法，需要将事务的代码嵌入到业务逻辑中，这样代码的耦合度较高。</li>
+<li>声明式事务：通过AOP的思想能够有效的将事务和业务逻辑代码解耦，因此在实际开发中，声明式事务得到了广泛的应用，而编程式事务则较少使用</li>
+</ul>
+<p><code>@Service
+  public class DemoService {
+    @Autowired
+    DataSourceTransactionManager txManager;
+    // 1. 编程式事务
+    public void saveDb() {
+        // 设置事务属性
+        DefaultTransactionDefinition definition = new DefaultTransactionDefinition();
+        // 开启一个事务
+        TransactionStatus status = txManager.getTransaction(definition);
+        try {
+            // 操作数据库
+            // 提交事务
+            txManager.commit(status);
+        } catch (DataAccessException e) {
+            e.printStackTrace();
+            // 回滚事务
+            txManager.rollback(status);
+        }
+    }
+    // 2.声明式事务
+    @Transactional
+    public void saveDb2() {
+      // 操作数据库
+    }
+  }</code></p>
+<h2 id="2-spring">2. Spring 事务核心代码</h2>
+<p>Spring对事务的支持提供了3个核心基础类，分别如下：</p>
+<ol>
+<li>PlatformTransactionManager</li>
+<li>TransactionDefinition</li>
+<li>TransactionStatus</li>
+</ol>
+<h3 id="21-platformtransactionmanager">2.1 PlatformTransactionManager</h3>
+<p>核心逻辑处理。根据ORM框架的不同，事务管理器的实现类也不同</p>
+<ol>
+<li>JDBC 和 mybatis的是 DataSourceTransactionManager</li>
+<li>Hibernate HibernateTransactionManager</li>
+<li>JPA JpaTransactionManager</li>
+</ol>
+<pre class="codehilite"><code>// 定义事务管理器
+@Bean(name = &quot;dataSourceTx&quot;)
+public DataSourceTransactionManager dataSourceTx(@Qualifier(&quot;dataSource&quot;) DataSource dataSource) {
+   DataSourceTransactionManager dataSourceTransactionManager = new DataSourceTransactionManager();
+   dataSourceTransactionManager.setDataSource(dataSource);
+   return dataSourceTransactionManager;
+}
+</code></pre>
+
+<p>提供的能力如下：</p>
+<pre class="codehilite"><code>public interface PlatformTransactionManager extends TransactionManager {
+    // 1.开启事务
+    TransactionStatus getTransaction(@Nullable TransactionDefinition definition) throws TransactionException;
+    // 2.提交事务
+    void commit(TransactionStatus status) throws TransactionException;
+    // 3.回滚事务
+    void rollback(TransactionStatus status) throws TransactionException;
+}
+</code></pre>
+
+<h3 id="22-transactiondefinition">2.2 TransactionDefinition</h3>
+<p>定义当前事务的属性。比如，隔离级别、传播规则、回滚策略、超时时间、是否只读</p>
+<pre class="codehilite"><code>public interface TransactionDefinition {
+    // 传播规则
+    int PROPAGATION_REQUIRED = 0;
+    int PROPAGATION_SUPPORTS = 1;
+    int PROPAGATION_MANDATORY = 2;
+    int PROPAGATION_REQUIRES_NEW = 3;
+    int PROPAGATION_NOT_SUPPORTED = 4;
+    int PROPAGATION_NEVER = 5;
+    int PROPAGATION_NESTED = 6;
+    // 隔离级别
+    int ISOLATION_DEFAULT = -1;
+    int ISOLATION_READ_UNCOMMITTED = 1;     
+    int ISOLATION_READ_COMMITTED = 2;       
+    int ISOLATION_REPEATABLE_READ = 4;      
+    int ISOLATION_SERIALIZABLE = 8;
+    // 超时时间，默认-1，不超时
+    int TIMEOUT_DEFAULT = -1;
+    // 获取事务的传播性
+    default int getPropagationBehavior() {
+        return PROPAGATION_REQUIRED;
+    }
+    // 获取事务的隔离级别
+    default int getIsolationLevel() {
+        return ISOLATION_DEFAULT;
+    }
+    // 获取事务的超时时间
+    default int getTimeout() {
+        return TIMEOUT_DEFAULT;
+    }
+    // 获取事务是否是只读事务
+    default boolean isReadOnly() {
+        return false;
+    }
+    // 获取事务的名称
+    default String getName() {
+        return null;
+    }
+    static TransactionDefinition withDefaults() {
+        return StaticTransactionDefinition.INSTANCE;
+    }
+}
+</code></pre>
+
+<h3 id="23-transactionstatus">2.3 TransactionStatus</h3>
+<p>事务的状态，可以理解为事务本身的属性</p>
+<pre class="codehilite"><code>public interface TransactionStatus extends TransactionExecution, SavepointManager, Flushable {
+   /**
+    * 是否有Savepoint Savepoint是当事务回滚时需要恢复的状态
+    */
+   boolean hasSavepoint();
+   /**
+    * flush()操作和底层数据源有关，并非强制所有数据源都要支持
+    */
+   void flush();
+   /**
+    * 是否是新事务(或是其他事务的一部分)
+    */
+   boolean isNewTransaction();
+   /**
+    * 设置rollback-only 表示之后需要回滚
+    */
+   void setRollbackOnly();
+   /**
+    * 是否rollback-only
+    */
+   boolean isRollbackOnly();
+   /**
+    * 判断该事务已经完成
+    */
+   boolean isCompleted();
+   /**
+    * 创建一个Savepoint
+    */
+   Object createSavepoint() throws TransactionException;
+   /**
+    * 回滚到指定Savepoint
+    */
+   void rollbackToSavepoint(Object savepoint) throws TransactionException;
+   /**
+    * 释放Savepoint 当事务完成后，事务管理器基本上自动释放该事务所有的savepoint
+    */
+   void releaseSavepoint(Object savepoint) throws TransactionException;
+}
+</code></pre>
+
+<h2 id="3">3.事务实现原理</h2>
+<h3 id="31">3.1 开启事务</h3>
+<p>有两种方式</p>
+<ol>
+<li>使用注解 <a href="https://github.com/EnableTransactionManagement">@EnableTransactionManagement</a> 声明开启事务。</li>
+</ol>
+<pre class="codehilite"><code>@Target(ElementType.TYPE)
+@Retention(RetentionPolicy.RUNTIME)
+@Documented
+@Import(TransactionManagementConfigurationSelector.class)
+public @interface EnableTransactionManagement {
+    // 用来表示默认使用JDK Dynamic Proxy还是CGLIB Proxy
+    boolean proxyTargetClass() default false;
+
+    // 表示以Proxy-based方式实现AOP还是以Weaving-based方式实现AOP
+    AdviceMode mode() default AdviceMode.PROXY;
+
+    // 顺序
+    int order() default Ordered.LOWEST_PRECEDENCE;
+}
+</code></pre>
+
+<ol>
+<li>通过在 DataSource 配置的时候，通过<a href="https://github.com/Bean">@Bean</a> 配置 DataSourceTransactionManager。 <br />
+    在spring boot 中，我们添加了数据库配置、创建了 DataSourceTransactionManager 后，会触发spring.factories 配置类的加载条件。</li>
+</ol>
+<pre class="codehilite"><code>// 配置1。自动配置事务管理器
+// 触发条件：使用了jdbcTemplate或者配置了数据库事务。
+// 触发事件：自动将环境中的配置加载到 DataSourceProperties 中
+@Configuration(proxyBeanMethods = false)
+@ConditionalOnClass({ JdbcTemplate.class, PlatformTransactionManager.class })
+@AutoConfigureOrder(Ordered.LOWEST_PRECEDENCE)
+@EnableConfigurationProperties(DataSourceProperties.class)
+public class DataSourceTransactionManagerAutoConfiguration {
+}
+
+// 配置2：事务自动配置
+// 触发条件:1. 配置了数据库事务。 2.在等待 AutoConfigureAfter 中指定的配置加载完成后才开始加载
+// 触发事件：自动加载事务的配置
+@Configuration(proxyBeanMethods = false)
+@ConditionalOnClass(PlatformTransactionManager.class)
+@AutoConfigureAfter({ JtaAutoConfiguration.class, HibernateJpaAutoConfiguration.class,
+        DataSourceTransactionManagerAutoConfiguration.class, Neo4jDataAutoConfiguration.class })
+@EnableConfigurationProperties(TransactionProperties.class)
+public class TransactionAutoConfiguration {
+
+   // 内部类，配置3：配置事务的代理方式以及注册事务的注解 EnableTransactionManagement
+   @Configuration(proxyBeanMethods = false)
+   @ConditionalOnBean(TransactionManager.class)
+   @ConditionalOnMissingBean(AbstractTransactionManagementConfiguration.class)
+   public static class EnableTransactionManagementConfiguration {
+
+      @Configuration(proxyBeanMethods = false)
+      @EnableTransactionManagement(proxyTargetClass = false)
+      @ConditionalOnProperty(prefix = &quot;spring.aop&quot;, name = &quot;proxy-target-class&quot;, havingValue = &quot;false&quot;,
+              matchIfMissing = false)
+      public static class JdkDynamicAutoProxyConfiguration {
+
+      }
+
+      @Configuration(proxyBeanMethods = false)
+      @EnableTransactionManagement(proxyTargetClass = true)
+      @ConditionalOnProperty(prefix = &quot;spring.aop&quot;, name = &quot;proxy-target-class&quot;, havingValue = &quot;true&quot;,
+              matchIfMissing = true)
+      public static class CglibAutoProxyConfiguration {
+
+      }
+   }
+}
+</code></pre>
+
+<h3 id="32">3.2 注册事务配置器</h3>
+<p>通过<a href="https://github.com/Import">@Import</a>引入了另一个配置TransactionManagentConfigurationSelector。 <br />
+ 在Spring启动的时候，向容器注册BeanDefinition的。注册的触发代码是 ConfigurationClasspathPostProcessor 调用 ConfigurationClassParser 触发。</p>
+<pre class="codehilite"><code>public class TransactionManagementConfigurationSelector extends AdviceModeImportSelector&lt;EnableTransactionManagement&gt; {
+    @Override
+    protected String[] selectImports(AdviceMode adviceMode) {
+        switch (adviceMode) {
+            case PROXY:
+                return new String[] {AutoProxyRegistrar.class.getName(),
+                        ProxyTransactionManagementConfiguration.class.getName()};
+            case ASPECTJ:
+                return new String[] {determineTransactionAspectClass()};
+            default:
+                return null;
+        }
+    }
+
+    private String determineTransactionAspectClass() {
+        return (ClassUtils.isPresent(&quot;javax.transaction.Transactional&quot;, getClass().getClassLoader()) ?
+                TransactionManagementConfigUtils.JTA_TRANSACTION_ASPECT_CONFIGURATION_CLASS_NAME :
+                TransactionManagementConfigUtils.TRANSACTION_ASPECT_CONFIGURATION_CLASS_NAME);
+    }
+}
+</code></pre>
+
+<p>我们看到，事务的代理模式有2种</p>
+<ol>
+<li>PROXY。 JDK proxy-based advice。注册了2个配置类。</li>
+<li>AutoProxyRegistrar。向容器注册了 InfrastructureAdvisorAutoProxyCreator。这是 AbstractAdvisorAutoProxyCreator 的子类，BeanPostProcessor 实现类。用于创建代理对象。</li>
+<li>ProxyTransactionManagementConfiguration，是个配置类<ol>
+<li>TransactionalEventListenerFactory</li>
+<li>BeanFactoryTransactionAttributeSourceAdvisor。包括 TransactionAttributeSourcePointcut（filter和matches之类的方法，用来匹配被代理类） 和 TransactionInterceptor（事务逻辑核心，aop的拦截器） 两个子类。</li>
+<li>TransactionAttributeSource。TransactionDefinition 的扩展，增加了isCandidateClass()的方法(可以用来帮助Pointcut匹配)。实现类时 AnnotationTransactionAttributeSource</li>
+<li>TransactionInterceptor。我们事务实现逻辑的切面</li>
+</ol>
+</li>
+<li>ASPECTJ。 AspectJ weaving-based advice。是一种 编译期织入 实现的方式。比较少用</li>
+</ol>
+<h3 id="33">3.3 启动流程</h3>
+<p>与aop的启动流程一致。 InfrastructureAdvisorAutoProxyCreator 的作用和 AnnotationAwareAspectJAutoProxyCreator 是一样的。</p>
+<pre class="codehilite"><code>public class InfrastructureAdvisorAutoProxyCreator extends AbstractAdvisorAutoProxyCreator {
+    @Nullable
+    private ConfigurableListableBeanFactory beanFactory;
+    @Override
+    protected void initBeanFactory(ConfigurableListableBeanFactory beanFactory) {
+        super.initBeanFactory(beanFactory);
+        this.beanFactory = beanFactory;
+    }
+    //在Spring容器中获取Advisor的Bean，然后判断是否是内部的bean对象。
+    @Override
+    protected boolean isEligibleAdvisorBean(String beanName) {
+        return (this.beanFactory != null &amp;&amp; this.beanFactory.containsBeanDefinition(beanName) &amp;&amp;
+                this.beanFactory.getBeanDefinition(beanName).getRole() == BeanDefinition.ROLE_INFRASTRUCTURE);
+    }
+}
+</code></pre>
+
+<h3 id="34">3.4 使用事务</h3>
+<p>当我们调用开始事务的方法时，本质是调用代理对象。代理对象 调用 aop拦截器的 invoke方法TransactionInterceptor的核心代码如下</p>
+<pre class="codehilite"><code>@Nullable
+protected Object invokeWithinTransaction(Method method, @Nullable Class&lt;?&gt; targetClass, final InvocationCallback invocation) throws Throwable {
+   TransactionAttributeSource tas = getTransactionAttributeSource();
+   final TransactionAttribute txAttr = (tas != null ? tas.getTransactionAttribute(method, targetClass) : null);
+   final TransactionManager tm = determineTransactionManager(txAttr);
+   //省略部分代码
+
+   //获取事物管理器
+   PlatformTransactionManager ptm = asPlatformTransactionManager(tm);
+   final String joinpointIdentification = methodIdentification(method, targetClass, txAttr);
+
+   if (txAttr == null || !(ptm instanceof CallbackPreferringPlatformTransactionManager)) {
+      // 打开事务(内部就是getTransactionStatus的过程)
+      TransactionInfo txInfo = createTransactionIfNecessary(ptm, txAttr, joinpointIdentification);
+
+      Object retVal;
+      try {
+          // 执行业务逻辑 invocation.proceedWithInvocation();
+      } catch (Throwable ex) {
+          // 异常回滚
+          completeTransactionAfterThrowing(txInfo, ex);
+          throw ex;
+      } finally {
+          cleanupTransactionInfo(txInfo);
+      }
+
+      //省略部分代码
+
+      //提交事物
+      commitTransactionAfterReturning(txInfo);
+      return retVal;
+   }
+}
+</code></pre>
+
+<p>事务实现原理： https://www.cnblogs.com/insaneXs/p/13638034.html</p>
+<h2 id="4">4.事务使用规范</h2>
+<p>【没有事务】</p>
+<ol>
+<li>必须使用Spring管理的bean，且使用<a href="https://github.com/Transactional">@Transactional</a>注解声明</li>
+<li>DataSource必须开启事务管理器，否则事务都是自动提交不开启事务。</li>
+<li>数据库必须支持事务。</li>
+</ol>
+<p>【事务失效】</p>
+<ol>
+<li>不要在接口上声明<a href="https://github.com/Transactional">@Transactional</a> ，而要在具体类的方法上使用 <a href="https://github.com/Transactional">@Transactional</a> 注解，否则注解可能无效</li>
+<li>调用开启事务的对象的时候，必须调用代理对象。所有对象内部方法间的调用不走代理，事务就不生效。</li>
+<li>方法中开启新的线程，因为事务是基于ThreadLocal实现的，所以这个线程无法继承父线程的事务。</li>
+<li>基于接口动态代理的 AOP 事务（JdkProxy），方法必须是public，不能是static，</li>
+<li>基于CGLib 字节码动态代理的方案是通过扩展被增强类，动态创建其子类的方式进行 AOP 增强植入的。 由于使用 final、static、private 修饰符的方法都不能被子类覆盖，这些方法将无法实施 AOP 增强。 所以方法不能是private，不能是final和static。</li>
+</ol>
+<p>【事务存在，但回滚失败】</p>
+<ol>
+<li>异常没有往外抛出，自己捕获异常</li>
+<li>抛出受检异常。正常只有抛出运行时异常才会回滚，比如runtimeException和NullPointerException。 所以我们可以自己设置允许回滚的类：<a href="https://github.com/Transactional">@Transactional</a>(rollbackFor = FileNotFoundException.class)</li>
+</ol>
+<h2 id="5">5.声明式事务</h2>
+<h3 id="51">5.1.隔离级别</h3>
+<p>org.springframework.transaction.annotation.Isolation 枚举类中定义了五个表示隔离级别的值：</p>
+<p>使用方式 ： <a href="https://github.com/Transactional">@Transactional</a>(isolation = Isolation.DEFAULT)</p>
+<pre class="codehilite"><code>public enum Isolation {
+   DEFAULT(-1),
+   READ_UNCOMMITTED(1),
+   READ_COMMITTED(2),
+   REPEATABLE_READ(4),
+   SERIALIZABLE(8);
+}
+</code></pre>
+
+<h3 id="52">5.2.传播级别</h3>
+<p>所谓事务的传播行为是指，如果在开始当前事务之前，一个事务上下文已经存在，此时有若干选项可以指定一个事务性方法的执行行为。</p>
+<p>org.springframework.transaction.annotation.Propagation枚举类中定义了7个表示传播行为的枚举值：</p>
+<pre class="codehilite"><code>public enum Propagation {
+   REQUIRED(0),
+   SUPPORTS(1),
+   MANDATORY(2),
+   REQUIRES_NEW(3),
+   NOT_SUPPORTED(4),
+   NEVER(5),
+   NESTED(6);
+}
+</code></pre>
+
+<ul>
+<li>REQUIRED：如果当前存在事务，则加入该事务；如果当前没有事务，则创建一个新的事务。</li>
+<li>SUPPORTS：如果当前存在事务，则加入该事务；如果当前没有事务，则以非事务的方式继续运行。</li>
+<li>MANDATORY：如果当前存在事务，则加入该事务；如果当前没有事务，则抛出异常。</li>
+<li>REQUIRES_NEW：创建一个新的事务，如果当前存在事务，则把当前事务挂起。</li>
+<li>NOT_SUPPORTED：以非事务方式运行，如果当前存在事务，则把当前事务挂起。</li>
+<li>NEVER：以非事务方式运行，如果当前存在事务，则抛出异常。</li>
+<li>NESTED：如果当前存在事务，则创建一个子事务作为当前事务的嵌套事务来运行，最终子事务和父事务一起提交；如果当前没有事务，则该取值等价于REQUIRED。</li>
+</ul>
+<p>指定方法：通过使用propagation属性设置，例如： <a href="https://github.com/Transactional">@Transactional</a>(propagation = Propagation.REQUIRED)</p>
+<h3 id="53">5.3.事务回滚</h3>
+<h3 id="54">5.4.超时设置</h3>
+<h3 id="55transactionsynchronizationmanager">5.5.TransactionSynchronizationManager</h3>
+<p><a href="https://blog.csdn.net/luzhensmart/article/details/89708881">https://blog.csdn.net/luzhensmart/article/details/89708881</a></p>
+<p>TransactionSynchronizationManager：维护事务状态。在这个类中有一系列的ThreadLocal类型的类变量，它们就负责存储当前线程中的事务数据。</p>
+<p>TransactionSynchronization接口定义了一系列的回调方法，对应一个事务执行的不同阶段：挂起、恢复、flush、提交（前、后）、完成（事务成功或失败）等。</p>
+<pre class="codehilite"><code>@Transactional
+public void save3() {
+  // 1. 数据库操作
+  // doSomething
+  // 2. 判断是否开启了事务。  将操作注册到&quot;afterCommit&quot;阶段
+  // 在事务提交之后，立即执行注册的方法。且这个方法时无法开启事务的
+  if (TransactionSynchronizationManager.isSynchronizationActive()) {
+      TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronizationAdapter() {
+          @Override
+          public void afterCommit() {
+              // 做些跟事务没有关系的事情 比如。发送mq
+          }
+      });
+  }
+}
+</code></pre>
+
+<h3 id="56transactionaspectsupport">5.6.TransactionAspectSupport</h3>
+<p>在开启的事务中，手动管理事务</p>
+<pre class="codehilite"><code>@Transactional// 1.开启事务
+@DataSourceSelector(value = DynamicDataSourceEnum.MASTER)
+public void save() {
+  User AA = new User(1L, &quot;aa&quot;, &quot;aa&quot;, &quot;aa&quot;, 1, null, null);
+  User BB = new User(2L, &quot;bb&quot;, &quot;bb&quot;, &quot;bb&quot;, 1, null, null);
+  // 数据库操作A
+  this.userMapper.save(AA);
+
+  Object savePoint = null;
+  try {
+      // 2. 手动设置一个事务的保存点
+      savePoint = TransactionAspectSupport.currentTransactionStatus().createSavepoint();
+      // 数据库操作B
+      this.userMapper.save(BB);
+      // 3.手动回滚事务到保存点
+      TransactionAspectSupport.currentTransactionStatus().rollbackToSavepoint(savePoint);
+  } catch (Exception e) {
+      e.printStackTrace();
+  } 
+  // 这个时候，数据库操作A成功，B回滚
+}
+
+@Transactional
+@DataSourceSelector(value = DynamicDataSourceEnum.MASTER)
+public void save2() {
+  User AA = new User(1L, &quot;aa&quot;, &quot;aa&quot;, &quot;aa&quot;, 1, null, null);
+  User BB = new User(2L, &quot;bb&quot;, &quot;bb&quot;, &quot;bb&quot;, 1, null, null);
+  try {
+      // 数据库操作A
+      this.userMapper.save(AA);
+      // 数据库操作B
+      this.userMapper.save(BB);
+      // 之前回滚全部事务
+      TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
+  } catch (Exception e) {
+      e.printStackTrace();
+  } 
+  // 这个时候，上面的两个操作都失败的
+}
+</code></pre>
+
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/9.%E5%BC%80%E6%BA%90/spring/5.Spring%20%E4%BA%8B%E5%8A%A1.html">https://lucksnow1989.github.io/article/9.开源/spring/5.Spring 事务.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_1">资源文件</h2>
+<h3 id="_2">图片资源</h3>
+<ul>
+<li>暂无图片资源</li>
+</ul>
+<h3 id="_3">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_4">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/5.云原生&amp;云服务/">返回分类</a></li>
+</ul>
+<h2 id="_5">标签</h2>
+<p><code>5.云原生&amp;云服务</code> <code>Spring 事务</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

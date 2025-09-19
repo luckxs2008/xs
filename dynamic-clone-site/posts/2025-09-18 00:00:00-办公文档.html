@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>办公文档 - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">办公文档</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-18 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 7.数据库
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="_1">办公文档</h1>
+<h1 id="_2">办公文档</h1>
+<h2 id="excel">Excel</h2>
+<p>10w行级别数据的Excel导入优化记录：</p>
+<ul>
+<li>https://mp.weixin.qq.com/s/QQ-OFZ8laQHbaIOOpBZNzQ</li>
+<li>http://www.cnblogs.com/keatsCoder/p/13217561.html</li>
+</ul>
+<h3 id="1poi">1.POI</h3>
+<p>最常用的文档编辑工具，支持操作Excel、word、PPT、PDF等</p>
+<pre class="codehilite"><code>&lt;dependency&gt;
+    &lt;groupId&gt;org.apache.poi&lt;/groupId&gt;
+    &lt;artifactId&gt;poi&lt;/artifactId&gt;
+    &lt;version&gt;4.1.2&lt;/version&gt;
+&lt;/dependency&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.apache.poi&lt;/groupId&gt;
+    &lt;artifactId&gt;poi-ooxml&lt;/artifactId&gt;
+    &lt;version&gt;4.1.2&lt;/version&gt;
+&lt;/dependency&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.apache.poi&lt;/groupId&gt;
+    &lt;artifactId&gt;poi-scratchpad&lt;/artifactId&gt;
+    &lt;version&gt;4.1.2&lt;/version&gt;
+&lt;/dependency&gt;
+</code></pre>
+
+<h3 id="2jxl">2.JXL</h3>
+<pre class="codehilite"><code>&lt;dependency&gt;
+    &lt;groupId&gt;net.sourceforge.jexcelapi&lt;/groupId&gt;
+    &lt;artifactId&gt;jxl&lt;/artifactId&gt;
+    &lt;version&gt;2.6.12&lt;/version&gt;
+&lt;/dependency&gt;
+</code></pre>
+
+<h3 id="3easyexcel">3.easyExcel</h3>
+<ul>
+<li>传统 Excel 框架，如 Apache poi、jxl 都存在内存溢出的问题；</li>
+<li>传统 excel 开源框架使用复杂、繁琐;</li>
+<li>EasyExcel 底层还是使用了 poi, 但是做了很多优化，如修复了并发情况下的一些 bug, 具体修复细节，可阅读官方文档https://github.com/alibaba/easyexcel；</li>
+</ul>
+<pre class="codehilite"><code>&lt;dependency&gt;
+    &lt;groupId&gt;com.alibaba&lt;/groupId&gt;
+    &lt;artifactId&gt;easyexcel&lt;/artifactId&gt;
+    &lt;version&gt;3.0.5&lt;/version&gt;
+&lt;/dependency&gt;
+</code></pre>
+
+<h2 id="pdf">pdf</h2>
+<h3 id="1pdf">1.PDF操作的工具</h3>
+<ol>
+<li>PDFBox 是一个流行的、免费的、用 Java 编写的库，它可以用来创建、修改和提取 PDF 内容。PDFBox 提供了许多 API，包括添加文本水印的功能。</li>
+<li>iText 是一款流行的 Java PDF 库，它可以用来创建、读取、修改和提取 PDF 内容。iText 提供了许多 API，包括添加文本水印的功能。</li>
+<li>Ghostscript 是一款流行的、免费的、开源的 PDF 处理程序，它可以用来创建、读取、修改和提取 PDF 内容。Ghostscript 中提供了命令行参数来添加水印</li>
+<li>Free Spire.PDF for Java。Free Spire.PDF for Java 是一款免费的 Java PDF 库，它提供了一个简单易用的 API，用于创建、读取、修改和提取 PDF 内容</li>
+<li>Aspose.PDF for Java 是一个强大的 PDF 处理库，提供了添加水印的功能</li>
+</ol>
+<h4 id="11itext">1.1.iText</h4>
+<p>iText是著名的开源项目，是用于生成PDF文档的一个java类库。通过iText不仅可以生成PDF或rtf的文档，而且可以将XML、Html文件转化为PDF文件。</p>
+<p><a href="http://itextpdf.com/">http://itextpdf.com/</a></p>
+<p>需要注意的是，IText使用的单位是pt而不是px，一帮情况下要想保持原来px的大小需要将px*3/4</p>
+<p>依赖</p>
+<pre class="codehilite"><code>&lt;dependency&gt;
+    &lt;groupId&gt;com.itextpdf&lt;/groupId&gt;
+    &lt;artifactId&gt;itextpdf&lt;/artifactId&gt;
+    &lt;version&gt;5.5.13&lt;/version&gt;
+&lt;/dependency&gt;
+&lt;!-- 用于中文展示 --&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;com.itextpdf&lt;/groupId&gt;
+    &lt;artifactId&gt;itext-asian&lt;/artifactId&gt;
+    &lt;version&gt;5.2.0&lt;/version&gt;
+&lt;/dependency&gt;
+&lt;!-- 下面3个是itext的可选依赖。只有在使用部分功能的时候才需要添加 --&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.bouncycastle&lt;/groupId&gt;
+    &lt;artifactId&gt;bcprov-jdk15on&lt;/artifactId&gt;
+    &lt;version&gt;1.49&lt;/version&gt;
+&lt;/dependency&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.bouncycastle&lt;/groupId&gt;
+    &lt;artifactId&gt;bcpkix-jdk15on&lt;/artifactId&gt;
+    &lt;version&gt;1.49&lt;/version&gt;
+&lt;/dependency&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.apache.santuario&lt;/groupId&gt;
+    &lt;artifactId&gt;xmlsec&lt;/artifactId&gt;
+    &lt;version&gt;1.5.1&lt;/version&gt;
+    &lt;optional&gt;true&lt;/optional&gt;
+&lt;/dependency&gt;
+</code></pre>
+
+<p><img alt="image" src="assets/images/办公文档_8493.png" /></p>
+<h4 id="12apache-pdfbox">1.2.Apache PDFBox</h4>
+<p>操作比较简单</p>
+<pre class="codehilite"><code>&lt;dependency&gt;
+    &lt;groupId&gt;org.apache.pdfbox&lt;/groupId&gt;
+    &lt;artifactId&gt;pdfbox&lt;/artifactId&gt;
+    &lt;version&gt;2.0.24&lt;/version&gt;
+&lt;/dependency&gt;
+</code></pre>
+
+<h4 id="13ghostscript">1.3.Ghostscript</h4>
+<p>Ghostscript 是一款流行的、免费的、开源的 PDF 处理程序，它可以用来创建、读取、修改和提取 PDF 内容。Ghostscript 中提供了命令行参数来添加水印。</p>
+<p>首先需要在本地安装 Ghostscript 程序，执行命令</p>
+<pre class="codehilite"><code>gs -dBATCH -dNOPAUSE -sDEVICE=pdfwrite -sOutputFile=output.pdf -c &quot;newpath /Helvetica-Bold findfont 36 scalefont setfont 0.5 setgray 200 200 moveto (Watermark) show showpage&quot; original.pdf
+</code></pre>
+
+<ul>
+<li>-sDEVICE=pdfwrite 表示输出为 PDF 文件；</li>
+<li>-sOutputFile=output.pdf 表示输出文件名为 output.pdf</li>
+<li>最后一个参数 original.pdf 则表示原始 PDF 文件的路径；</li>
+<li>中间的字符串则表示添加的水印内容。</li>
+</ul>
+<p>使用 Ghostscript 命令行添加水印时，会直接修改原始 PDF 文件，因此建议先备份原始文件。</p>
+<h4 id="14free-spirepdf-for-java">1.4.Free Spire.PDF for Java</h4>
+<p><a href="https://www.duidaima.com/Group/Topic/JAVA/9327">JAVA操作PDF文档(Free Spire.PDF插件的用法)</a></p>
+<h4 id="15asposepdf-for-java">1.5.Aspose.PDF for Java</h4>
+<p><a href="https://blog.csdn.net/smallsboy/category_12154490.html">Aspose.PDF for Java教程</a></p>
+<h3 id="2-wordpdf">2. word转为pdf的方案</h3>
+<ol>
+<li>poi读取doc + itext生成pdf （实现最方便，效果最差，跨平台）</li>
+<li>jodconverter + openOffice （一般格式实现效果还行，复杂格式容易有错位，跨平台）</li>
+<li>jacob + msOfficeWord + SaveAsPDFandXPS（完美保持原doc格式，效率最慢，只能在windows环境下进行）</li>
+</ol>
+<h4 id="21itext">2.1.itext</h4>
+<p>需要自己导入poi包与itext包，Itext转中文需要额外配置，所以原来的中文一片空白，格式也错位了</p>
+<h4 id="22jodconverteropenoffice">2.2.jodconverter+openOffice</h4>
+<p>使用jodconverter来调用openOffice的服务来转换，openOffice有个各个平台的版本，所以这种方法跟方法1一样都是跨平台的。</p>
+<p>jodconverter的下载地址：http://www.artofsolving.com/opensource/jodconverter</p>
+<p>首先要安装openOffice，下载地址：http://www.openoffice.org/download/index.html</p>
+<p>安装完后要启动openOffice的服务，具体启动方法请自行google，</p>
+<p>效果还行，偶尔有错位，支持中文</p>
+<h4 id="23msofficeword">2.3.msOfficeWord</h4>
+<p>效果最好的一种方法，但是需要window环境，而且速度是最慢的需要安装msofficeWord以及SaveAsPDFandXPS.exe(word的一个插件，用来把word转化为pdf)</p>
+<p>Office版本是2007，因为SaveAsPDFandXPS是微软为office2007及以上版本开发的插件</p>
+<p>SaveAsPDFandXPS下载地址：http://www.microsoft.com/zh-cn/download/details.aspx?id=7</p>
+<p>jacob 包下载地址：http://sourceforge.net/projects/jacob-project/</p>
+<h2 id="ofd">ofd</h2>
+<p>OFD(Open Fixed-layout Document) ，是由工业和信息化部软件司牵头中国电子技术标准化研究院成立的版式编写组制定的版式文档国家标准，属于中国的一种自主格式， 要打破政府部门和党委机关电子公文格式不统一，以方便地进行电子文档的存储、读取以及编辑。</p>
+<p>重点：支持转换为多种类型的文件格式。</p>
+<p>站在国家安全可靠层面，提出了国家标准，OFD绝对具有很重大的意义。 主要包括几个层面：</p>
+<ul>
+<li>第一是安全，原来发放文件需要通过版式再转换，如果完全用国外技术安全不能保证。OFD是完全自主的，又具有航天的背景，可靠性毋庸置疑。</li>
+<li>第二是带动产业发展，通过基础软硬件平台带动整个产业，激活国民经济。</li>
+<li>第三是创新，有了民族产业，创新驱动很重要。在基础软硬件上可以找到更多的面，包括阅读的方式、档案、电子发票、电子签章、电子病历等等，可以辐射到很多领域。 而且站在国家的高度可以把社会的技术人才整合起来，放大价值。</li>
+<li>第四是节约成本，让人们感受到自主知识产权的力量的同时比国外的产品价格更低，节约了建设和使用成本。</li>
+</ul>
+<h3 id="1ofdrw">1.ofdrw</h3>
+<p>源码<a href="https://gitee.com/ofdrw/ofdrw">https://gitee.com/ofdrw/ofdrw</a> ofdrw(OFD Reader &amp; Writer)是一个由开源社区推动的 OFD 文件处理库，它旨在提供对 OFD 格式文件的读取和写入功能。 这一开源项目为开发者提供了强大而灵活的工具，使得在应用程序中处理和生成 OFD 文件变得更加容易和高效</p>
+<ol>
+<li>OFD 文件读取 OFD Reader &amp; Writer 提供了高效的 OFD 文件读取功能， 能够准确解析 OFD 文件的结构和内容，以便进行后续的处理和分析。</li>
+<li>OFD 文件写入 除了读取，OFD Reader &amp; Writer 还支持 OFD 文件的生成和写入。开发者可以通过这个库创建、编辑并生成符合 OFD 标准的文件。</li>
+<li>高度模块化 OFD Reader &amp; Writer 设计为高度模块化，提供了丰富的 API 接口，使得开发者可以根据需要选择性地使用其中的功能，保持了库的轻量性和灵活性。</li>
+<li>开放扩展性 这一库注重开放性，支持插件和扩展，使得开发者能够根据自身需求轻松扩展功能，满足不同场景的需求。</li>
+</ol>
+<h3 id="2">2.其他</h3>
+<ol>
+<li>HTML5前端预览解决方案：</li>
+<li>DLTech21/ofd.js . https://github.com/DLTech21/ofd.js</li>
+<li>xxss0903/LiteOfd . https://github.com/xxss0903/liteofd</li>
+<li>开源阅读器</li>
+<li>XilouReader：chingliu/XilouReader https://gitee.com/chingliu/XilouReader</li>
+<li>基于pdfium的ofd/pdf双引擎版式阅读器。 OfdiumEx：roy19831015/OfdiumEx https://github.com/roy19831015/OfdiumEx</li>
+<li>【闭源】数科网维公司.数科OFD阅读器 www.ofd.cn</li>
+</ol>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/9.%E5%BC%80%E6%BA%90/%E5%8A%9E%E5%85%AC%E6%96%87%E6%A1%A3.html">https://lucksnow1989.github.io/article/9.开源/办公文档.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_3">资源文件</h2>
+<h3 id="_4">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/办公文档_8493.png" /></li>
+</ul>
+<h3 id="_5">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_6">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/7.数据库/">返回分类</a></li>
+</ul>
+<h2 id="_7">标签</h2>
+<p><code>7.数据库</code> <code>办公文档</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

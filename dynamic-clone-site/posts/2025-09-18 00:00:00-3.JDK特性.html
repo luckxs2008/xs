@@ -1,0 +1,582 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.JDK特性 - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">3.JDK特性</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-18 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 7.数据库
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="3jdk">3.JDK特性</h1>
+<h1 id="3jdk_1">3.JDK特性</h1>
+<pre class="codehilite"><code>22 (GA 2024/03/20)
+21 (GA 2023/09/19) LTS
+20 (GA 2023/03/21)
+19 (GA 2022/09/20)
+18 (GA 2022/03/22)
+17 (GA 2021/09/14) LTS
+16 (GA 2021/03/16)
+15 (GA 2020/09/15)
+14 (GA 2020/03/17)
+13 (GA 2019/09/17)
+12 (GA 2019/03/19)
+11 (GA 2018/09/25)  LTS
+10 (GA 2018/03/20)
+JDK9，2017-09-21 
+JDK8，2014-03-18 LTS
+</code></pre>
+
+<p>JDK版本主要分为，LTS 和非 LTS 两个版本。LTS 是长期支持版本，也是我们主流使用的版本，一般情况下LTS最少8年（其中3年免费商用，5年收费商用） 总之就是不要使用Oracle jdk，使用open jdk，或者使用其他大厂开源出来的版本。</p>
+<h2 id="_1">介绍</h2>
+<h3 id="1jcp">1.JCP</h3>
+<p>官网地址<a href="https://jcp.org/">https://jcp.org/</a></p>
+<p>JCP（Java Community Process）是一个开放的国际组织，主要由Java开发者以及被授权者组成，职能是发展和更新。 1995有Sun公司成立，并逐步形成的组织，主要的成员是各大软件厂商，本义是想厂商与开源开发者建立起一座沟通的桥梁， 但是JCP太过于依赖那些大厂商，丧失来自个人开发者和项目的创新，有沦为资本利益工具的风险。</p>
+<h3 id="2jsr">2.JSR</h3>
+<p>Java Specification Requests.意思是Java规范提案，是指向JCP(Java Community Process)提出新增一个标准化技术规范的正式请求。 可以去JCP的官网查看所有的JSR，截止2023年已经有近1000个JSR了。其中著名的几个JSR如下：</p>
+<ul>
+<li>JSR-269(Pluggable Annotation Processing API，提供了一种机制，允许开发者在编译时处理注解。)</li>
+<li>JDK 1.5，Java语言提供了对注解（Annotation）的支持，这些注解与普通的Java代码一样，是在运行期间发挥作用的。</li>
+<li>JDK 1.6，中实现了JSR-269规范JSR-269：Pluggable Annotations Processing API（插入式注解处理API）。提供了一组插入式注解处理器的标准API在编译期间对注解进行处理。</li>
+</ul>
+<p>案例：业界出现了许多针对程序"写得好不好"的辅助校验工具，如CheckStyle、FindBug、Klocwork等。这些代码校验工具有一些是基于Java的源码进行校验，还有一些是通过扫描字节码来完成。</p>
+<ul>
+<li>JSR 303：Bean Validation，定义了一套用于验证JavaBean的规范，可以通过注解来进行数据验证。并且已经历经 JSR303、JSR349、JSR380 三次标准的置顶，发展到了 2.0 。</li>
+<li>JSR 310：日期和时间API，引入了新的日期和时间API，用于替代旧的Date和Calendar类。</li>
+<li>JSR 330：依赖注入，定义了一套依赖注入的规范，用于管理和解决对象之间的依赖关系。</li>
+</ul>
+<h3 id="3jep">3.JEP</h3>
+<p>JEP（JDK增强提案），JDK版本发布时，公布的本次实现了哪些功能</p>
+<p><img alt="" src="assets/images/3.JDK特性_8036.png" /></p>
+<h2 id="jdk17">当前推荐使用jdk17</h2>
+<p>JDK 17 标志着 Java 平台的重大转变，作为继 JDK 8 和 JDK 11 之后的又一个长期支持（LTS）版本，是 Java 现代化进程中的重要里程碑。 而且众多主流框架的最新版本都是支撑最低版本调整到17，也预示着以后的方向。</p>
+<p>特性如下： 1.记录类（Record）。使用<code>public record Person(String name, int age) {}</code>就可以定义一个简单的对象类，编译器自动生成构造器、getter方法、equals、hashCode、toString方法。</p>
+<ul>
+<li>适用场景：非常适合作为 DTO（数据传输对象）、值对象或不可变数据容器。</li>
+<li>缺点：不能继承其他类，不能声明实例字段（除了在构造函数中定义的），不能是抽象的。</li>
+</ul>
+<p>2.密封类（Sealed Classes）。设置本类可以被哪些类继承。<code>public sealed class Shape permits Circle, Rectangle, Triangle</code>。</p>
+<ul>
+<li>permits 关键字明确列出了允许继承该密封类的所有子类。子类必须使用 final、sealed 或 non-sealed 修饰符来声明自己的继承策略</li>
+<li>密封类非常适合领域建模，特别是当你有一个封闭的类型集合时： ```java public sealed interface PaymentMethod permits , DebitCard, BankTransfer, DigitalWallet { boolean processPayment(double amount); }</li>
+</ul>
+<p>public final class implements PaymentMethod { <a href="https://github.com/Override">@Override</a> public boolean processPayment(double amount) { // 信用卡支付逻辑 returntrue; } }</p>
+<pre class="codehilite"><code>3.类型模式匹配。instanceof之后可以自动类型转换并赋值到变量中，简化操作。
+```java
+// 新方式
+if (obj instanceof String s &amp;&amp; s.length() &gt; 5) {
+    // 直接使用字符串 s
+}
+</code></pre>
+
+<p>4.switch 表达式增强。</p>
+<ul>
+<li>switch可以匹配类型，自动类型转换并赋值到变量中，简化操作。</li>
+<li>作为表达式使用，并且可以直接返回值，不用在写break了。</li>
+</ul>
+<p><code>Object obj = getSomeObject();
+  String result = switch (obj) {
+    case Integer i -&gt; "整数: " + i;
+    case String s -&gt; "字符串: " + s;
+    case Person p -&gt; "人: " + p.name();
+    default -&gt; "未知类型";
+  };</code></p>
+<p>5.文本块。与python一样，三个"内部的内容随意编写，不用拼接，随便换行不用使用换行符。SQL、JSON编写友好。</p>
+<p>6.var增强。类型自动匹配，和golang、python一样了。</p>
+<p>7.私有接口方法。接口中定义公共方法。</p>
+<pre class="codehilite"><code>public interfaceLogger {
+    default void logError(String message) {
+        log(message, &quot;ERROR&quot;);
+    }
+    // 私有辅助方法
+    private void log(String message, String level) {
+        System.out.println(&quot;[&quot; + level + &quot;] &quot; + message);
+    }
+}
+</code></pre>
+
+<p>8.stream api优化</p>
+<pre class="codehilite"><code>// 将流转换为List（不需要再调用collect(Collectors.toList())）
+List&lt;String&gt; names = people.stream()
+    .map(Person::name)
+    .filter(name -&gt; name.startsWith(&quot;张&quot;))
+    .toList();
+
+// 新的mapMulti方法，可以为每个元素生成多个结果
+List&lt;String&gt; words = sentences.stream()
+    .mapMulti((sentence, consumer) -&gt; {
+        for (String word : sentence.split(&quot; &quot;)) {
+            consumer.accept(word);
+        }
+    }).toList();
+</code></pre>
+
+<p>9.增强的 NullPointerException。打印更加详细的信息，不用再去猜哪个对象为null了。 Exception in thread "main" java.lang.NullPointerException: Cannot invoke "person.getName()" because "person" is null</p>
+<p>10.新的垃圾收集器。包括 ZGC，它能够处理 TB 级别的堆内存，同时保持低于 10ms 的暂停时间。</p>
+<p>11.新的堆外内存访问 API。允许 Java 程序安全地访问堆外内存</p>
+<pre class="codehilite"><code>// 分配堆外内存
+try (MemorySegment segment = MemorySegment.allocateNative(100)) {
+    // 写入数据
+    MemoryAccess.setInt(segment, 0, 42);
+
+    // 读取数据
+    int value = MemoryAccess.getInt(segment, 0);
+    System.out.println(value); // 输出: 42
+}
+</code></pre>
+
+<h2 id="jdk921">JDK9~21新特性</h2>
+<p><a href="https://www.didispace.com/java-features/">Java 9 - 21：新特性解读（持续连载）</a></p>
+<h2 id="jdk18">JDK18</h2>
+<p><a href="https://my.oschina.net/mdxlcj/blog/5542073">https://my.oschina.net/mdxlcj/blog/5542073</a></p>
+<p>优化功能</p>
+<h2 id="jdk17_1">JDK17</h2>
+<p><a href="https://my.oschina.net/mdxlcj/blog/5261402">https://my.oschina.net/mdxlcj/blog/5261402</a></p>
+<p>优化功能，增加密封类。</p>
+<p>JDK17 是继jdk11后的长期支持版本，支持到 2029 年 9 月。并且JDK17确实可以免费商用，时间截止到2024年9月，共计3年。 完整的许可协议（https://www.oracle.com/downloads/licenses/no-fee-license.html）</p>
+<p>协议的内容总结为：JDK17之后的版本可以免费和商用，但是仅有3年时间，3年后无法免费商用。看起来，这是一个套路：JDK用户持续下降，Oracle又不想放弃收费的机会</p>
+<h2 id="jdk16">JDK16</h2>
+<p><a href="https://my.oschina.net/mdxlcj/blog/5055983">https://my.oschina.net/mdxlcj/blog/5055983</a></p>
+<p>优化功能</p>
+<h2 id="jdk15">JDK15</h2>
+<p><a href="https://my.oschina.net/mdxlcj/blog/4586284">https://my.oschina.net/mdxlcj/blog/4586284</a></p>
+<p>优化功能，增加record特性</p>
+<h2 id="jdk14">JDK14</h2>
+<p><a href="https://my.oschina.net/mdxlcj/blog/3197478">https://my.oschina.net/mdxlcj/blog/3197478</a></p>
+<p>优化功能</p>
+<h2 id="jdk13">JDK13</h2>
+<p><a href="https://my.oschina.net/mdxlcj/blog/3107021">https://my.oschina.net/mdxlcj/blog/3107021</a></p>
+<p>增加文本块，优化功能</p>
+<h2 id="jdk12">JDK12</h2>
+<p><a href="https://my.oschina.net/mdxlcj/blog/3102739">https://my.oschina.net/mdxlcj/blog/3102739</a></p>
+<p>增加Shenandoah(实验阶段)，优化功能</p>
+<h2 id="jdk11">JDK11</h2>
+<p><a href="https://my.oschina.net/mdxlcj/blog/3010342">https://my.oschina.net/mdxlcj/blog/3010342</a></p>
+<p>增加部分功能，增加了ZGC(实验阶段)，对docker完全支持，优化G1 并行fullGC的性能</p>
+<h2 id="jdk10">JDK10</h2>
+<p><a href="https://my.oschina.net/mdxlcj/blog/3009128">https://my.oschina.net/mdxlcj/blog/3009128</a></p>
+<p>主要增加了var特性，优化集合工具类，优化io流，</p>
+<h2 id="jdk9">JDK9</h2>
+<p><a href="https://my.oschina.net/mdxlcj/blog/1622984">https://my.oschina.net/mdxlcj/blog/1622984</a></p>
+<p>主要是进行优化，增加了模块化能力</p>
+<h2 id="jdk8">JDK8</h2>
+<p>长期支持版本，截止23年最主流的版本</p>
+<p><a href="https://my.oschina.net/mdxlcj/blog/1622718">https://my.oschina.net/mdxlcj/blog/1622718</a></p>
+<p>JDK8 的主要新特性六个：Lambda、Stream、Date、新注解、函数编程、并发集合优化</p>
+<h2 id="jdk17_2">JDK1.7</h2>
+<p>JDK7对Java语法有少量更新，重点是在易用性和便捷性的改进。</p>
+<p>1.二进制字面量</p>
+<p>JDK7开始，终于可以用二进制来表示整数（byte，short，int和long）。使用二进制字面量的好处是，可以是代码更容易被理解。语法非常简单，只要在二进制数值前面加 0b或者0B。</p>
+<pre class="codehilite"><code>byte nByte = (byte)0b0001;
+short nShort = (short)0B0010;
+int nInt = 0b0011;
+long nLong = 0b0100L;
+</code></pre>
+
+<p>2.数字字面量可以出现下划线 对于一些比较大的数字，我们定义起来总是不方面，经常缺少或者增加位数。JDK7为我们提供了一种解决方案，下划线可以出现在数字字面量。</p>
+<pre class="codehilite"><code>int a = 10_0000_0000;  
+long b = 0xffff_ffff_ffff_ffffl;  
+byte c = 0b0001_1000;
+</code></pre>
+
+<p>注意：你只能将下划线置于数字之间，以下使用方法是错误的，</p>
+<p>1.数字的开头或者结尾 2.小数点的前后 3.‘F'或者‘f'的后缀 4.只能用数字的位置 int err1 = <em>11，err2=11</em>;<br />
+ float err3=3.<em>4，err4=3</em>.4;<br />
+ long err5=0x888_f;</p>
+<p>3.switch 语句可以用字符串了 这个功能千呼万唤，终于出来了</p>
+<pre class="codehilite"><code>private static void switchString(String str){  
+  switch(str){  
+    case &quot;one&quot;:  
+        System.err.println(&quot;1&quot;);  
+        break;  
+    case &quot;two&quot;:  
+        System.out.println(&quot;2&quot;);  
+        break;  
+    default :  
+        System.out.println(&quot;err&quot;);  
+  }  
+}
+</code></pre>
+
+<p>4.泛型实例的创建可以通过类型推断来简化 以后你创建一个泛型实例，不需要再详细说明类型，只需用&lt;&gt;，编译器会自动帮你匹配</p>
+<pre class="codehilite"><code>//例如   
+Map&lt;String， List&lt;String&gt;&gt; myMap = new HashMap&lt;String， List&lt;String&gt;&gt;();  
+//可以简化为  
+Map&lt;String， List&lt;String&gt;&gt; myMap = new HashMap&lt;&gt;();
+</code></pre>
+
+<p>5.简化的可变参数调用 有些参数类型，例如ArrayList 和 List，是非具体化的（non-reifiable）.在编译阶段，编译器会擦除该类型信息。 Heappollution 指一个变量被指向另外一个不是相同类型的变量。例如</p>
+<pre class="codehilite"><code>List l = new ArrayList&lt;Number&gt;();  
+List&lt;String&gt; ls = l;       // unchecked warning  
+l.add(0， new Integer(42)); // another unchecked warning  
+String s = ls.get(0);      // ClassCastException is thrown  
+// 回到我们的主题，在jdk7中，当你定义下面的函数时
+public static &lt;T&gt; void addToList (List&lt;T&gt; listArg， T... elements) {  
+    for (T x : elements) {  
+      listArg.add(x);  
+    }  
+}  
+你会得到一个warning
+warning: [varargs] Possible heap pollution from parameterized vararg type
+</code></pre>
+
+<p>在jdk7之前，当你调用一个含有非具体化参数的可变参数方法，你必须自行保证不会发生"heappollution"。这有一个问题，如果调用者对方法不熟悉，他根本无法判断。JDK7对此做了改进，在该方法被定义时久发出警告</p>
+<p>要消除警告，可以有三种方式 1.加 annotation <a href="https://github.com/SafeVarargs">@SafeVarargs</a> 2.加 annotation <a href="https://github.com/SuppressWarnings">@SuppressWarnings</a>({"unchecked"， "varargs"}) 3.使用编译器参数 –Xlint:varargs;</p>
+<p>6.try-with-resources 语句 jdk7提供了try-with-resources，可以自动关闭相关的资源（只要该资源实现了AutoCloseable接口，jdk7为绝大部分资源对象都实现了这个接口）</p>
+<pre class="codehilite"><code>static String readFirstLineFromFile(String path) throws IOException {  
+  try (BufferedReader br = new BufferedReader(new FileReader(path))) {  
+    return br.readLine();  
+  }  
+}  
+try 语句块中还可以同时处理多个资源，可以跟普通的try语句一样catch异常，有finally语句块
+try (  
+      java.util.zip.ZipFile zf = new java.util.zip.ZipFile(zipFileName);  
+      java.io.BufferedWriter writer = java.nio.file.Files.newBufferedWriter(outputFilePath， charset)  
+    ) {  
+}catch(…){  
+}finally{  
+}
+</code></pre>
+
+<p>4.7.Catch多个Exception，rethrow exception 改进了类型检测 很多时候，我们捕获了多个异常，却做了相同的事情，比如记日志，包装成新的异常，然后rethrow。这时，代码就不那么优雅了，例如</p>
+<pre class="codehilite"><code>catch (IOException ex) {  
+     logger.log(ex);  
+     throw ex;  
+catch (SQLException ex) {  
+     logger.log(ex);  
+     throw ex;  
+}  
+// Jdk7允许捕获多个异常
+catch (IOException|SQLException ex) {  
+    logger.log(ex);  
+    throw ex;  
+}
+</code></pre>
+
+<p>注意，catch后面的异常参数是final的，不能重新再复制 RethrowException更具包容性的类型检测 当你重新抛出多个异常时，不再需要详细定义异常类型了，编译器已经知道你具体抛出的是哪个异常了。你只需在方法定义的时候声明需要抛出的异常即可</p>
+<pre class="codehilite"><code>public void call() throws ReflectiveOperationException， IOException {  
+    try {  
+      callWithReflection(arg);  
+    } catch (final Exception e) {  
+      logger.trace(&quot;Exception in reflection&quot;， e);  
+      throw e;  
+    }  
+}
+</code></pre>
+
+<p>4.8.Fork/join 支持将一个任务拆分为多个小任务，再讲多个小任务的结果合并。</p>
+<h2 id="jdk16_1">JDK1.6</h2>
+<p>相比jdk1.5的新特性，1.6的新特性并不出众</p>
+<ul>
+<li>AWT新增加了两个类：Desktop和SystemTray(没人用)</li>
+<li>使用JAXB2来实现对象与XML之间的映射(不好用)</li>
+<li>StAX。利用拉模式解析(pull-parsing)XML文档。（不好用）</li>
+<li>Compiler API。结合反射功能就可以实现动态的产生Java代码并编译执行这些代码，有点动态语言的特征</li>
+<li>轻量级Http Server API</li>
+<li>插入式注解处理API</li>
+<li>用Console开发控制台程序</li>
+<li>对脚本语言的支持</li>
+<li>Common Annotations</li>
+</ul>
+<h2 id="jdk15_1">JDK1.5</h2>
+<ul>
+<li>泛型 丰富了对象的类型</li>
+<li>Foreach 增强for循环，用于抛弃for循环，只能变量Iteratable接口的实现类</li>
+<li>自动拆箱装箱</li>
+<li>枚举类型</li>
+<li>Switch 使用枚举</li>
+<li>静态导入：import static java.lang.System.out。</li>
+<li>线程池技术</li>
+</ul>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/1.Java%E5%9F%BA%E7%A1%80/3.JDK%E7%89%B9%E6%80%A7.html">https://lucksnow1989.github.io/article/1.Java基础/3.JDK特性.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_2">资源文件</h2>
+<h3 id="_3">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/3.JDK特性_8036.png" /></li>
+</ul>
+<h3 id="_4">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_5">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/7.数据库/">返回分类</a></li>
+</ul>
+<h2 id="_6">标签</h2>
+<p><code>7.数据库</code> <code>3.JDK特性</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

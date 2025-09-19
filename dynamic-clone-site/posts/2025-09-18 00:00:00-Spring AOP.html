@@ -1,0 +1,899 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring AOP - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">Spring AOP</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-18 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 7.数据库
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="spring-aop">Spring AOP</h1>
+<h1 id="spring-aop_1">Spring AOP</h1>
+<p>Aop原理与动态代理： <a href="https://mp.weixin.qq.com/s/PX7A3pUqQHhxkO3zJBWSJg">https://mp.weixin.qq.com/s/PX7A3pUqQHhxkO3zJBWSJg</a></p>
+<h2 id="1">1.介绍</h2>
+<p>AOP是一种设计思想，称为面向切面编程，利用横切技术剖析对象内部，将业务之间共同调用的逻辑提取并封装为一个可复用的模块，这个模块被命名为切面（Aspect）， 该模块减少系统中的重复代码，降低模块间的耦合度，可用于日志、权限认证、事务管理等。 SpringAOP思想的实现一般都是基于代理模式 ，在Java中采用JDK动态代理模式，但是JDK动态代理模式只能代理接口而不能代理类。 因此SpringAOP会在CGLIB、JDK动态代理之间进行切换。</p>
+<h3 id="11">1.1.专业术语</h3>
+<ol>
+<li>切面(Aspect)，一个关注点的模块化，这个关注点可能会横切多个对象。也就是我们的aop的类</li>
+<li>连接点(JoinPoint)，当切面 对某个切入点实行切入时，这个切入点就叫做连接点。也就是controller中的方法</li>
+<li>通知(Advice)，指的是切面对于某个连接点产生的动作，其中一个切片可以包含多个通知。也就是方法前后进行aop增强</li>
+<li>前置通知(Before)：在某个连接点之前执行的通知，但这个通知不能阻断连接点之前的代码的执行</li>
+<li>后置通知(After Finally)：某个连接点退出时执行的通知，不管是正常返回还是异常退出</li>
+<li>环绕通知(Around)：包围一个连接点的通知，类似Web Servlet规范中Filter的doFilter()方法，在方法调用前后完成自定义的行为</li>
+<li>返回后通知(After Returning)：在某个连接点正常完成后执行的通知，不包括抛出异常的通知</li>
+<li>异常通知(After Throwing)：在方法异常导致退出时执行的通知</li>
+<li>切入点(Pointcut)，规定切面可以切目标的哪些位置，这些位置就是切入点。就是匹配规则，判断是否进行切入</li>
+<li>目标对象(Target Object)，要访问的对象</li>
+<li>代理对象(Proxy)，目标和切面织在一起形成的新对象。对于客户对象来说，目标对象和代理对象是一样的</li>
+<li>织入(Weaving)，动词 指的就是把目标和切面织在一起的动作</li>
+</ol>
+<p>切面(Aspect) <img alt="" src="assets/images/Spring AOP_2981.png" /></p>
+<p>织入(Weaving) <img alt="" src="assets/images/Spring AOP_2589.png" /></p>
+<h3 id="12">1.2.使用场景</h3>
+<ol>
+<li>日志处理</li>
+<li>用户登录</li>
+<li>权限（Authentication ）</li>
+<li>性能优化（Performance optimization）比如缓存：CacheInterceptor</li>
+<li>事务（Transactions ）比如：TransactionInterceptor</li>
+<li>记录跟踪　优化　监控等（logging, tracing, profiling and monitoring）</li>
+<li>调试（Debugging）：比如： DebugInterceptor</li>
+<li>懒加载（Lazy loading）</li>
+<li>错误处理（Error handling）</li>
+<li>资源池（Resource pooling）</li>
+<li>异步（async），比如：AsyncExecutionInterceptor</li>
+</ol>
+<p>aspectJ 相关的代理类： AspectJMethodBeforeAdvice、AspectJAroundAdvice、AspectJAfterAdvice、AspectJAfterReturningAdvice、AspectJAfterThrowingAdvice等</p>
+<h3 id="13">1.3.动态代理常见方案</h3>
+<p><a href="https://gitee.com/luckSnow/knowledge/tree/master/learn_code/src/main/java/com/zx/_05_%E4%BB%A3%E7%90%86">代码案例</a></p>
+<p>常见的方案有 jdk proxy, cglib, AspectJ。spring中我们使用 jdk proxy 和 cglib。</p>
+<p>jdk proxy：jdk通过实现目标的接口，完成动态代理。生成的新class会加载到jvm中，特点是类名是：class com.sun.proxy.$Proxy0 cglib：动态继承目标类，创建子类的方式，完成动态代理。生成的新class会加载到jvm中，特点是类名是：com.zx.RealSubjectImpl(EnhancerByCGLIB)36e2bca2 AspectJ：通过字节码增强的方式，在编译的时候，将增强的代码编译到目标类中，完成动态代理。不会生成新的class。</p>
+<h2 id="2">2. 实现原理</h2>
+<p>在Spring IOC流程中，实例化对象后的初始化对象环节，通过调用BeanPostProcessor#后置处理器，判断该对象需要代理的功能，并将这些功能以 MethdInterceptor 的责任链的方式保存到这个代理对象中。 <img alt="" src="assets/images/Spring AOP_6212.png" /></p>
+<p>整体的步骤分为三步</p>
+<ol>
+<li>配置aop</li>
+<li>创建并注入代理对象</li>
+<li>使用代理对象</li>
+</ol>
+<h3 id="21-aop">2.1 配置aop</h3>
+<p>在spring boot项目中采用下面2种方式</p>
+<ul>
+<li>方式1：使用 <a href="https://github.com/EnableAspectJAutoProxy">@EnableAspectJAutoProxy</a>(proxyTargetClass = true)</li>
+<li>方式2：配置 spring.aop.proxy-target-class=true</li>
+</ul>
+<h4 id="211">2.1.1. 我们的配置</h4>
+<p>会被 spring 解析为下面的注解。</p>
+<pre class="codehilite"><code>@Target(ElementType.TYPE)
+@Retention(RetentionPolicy.RUNTIME)
+@Documented
+@Import(AspectJAutoProxyRegistrar.class)
+public @interface EnableAspectJAutoProxy {
+
+    // 设置为true，表示代理对象的生成都是通过CGLIB方式
+    boolean proxyTargetClass() default false;
+
+    // 为了解决一些由于代理引发的切面失效问题，Spring AOP在Spring 4.3.1中引入了AopContext类来将处理类的引用存储在ThreadLocal中，通过AopContext可以快速获取当前类的代理类
+    //默认为关闭，如果声明为true，即可使用AopContext获取代理类
+    boolean exposeProxy() default false;
+}
+</code></pre>
+
+<h4 id="212-import-aspectjautoproxyregistrar">2.1.2. Import 注解导入 AspectJAutoProxyRegistrar</h4>
+<p>AspectJAutoProxyRegistrar 是 ImportBeanDefinitionRegistrar 的实现类，用于动态向IOC容器注册BeanDefinition。 <br />
+ 作用：1. 注册后置处理器： AnnotationAwareAspectJAutoProxyCreator；2.配置aop的全局变量</p>
+<pre class="codehilite"><code>class AspectJAutoProxyRegistrar implements ImportBeanDefinitionRegistrar {
+
+    @Override
+    public void registerBeanDefinitions(AnnotationMetadata importingClassMetadata, BeanDefinitionRegistry registry) {
+        // 向ioc容器中注册一个 AnnotationAwareAspectJAutoProxyCreator 后置处理器，它是用来生成代理对象的
+        AopConfigUtils.registerAspectJAnnotationAutoProxyCreatorIfNecessary(registry);
+        // 处理注解的两个属性
+        AnnotationAttributes enableAspectJAutoProxy = AnnotationConfigUtils.attributesFor(importingClassMetadata, EnableAspectJAutoProxy.class);
+        if (enableAspectJAutoProxy != null) {
+            // 如果proxyTargetClass设置为true，则强制指定AutoProxyCreator使用CGLIB进行代理
+            if (enableAspectJAutoProxy.getBoolean(&quot;proxyTargetClass&quot;)) {
+                AopConfigUtils.forceAutoProxyCreatorToUseClassProxying(registry);
+            }
+            // 如果exposeProxy设置为true，则开启exposeProxy特性
+            if (enableAspectJAutoProxy.getBoolean(&quot;exposeProxy&quot;)) {
+                AopConfigUtils.forceAutoProxyCreatorToExposeProxy(registry);
+            }
+        }
+    }
+}
+</code></pre>
+
+<h4 id="213-annotationawareaspectjautoproxycreator-beanpostprocessor">2.1.3. AnnotationAwareAspectJAutoProxyCreator 是 BeanPostProcessor 的实现类</h4>
+<p><img alt="" src="assets/images/Spring AOP_225.png" /></p>
+<p>后置处理方法。AbstractAutoProxyCreator#postProcessAfterInitialization</p>
+<pre class="codehilite"><code>// 1.后置处理方法
+public Object postProcessAfterInitialization(@Nullable Object bean, String beanName) {
+    if (bean != null) {
+        // 从BeanFactory中找到bean的key
+        Object cacheKey = getCacheKey(bean.getClass(), beanName);
+        // earlyProxyReferences 保存创建中的代理对象，如果bean跟缓存的对象不一致或者不存在，就开始生成代理对象
+        if (this.earlyProxyReferences.remove(cacheKey) != bean) {
+            // 生成代理对象
+            return wrapIfNecessary(bean, beanName, cacheKey);
+        }
+    }
+    return bean;
+}
+// 2.判断是否需要生成代理对象
+protected Object wrapIfNecessary(Object bean, String beanName, Object cacheKey) {
+    // 判断是否需要生成代理对象
+    if (StringUtils.hasLength(beanName) &amp;&amp; this.targetSourcedBeans.contains(beanName)) {
+        return bean;
+    }
+    if (Boolean.FALSE.equals(this.advisedBeans.get(cacheKey))) {
+        return bean;
+    }
+    if (isInfrastructureClass(bean.getClass()) || shouldSkip(bean.getClass(), beanName)) {
+        this.advisedBeans.put(cacheKey, Boolean.FALSE);
+        return bean;
+    }
+    // 判断是否需要生成代理对象
+    Object[] specificInterceptors = getAdvicesAndAdvisorsForBean(bean.getClass(), beanName, null);
+    if (specificInterceptors != DO_NOT_PROXY) {// DO_NOT_PROXY = null
+        this.advisedBeans.put(cacheKey, Boolean.TRUE);
+        // 生成代理
+        Object proxy = createProxy(bean.getClass(), beanName, specificInterceptors, new SingletonTargetSource(bean));
+        this.proxyTypes.put(cacheKey, proxy.getClass());
+        return proxy;
+    }
+    this.advisedBeans.put(cacheKey, Boolean.FALSE);
+    return bean;
+}
+// 3. 为当前bean实例生成代理对象
+protected Object createProxy(Class&lt;?&gt; beanClass, String beanName, Object[] specificInterceptors, TargetSource targetSource) {
+    if (this.beanFactory instanceof ConfigurableListableBeanFactory) {
+        AutoProxyUtils.exposeTargetClass((ConfigurableListableBeanFactory) this.beanFactory, beanName, beanClass);
+    }
+    // 创建代理工厂
+    ProxyFactory proxyFactory = new ProxyFactory();
+    proxyFactory.copyFrom(this);
+
+    if (proxyFactory.isProxyTargetClass()) {
+        if (Proxy.isProxyClass(beanClass)) {
+            for (Class&lt;?&gt; ifc : beanClass.getInterfaces()) {
+                proxyFactory.addInterface(ifc);
+            }
+        }
+    } else {
+        if (shouldProxyTargetClass(beanClass, beanName)) {
+            proxyFactory.setProxyTargetClass(true);
+        } else {
+            evaluateProxyInterfaces(beanClass, proxyFactory);
+        }
+    }
+    // 所有aop的切面
+    Advisor[] advisors = buildAdvisors(beanName, specificInterceptors);
+    // 设置代理工厂
+    // 1. 设置切面    
+    proxyFactory.addAdvisors(advisors);         
+    // 2. 设置目标对象
+    proxyFactory.setTargetSource(targetSource);
+    customizeProxyFactory(proxyFactory);
+
+    proxyFactory.setFrozen(this.freezeProxy);
+    if (advisorsPreFiltered()) {
+        proxyFactory.setPreFiltered(true);
+    }
+    // 3.生成代码对象
+    return proxyFactory.getProxy(getProxyClassLoader());
+}
+</code></pre>
+
+<h3 id="22">2.2 创建并注入代理对象</h3>
+<h4 id="221">2.2.1. 创建对象流程</h4>
+<p>AbstractAutowireCapableBeanFactory#doCreateBean。以下是简化的代码。</p>
+<pre class="codehilite"><code>protected Object doCreateBean(String beanName, RootBeanDefinition mbd, @Nullable Object[] args) throws BeanCreationException {
+    // 1. 实例化对象
+    // 反射生成对象 beanName -&gt; BeanWrapper
+    BeanWrapper instanceWrapper = createBeanInstance(beanName, mbd, args);
+    // 获得原始对象  BeanWrapper -&gt;  bean
+    Object bean = instanceWrapper.getWrappedInstance();
+
+    // 2.处理特殊的BeanPostProcessor，比如AutowiredAnnotationBeanPostProcessor，解析@Autowired的属性
+    applyMergedBeanDefinitionPostProcessors(mbd, beanType, beanName);
+
+    // 3.将创建中的对象，先保存到三级缓存中。判断条件： 单例 &amp;&amp; 允许循环引用 &amp;&amp; 对象正在创建中
+    // 作用1：将单例对象缓存起来，目的是为了解决循环引用的问题（在允许循环引用的前提下，已经正在创建中的单例）
+    // 作用2: 调用 getEarlyBeanReference 方法，对需要进行aop的对象生成 代理对象，不需要的还是原始对象。并将其封装为ObjectFactory对象。
+    boolean earlySingletonExposure = (mbd.isSingleton() &amp;&amp; this.allowCircularReferences &amp;&amp; isSingletonCurrentlyInCreation(beanName));
+    if(earlySingletonExposure){
+        addSingletonFactory(beanName, () -&gt; getEarlyBeanReference(beanName, mbd, bean));
+    }
+    // exposedObject 表示对外暴露的对象
+    Object exposedObject = bean;
+    // 4.自动装配Bean实例的属性
+    populateBean(beanName, mbd, instanceWrapper);
+
+    // 5.初始化对象，即调用init()，并且根据需要生成AOP的代理对象（如果在上面第3步的时候已经生成过AOP代理，此步不再生成）
+    exposedObject = initializeBean(beanName, exposedObject, mbd);
+
+    // 如果对象保存在三级缓存的话，在完成对象创建后，对依赖的对象进行处理
+    if (earlySingletonExposure) {
+        // 获得当前对象，getSingleton 将三级缓存转移到二级缓存中
+        Object earlySingletonReference = getSingleton(beanName, false);
+        if (earlySingletonReference != null) {
+            if (exposedObject == bean) {
+                exposedObject = earlySingletonReference;
+            } else if (!this.allowRawInjectionDespiteWrapping &amp;&amp; hasDependentBean(beanName)) {
+                // 如果bean创建的时候，有依赖的对象，这里需要判断所有依赖的对象是否也存在创建了
+                String[] dependentBeans = getDependentBeans(beanName);
+                Set&lt;String&gt; actualDependentBeans = new LinkedHashSet&lt;&gt;(dependentBeans.length);
+                for (String dependentBean : dependentBeans) {
+                    if (!removeSingletonIfCreatedForTypeCheckOnly(dependentBean)) {
+                        actualDependentBeans.add(dependentBean);
+                    }
+                }
+                // 有依赖没有创建就抛出异常
+                if (!actualDependentBeans.isEmpty()){
+                    throw new BeanCurrentlyInCreationException(beanName);
+                }
+            }
+        }
+    }
+    return exposedObject;
+}
+
+/**
+ * 将刚刚创建的对象放入缓存
+ * 这里并不是直接将Bean放入缓存，而是包装成了ObjectFactory对象再放入
+ */
+protected void addSingletonFactory(String beanName, ObjectFactory&lt;?&gt; singletonFactory) {
+    synchronized (this.singletonObjects) {
+        if (!this.singletonObjects.containsKey(beanName)) {
+            this.singletonFactories.put(beanName, singletonFactory);// 加入三级缓存
+            this.earlySingletonObjects.remove(beanName);            // 保护性的从二级缓存删除
+            this.registeredSingletons.add(beanName);
+        }
+    }
+}
+// 初始化bean
+protected Object initializeBean(final String beanName, final Object bean, RootBeanDefinition mbd) {
+   // 依次调用 BeanNameAware  BeanClassLoaderAware  BeanFactoryAware 的增强方法
+   if (bean instanceof Aware) {
+      if (bean instanceof BeanNameAware) {
+       ((BeanNameAware) bean).setBeanName(beanName);
+      }
+      if (bean instanceof BeanClassLoaderAware) {
+        ((BeanClassLoaderAware) bean).setBeanClassLoader(getBeanClassLoader());
+      }
+      if (bean instanceof BeanFactoryAware) {
+        ((BeanFactoryAware) bean).setBeanFactory(AbstractAutowireCapableBeanFactory.this);
+      }
+   }
+   // 调用BeanPostProcessor 的前置初始化方法
+   Object wrappedBean = bean;
+   if (mbd == null || !mbd.isSynthetic()) {
+      wrappedBean = applyBeanPostProcessorsBeforeInitialization(wrappedBean, beanName);
+   }
+   // 调用初始化方法
+   // 调用 InitializingBean#afterPropertiesSet方法
+   // 调用 xml配置的 init 方法  
+   invokeInitMethods(beanName, wrappedBean, mbd);
+
+   // 调用BeanPostProcessor 的后置初始化方法
+   if (mbd == null || !mbd.isSynthetic()) {
+      wrappedBean = applyBeanPostProcessorsAfterInitialization(wrappedBean, beanName);
+   }
+   return wrappedBean;
+}
+
+// 生成早期代理对象
+protected Object getEarlyBeanReference(String beanName, RootBeanDefinition mbd, Object bean) {
+   Object exposedObject = bean;
+   if (bean != null &amp;&amp; !mbd.isSynthetic() &amp;&amp; hasInstantiationAwareBeanPostProcessors()) {
+      for (BeanPostProcessor bp : getBeanPostProcessors()) {
+         // 找到后置处理器中的 SmartInstantiationAwareBeanPostProcessor （也就是 AnnotationAwareAspectJAutoProxyCreator ）
+         if (bp instanceof SmartInstantiationAwareBeanPostProcessor) {
+            SmartInstantiationAwareBeanPostProcessor ibp = (SmartInstantiationAwareBeanPostProcessor) bp;
+            // 其实调用的是AbstractAutoProxyCreator#getEarlyBeanReference方法去创建代理对象
+            exposedObject = ibp.getEarlyBeanReference(exposedObject, beanName);
+            if (exposedObject == null) {
+                return null;
+            }
+         }
+      }
+   }
+   // 代理对象或者原始对象
+   return exposedObject;
+}
+</code></pre>
+
+<h4 id="222">2.2.2. 创建代理对象的位置</h4>
+<p>我们可以看到在初始化流程中有两次可以创建代理对象。 代码都在上面了<br />
+ 第一次是：将创建中的对象，先保存到三级缓存中，提前暴露出来。 AbstractAutowireCapableBeanFactory#getEarlyBeanReference 第二次是：initializeBean，调用 AbstractAutoProxyCreator#postProcessAfterInitialization</p>
+<h4 id="223">2.2.3. 创建代理对象</h4>
+<p>上面说的两次创建代理对象，都是通过 ProxyFactory 创建的。</p>
+<pre class="codehilite"><code>public Object getProxy(@Nullable ClassLoader classLoader) {
+    //1.createAopProxy()判断生成代理的方式: cglib或jdk
+    //2.getProxy()生成代理对象
+    return createAopProxy().getProxy(classLoader);
+}
+
+/**
+ * 获取动态代理生成器
+ */
+protected final synchronized AopProxy createAopProxy() {
+    if (!this.active) {
+        activate();
+    }
+    return getAopProxyFactory().createAopProxy(this);
+}
+
+public AopProxy createAopProxy(AdvisedSupport config) throws AopConfigException {
+    // 如果没有用户接口的话，那就使用CGLIB生成动态代理
+    if (config.isOptimize() || config.isProxyTargetClass() || hasNoUserSuppliedProxyInterfaces(config)) {
+        Class&lt;?&gt; targetClass = config.getTargetClass();
+        if (targetClass == null) {
+            throw new AopConfigException(&quot;TargetSource cannot determine target class: Either an interface or a target is required for proxy creation.&quot;);
+        }
+        if (targetClass.isInterface() || Proxy.isProxyClass(targetClass)) {
+            return new JdkDynamicAopProxy(config);
+        }
+        return new ObjenesisCglibAopProxy(config);
+    } else {
+        // 有接口就通过JDK的动态代理
+        return new JdkDynamicAopProxy(config);
+    }
+}
+</code></pre>
+
+<h4 id="224">2.2.4. 动态代理类</h4>
+<ol>
+<li>JdkDynamicAopProxy，只有JdkDynamicAopProxy一个实现类</li>
+</ol>
+<p><code>public Object getProxy(@Nullable ClassLoader classLoader) {
+   Class&lt;?&gt;[] proxiedInterfaces = AopProxyUtils.completeProxiedInterfaces(this.advised, true);
+   findDefinedEqualsAndHashCodeMethods(proxiedInterfaces);
+   // JDK的动态代理
+   return Proxy.newProxyInstance(classLoader, proxiedInterfaces, this);
+   }</code>
+2. CglibAopProxy 就是cglib的动态代理类，内置了多个拦截器，用于代理不同类型的方法，比如 Static方法、Equals方法、hash方法等</p>
+<p>```
+   public Object getProxy(@Nullable ClassLoader classLoader) {
+    if (logger.isTraceEnabled()) {
+        logger.trace("Creating CGLIB proxy: " + this.advised.getTargetSource());
+    }
+    try {
+        Class&lt;?&gt; rootClass = this.advised.getTargetClass();
+        Assert.state(rootClass != null, "Target class must be available for creating a CGLIB proxy");
+        Class&lt;?&gt; proxySuperClass = rootClass;
+        if (rootClass.getName().contains(ClassUtils.CGLIB_CLASS_SEPARATOR)) {
+            proxySuperClass = rootClass.getSuperclass();
+            Class&lt;?&gt;[] additionalInterfaces = rootClass.getInterfaces();
+            for (Class&lt;?&gt; additionalInterface : additionalInterfaces) {
+                this.advised.addInterface(additionalInterface);
+            }
+        }
+        validateClassIfNecessary(proxySuperClass, classLoader);</p>
+<pre class="codehilite"><code>    // 配置CGLIB增强器
+    Enhancer enhancer = createEnhancer();
+    if (classLoader != null) {
+        enhancer.setClassLoader(classLoader);
+        if (classLoader instanceof SmartClassLoader &amp;&amp; ((SmartClassLoader) classLoader).isClassReloadable(proxySuperClass)) {
+            enhancer.setUseCache(false);
+        }
+    }
+    enhancer.setSuperclass(proxySuperClass);
+    enhancer.setInterfaces(AopProxyUtils.completeProxiedInterfaces(this.advised));
+    enhancer.setNamingPolicy(SpringNamingPolicy.INSTANCE);
+    enhancer.setStrategy(new ClassLoaderAwareGeneratorStrategy(classLoader));
+
+    Callback[] callbacks = getCallbacks(rootClass);
+    Class&lt;?&gt;[] types = new Class&lt;?&gt;[callbacks.length];
+    for (int x = 0; x &lt; types.length; x++) {
+        types[x] = callbacks[x].getClass();
+    }
+    enhancer.setCallbackFilter(new ProxyCallbackFilter(this.advised.getConfigurationOnlyCopy(), this.fixedInterceptorMap, this.fixedInterceptorOffset));
+    enhancer.setCallbackTypes(types);
+    // 生成动态代理类和代理类的实例
+    return createProxyClassAndInstance(enhancer, callbacks);
+} catch (CodeGenerationException | IllegalArgumentException ex) {
+    throw new AopConfigException(&quot;Could not generate CGLIB subclass of &quot; + this.advised.getTargetClass() + &quot;: Common causes of this problem include using a final class or a non-visible class&quot;, ex);
+} catch (Throwable ex) {
+    throw new AopConfigException(&quot;Unexpected AOP exception&quot;, ex);
+}
+</code></pre>
+
+<p>}
+   ```</p>
+<p>### 2.3 使用代理对象</p>
+<p>JdkDynamicAopProxy 和 CglibAopProxy 生成的代理，都是调用 invoke 方法</p>
+<p>我们已经把需要代理对象的功能，组合成一个合集（List），以 责任链模式 依次调用</p>
+<p>调用链如下： <img alt="" src="assets/images/Spring AOP_3960.png" /></p>
+<h3 id="24-aop">2.4 自定义aop</h3>
+<p>自己实现日志记录。虽然我们使用的注解是 Aspect，但是他的实现还是spring aop，并不是AspectJ，主要还是为了方便</p>
+<ol>
+<li>定义注解</li>
+</ol>
+<p><code>@Target(ElementType.METHOD)
+   @Retention(RetentionPolicy.RUNTIME)
+   @Documented
+   public @interface LoggerManage {
+    public String description();
+   }</code>
+2. 使用 <a href="https://github.com/Aspect">@Aspect</a> 注解定义我们的切面</p>
+<p>```
+   @Aspect
+   @Component
+   @Slf4j
+   public class LoggerAdvice {</p>
+<pre class="codehilite"><code>@Before(&quot;within(com.zx.web.aop..*) &amp;&amp; @annotation(loggerManage)&quot;)
+public void addBeforeLogger(JoinPoint joinPoint, LoggerManage loggerManage) {
+    log.info(&quot;执行 &quot; + loggerManage.description() + &quot; 开始&quot;);
+    log.info(joinPoint.getSignature().toString());
+    log.info(parseParames(joinPoint.getArgs()));
+}
+
+@AfterReturning(&quot;within(com.zx.web.aop..*) &amp;&amp; @annotation(loggerManage)&quot;)
+public void addAfterReturningLogger(JoinPoint joinPoint, LoggerManage loggerManage) {
+    log.info(&quot;执行 &quot; + loggerManage.description() + &quot; 结束&quot;);
+}
+
+@AfterThrowing(pointcut = &quot;within(com.zx.web.aop..*) &amp;&amp; @annotation(loggerManage)&quot;, throwing = &quot;ex&quot;)
+public void addAfterThrowingLogger(JoinPoint joinPoint, LoggerManage loggerManage, Exception ex) {
+    log.error(&quot;执行 &quot; + loggerManage.description() + &quot; 异常&quot;, ex);
+}
+
+private String parseParames(Object[] parames) {
+    if (null == parames || parames.length &lt;= 0) {
+        return &quot;&quot;;
+    }
+    StringBuffer param = new StringBuffer(&quot;传入参数[{}] &quot;);
+    for (Object obj : parames) {
+        param.append(obj.toString()).append(&quot;  &quot;);
+    }
+    return param.toString();
+}
+</code></pre>
+
+<p>}
+   ```
+3. 使用我们的注解</p>
+<p>```
+   @RestController
+   @RequestMapping("aop")
+   public class AopController {</p>
+<p>@LoggerManage(description = "根据名字查询用户1")
+   @RequestMapping("/d1")// http://127.0.0.1:8080/myApp/aop/d1?name=张三
+   public Response d1(UserQueryForm form) {
+      String name = form.getName();
+      return new Response(new User(1L, name, 18));
+   }
+   }
+   ```</p>
+<h2 id="3">3.常见面试题</h2>
+<p>问题：何时使用JDK动态代理，何时使用CGLIB动态代理？</p>
+<p>首先，只有bean用到aop的时候，才会使用到动态代理。所以对于普通的bean，spring只会帮我们实例化成原始的对象。</p>
+<p>需要进行动态代理的时候：</p>
+<ol>
+<li>目标对象实现了接口的话，默认使用JDK的动态代理</li>
+<li>目标对象实现了接口的话，通过配置代理类型，强制使用 CGLib</li>
+<li>目标对象没有实现接口，只能使用CGLib</li>
+<li>在spring boot中，默认使用CGLib。<a href="https://segmentfault.com/a/1190000041034026">https://segmentfault.com/a/1190000041034026</a></li>
+</ol>
+<p>默认使用CGLib的原因是： 使用jdk动态代理，无法使用实现类注入属性。 因为JdkProxy实例化的是接口，所以通过类型找不到对象。CGLib 实例化的子类，通过类型可以找到对象。</p>
+<pre class="codehilite"><code>// 接口
+public interface IFun{
+
+} 
+// 实现类
+@Service
+public class FunImpl implements IFun {
+
+}
+// 注入实现类， spring 项目中会因为找不到fun报错了。而spring boot项目中可以找到
+@Service
+public class Demo {
+    @Autowrite
+    private FunImpl fun;
+}
+</code></pre>
+
+<p>问题：多重代理如何实现？</p>
+<p>很多时候，我们对同一个方法可能需要多重代理。比如，事务、缓存、监控、日志等。 <br />
+ jdk proxy 是可以对代理对象进行二次代理，但是这样将导致我们的代理对象变得非常复杂，并且会创建出更多的class文件。 <br />
+ cglib 的设计是只能被代理一次。这和我们的需求不一致。</p>
+<p>所以 spring 是怎么实现的呢？ 责任链模式 <br />
+ spring 将我们的目标对象 封装为 MethodInvocation 对象(cglib是CglibMethodInvocation, jdk是ReflectiveMethodInvocation)</p>
+<pre class="codehilite"><code>public class ReflectiveMethodInvocation implements ProxyMethodInvocation, Cloneable {
+   // 代理对象 
+   protected final Object proxy;
+   // 目标原始对象
+   protected final Object target;
+   // 需要调用的方法
+   protected final Method method;
+   // 目标类型
+   private final Class&lt;?&gt; targetClass;
+   // 需要执行的功能责任链，比如事务的 TransactionInterceptor、CacheInterceptor....
+   protected final List&lt;?&gt; interceptorsAndDynamicMethodMatchers;
+   // 责任链执行的位置，从0开始依次执行
+   private int currentInterceptorIndex = -1;
+
+   public Object proceed() throws Throwable {
+      // 1. 依次执行责任链中的功能，当没有 interceptor 都执行完之后，我们就通过反射调用目标对象
+      if (this.currentInterceptorIndex == this.interceptorsAndDynamicMethodMatchers.size() - 1) {
+         return invokeJoinpoint();
+      }
+      // 2. 找到需要执行的 interceptor
+      Object interceptorOrInterceptionAdvice = this.interceptorsAndDynamicMethodMatchers.get(++this.currentInterceptorIndex);
+
+      // 3. 调用 interceptor
+      if (interceptorOrInterceptionAdvice instanceof InterceptorAndDynamicMethodMatcher) {
+         InterceptorAndDynamicMethodMatcher dm = (InterceptorAndDynamicMethodMatcher) interceptorOrInterceptionAdvice;
+         Class&lt;?&gt; targetClass = (this.targetClass != null ? this.targetClass : this.method.getDeclaringClass());
+         if (dm.methodMatcher.matches(this.method, targetClass, this.arguments)) {
+            return dm.interceptor.invoke(this);
+         } else {
+            return proceed();
+         }
+      } else {
+         // 正常的时候，都调用这个，MethodInterceptor 对象在执行自己的功能后，
+         // 都会调用 invocation.proceed(),继续执行责任链的 interceptor
+         return ((MethodInterceptor) interceptorOrInterceptionAdvice).invoke(this);
+      }
+   }
+   //通过反射调用目标对象
+   protected Object invokeJoinpoint() throws Throwable {
+      return AopUtils.invokeJoinpointUsingReflection(this.target, this.method, this.arguments);
+   }
+}
+</code></pre>
+
+<p>责任链中的 interceptor 执行案例</p>
+<pre class="codehilite"><code>// 1. 异步调用
+public class AsyncExecutionInterceptor extends AsyncExecutionAspectSupport implements MethodInterceptor, Ordered {
+
+   public Object invoke(final MethodInvocation invocation) throws Throwable {
+      Class&lt;?&gt; targetClass = (invocation.getThis() != null ? AopUtils.getTargetClass(invocation.getThis()) : null);
+      Method specificMethod = ClassUtils.getMostSpecificMethod(invocation.getMethod(), targetClass);
+      final Method userDeclaredMethod = BridgeMethodResolver.findBridgedMethod(specificMethod);
+
+      AsyncTaskExecutor executor = determineAsyncExecutor(userDeclaredMethod);
+      if (executor == null) {
+         throw new IllegalStateException(&quot;No executor specified and no default executor set on AsyncExecutionInterceptor either&quot;);
+      }
+      // 创建一个回调函数，里面调用 invocation.proceed()，并把任务提交到线程池  
+      Callable&lt;Object&gt; task = () -&gt; {
+         try {
+            Object result = invocation.proceed();
+            if (result instanceof Future) {
+               return ((Future&lt;?&gt;) result).get();
+            }
+         } catch (ExecutionException ex) {
+            handleError(ex.getCause(), userDeclaredMethod, invocation.getArguments());
+         } catch (Throwable ex) {
+            handleError(ex, userDeclaredMethod, invocation.getArguments());
+         }
+         return null;
+      };
+
+      return doSubmit(task, executor, invocation.getMethod().getReturnType());
+   }
+}
+// 2.事务
+public class TransactionInterceptor extends TransactionAspectSupport implements MethodInterceptor, Serializable {
+   public Object invoke(MethodInvocation invocation) throws Throwable {
+      Class&lt;?&gt; targetClass = (invocation.getThis() != null ? AopUtils.getTargetClass(invocation.getThis()) : null);
+      // 开启事务后，调用 invocation.proceed()
+      return invokeWithinTransaction(invocation.getMethod(), targetClass, invocation::proceed);
+   }
+}
+</code></pre>
+
+<p>问题：动态代理方案的性能对比</p>
+<p>实际中，高版本的JDK 动态代理的性能是高于CGLib</p>
+<blockquote>
+<p>在aop方面，关于性能，我们其实可以得出一个排序</p>
+</blockquote>
+<p>AspectJ &gt; JDK &gt; CGLib <br />
+ AspectJ的缺点是编译时直接改写class文件，没有扩展性 <br />
+ CGLib 是扩展性最好的</p>
+<p>问题：aop 实现原理</p>
+<p>使用jdk或者cglib的动态代理实现的</p>
+<ol>
+<li>在spring IOC启动过程中，有两个地方会创建代理对象。1.创建过程中在保存到三级缓存的时候，提前创建暴露代理对象。2，init阶段，通过 beanPostProcesser#后置处理方法，创建代理对象。</li>
+<li>通过 ProxyFactory 创建代理对象，根据配置以及目标类型 判断使用 jdk还是cglib 进行动态代理。</li>
+</ol>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/9.%E5%BC%80%E6%BA%90/spring/4.Spring%20AOP.html">https://lucksnow1989.github.io/article/9.开源/spring/4.Spring AOP.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_1">资源文件</h2>
+<h3 id="_2">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/Spring AOP_2981.png" /></li>
+<li><img alt="图片" src="assets/images/Spring AOP_2589.png" /></li>
+<li><img alt="图片" src="assets/images/Spring AOP_6212.png" /></li>
+<li><img alt="图片" src="assets/images/Spring AOP_225.png" /></li>
+<li><img alt="图片" src="assets/images/Spring AOP_3960.png" /></li>
+</ul>
+<h3 id="_3">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_4">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/7.数据库/">返回分类</a></li>
+</ul>
+<h2 id="_5">标签</h2>
+<p><code>7.数据库</code> <code>Spring AOP</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

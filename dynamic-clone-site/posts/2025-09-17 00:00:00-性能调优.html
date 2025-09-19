@@ -1,0 +1,565 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>性能调优 - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">性能调优</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-17 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 5.云原生&云服务
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="_1">性能调优</h1>
+<h1 id="_2">性能调优</h1>
+<h2 id="1">1.线程类型</h2>
+<p>应用程序主要分为两种：</p>
+<ul>
+<li>IO密集型：特性为需要和第三方应用进行交互，比如操作文件、数据库、mq、其他的应用。在等待第三方回复之前，我们的应用程序为阻塞状态。</li>
+<li>CPU密集型：有应用程序单独完成整个程序，比如计算、缓存、策略等</li>
+</ul>
+<p>所以性能瓶颈也有所不同</p>
+<ul>
+<li>IO密集型：网络、第三方的性能可能是性能瓶颈【不是本文重点】</li>
+<li>CPU密集型：热代码的性能、GC调优、堆外内存使用等【本文重点】</li>
+</ul>
+<h2 id="2">2.性能指标</h2>
+<p>一、服务端指标</p>
+<ul>
+<li>TPS：每秒钟处理完的事务次数，一般 TPS 是对整个系统来讲的。一个应用系统 1s 能完成多少事务处理，一个事务在分布式处理中，可能会对应多个请求，对于衡量单个接口服务的处理能力，用 QPS 比较多。</li>
+<li>QPS：每秒钟处理完请求的次数；注意这里是处理完。具体是指发出请求到服务器处理完成功返回结果。可以理解在 Server 中有个 Counter，每处理一个请求加 1，1 秒后 Counter = QPS。</li>
+<li>RT：响应时间，处理一次请求所需要的平均处理时间</li>
+<li>并发量：系统能同时处理的请求数</li>
+<li>TP90：90%网络请求所需要的最低耗时<a href="https://blog.csdn.net/CynthiaJuJu/article/details/126605391">压力测试指标全解之TP指标</a></li>
+</ul>
+<p>二、服务器端常用指标。包括：1、CPU占用率，2、磁盘使用率， 3、剩余内存等</p>
+<p>测试工具：</p>
+<ol>
+<li>针对【CPU密集型】，可以使用JMH进行压测获得指标，</li>
+<li>提高并发数，比如提升单机的并行线程数，或者横向扩容机器数；</li>
+<li>降低平均响应时间 RT，包括应用线程（业务逻辑）执行时间，以及 JVM 本身的 GC 耗时。</li>
+<li>jmeter等应用服务压测工具</li>
+<li>sysbench等数据库、服务器压测工具</li>
+</ol>
+<p>性能发现工具：</p>
+<ol>
+<li>透视宝、听云等（商用）具备trace功能</li>
+<li>Skywalking抓取全链路栈响应信息</li>
+<li>arthas的 trace 功能</li>
+</ol>
+<p>性能改进案例： <a href="https://blog.csdn.net/javalingyu/article/details/125069066">性能指标有哪些</a></p>
+<h2 id="3">3.工具</h2>
+<h3 id="31">3.1.分析工具</h3>
+<ul>
+<li>Arthas：是一个开源的Java诊断工具，可以实时监控和诊断Java应用程序。它提供了丰富的命令和功能，用于分析应用程序的性能问题，包括启动过程中的资源消耗和加载时间。</li>
+<li>JVM Sandbox：是一种基于Java安全管理器的技术，用于隔离和限制Java应用程序的访问权限。它可以帮助减少启动时的资源消耗和加载时间，提高应用程序的启动速度。</li>
+<li>Async Profiler：是一个低开销的异步Java性能分析工具，用于收集和分析应用程序的性能数据。它可以帮助你找出启动过程中的性能瓶颈，以及其他影响启动速度的问题。</li>
+<li>启动加速-异步初始化方法：异步初始化方法是一种启动加速的技术，通过将一些初始化任务异步执行，可以减少启动时间并提高应用程序的响应性。这可以通过使用线程池、异步框架或异步注解等方式来实现。</li>
+<li>Spring Boot Startup Report：是一个用于生成Spring Boot应用程序启动报告的工具。它可以提供详细的启动过程信息，包括每个bean的加载时间、自动配置的耗时等，帮助你分析和优化启动过程。</li>
+<li>Jaeger UI：是一个用于可视化和分析分布式追踪数据的工具。通过使用Jaeger UI，你可以监控和分析应用程序的启动过程，识别潜在的性能问题和瓶颈。</li>
+<li>Spring Startup Analyzer：是一个用于采集Spring应用程序启动过程数据并生成交互式分析报告的工具。它的目标是帮助分析Spring应用程序的启动卡点，并支持Spring Bean的异步初始化， 以减少优化Spring应用程序的启动时间。该工具支持在Linux、Mac和Windows操作系统上运行，并参考了spring-boot-startup-report实现其用户界面。 使用Spring Startup Analyzer，可以收集应用程序的启动过程数据，并生成可视化的HTML报告，用于分析Spring应用程序的启动性能，并找出潜在的优化机会。</li>
+</ul>
+<h3 id="32">3.2.火焰图【寻找热代码】</h3>
+<p>火焰图说明：火焰图是基于 perf 结果产生的 SVG 图片，用来展示 CPU 的调用栈。</p>
+<ul>
+<li>y 轴表示调用栈，每一层都是一个函数。调用栈越深，火焰就越高，顶部就是正在执行的函数，下方都是它的父函数。</li>
+<li>x 轴表示抽样数，如果一个函数在 x 轴占据的宽度越宽，就表示它被抽到的次数多，即执行的时间长。注意，x 轴不代表时间，而是所有的调用栈合并后，按字母顺序排列的。</li>
+</ul>
+<p>火焰图就是看顶层的哪个函数占据的宽度最大。只要有"平顶"（plateaus），就表示该函数可能存在性能问题。 颜色没有特殊含义，因为火焰图表示的是 CPU 的繁忙程度，所以一般选择暖色调。</p>
+<p>工具推荐：</p>
+<ul>
+<li>阿里巴巴开源的 arthas 工具，我们获取到线上服务的 CPU 火焰图。【缺点是只能采样已经运行的jvm进程】</li>
+<li>idea自带的profiler查看运行程序消耗的资源</li>
+<li>JProfiler。本地分析工具</li>
+</ul>
+<p><img alt="" src="assets/images/性能调优_4886.png" /></p>
+<h3 id="33spring-startup-analyzer">3.3.Spring Startup Analyzer</h3>
+<p>使用</p>
+<pre class="codehilite"><code>1. 在下压缩包后解压接口使用： https://github.com/linyimin0812/spring-startup-analyzer/tags
+2. 添加JVM参数
+-javaagent:D:/java/spring-startup-analyzer/lib/spring-profiler-agent.jar 
+-Dproject.name=luck-flow
+-Dspring-startup-analyzer.admin.http.server.port=9999
+3. 启动后控制台打印：======= spring-startup-analyzer finished, click http://localhost:9999 to visit details. ======
+4. 访问：http://localhost:999
+</code></pre>
+
+<p>可视化界面包括</p>
+<ol>
+<li>Spring Bean初始化详情。以bean依赖树的形式展开，</li>
+<li>bean Name</li>
+<li>Duration with children (ms) ：Bean的引用加载时长</li>
+<li>Duration (ms) ：Bean本身的加载时长</li>
+<li>Detail：包含类加载器、加载该Bean的线程信息（异步加载的话会有多个不同的）</li>
+<li>SpringBean 加载耗时 timeline 可视化分析。参看每个bean的初始化耗时</li>
+<li>应用启动过程线程wall clock火焰图。内容不够精确，太粗了</li>
+<li>应用未加载的jar包。只能判断启动过程没有使用到的jar，非常不准确</li>
+</ol>
+<h2 id="4">4.代码中的性能优化</h2>
+<h3 id="41-stringsplit">4.1.尽量避免原生 String.split 方法</h3>
+<p>原生 split 方法是性能杀手，效率比较低，频繁调用时会耗费大量资源。</p>
+<p>性能低的原因：</p>
+<ul>
+<li>业务中未使用正则表达式，而原生 split 在处理分隔符为 2 个及以上字符时，默认按正则表达式方式处理；众所周知，正则表达式的效率是低下的。</li>
+<li>当分隔符为单个字符（且不为正则表达式字符）时，原生 String.split 进行了性能优化处理，但中间有些内部转换处理，在我们的实际业务场景中反而是多余的、消耗性能的。 其具体实现是：通过 String.indexOf 及 String.substring 方法来实现分割处理，将分割结果存入 ArrayList 中，最后将 ArrayList 转换为 string[] 输出。 而我们业务中，其实很多时候需要 list 型结果，多了 2 次 list 和 string[] 的互转。</li>
+</ul>
+<p>可以选择自己实现</p>
+<pre class="codehilite"><code>import java.util.ArrayList;
+import java.util.List;
+import org.apache.commons.lang3.StringUtils;
+
+/**
+ * 自定义split工具
+ * 1.放弃正则表达式的支持，仅支持按分隔符进行 split；
+ * 2.出参直接返回 list。分割处理实现，与原生实现中针对单字符的处理类似，使用 string.indexOf 及 string.substring 方法，分割结果放入 list 中，出参直接返回 list，减少数据转换处理；
+ * 3.提供 splitFirst 方法，业务场景只需要分隔符前第一段字符串时，进一步提升性能。
+ */
+public class SplitUtils {
+
+    /**
+     * 自定义分割函数，返回第一个
+     *
+     * @param str   待分割的字符串
+     * @param delim 分隔符
+     * @return 分割后的第一个字符串
+     */
+    public static String splitFirst(final String str, final String delim) {
+        if (null == str || StringUtils.isEmpty(delim)) {
+            return str;
+        }
+
+        int index = str.indexOf(delim);
+        if (index &lt; 0) {
+            return str;
+        }
+        if (index == 0) {
+            // 一开始就是分隔符，返回空串
+            return &quot;&quot;;
+        }
+
+        return str.substring(0, index);
+    }
+
+    /**
+     * 自定义分割函数，返回全部
+     *
+     * @param str   待分割的字符串
+     * @param delim 分隔符
+     * @return 分割后的返回结果
+     */
+    public static List&lt;String&gt; split(String str, final String delim) {
+        if (null == str) {
+            return new ArrayList&lt;&gt;(0);
+        }
+
+        if (StringUtils.isEmpty(delim)) {
+            List&lt;String&gt; result = new ArrayList&lt;&gt;(1);
+            result.add(str);
+
+            return result;
+        }
+
+        final List&lt;String&gt; stringList = new ArrayList&lt;&gt;();
+        while (true) {
+            int index = str.indexOf(delim);
+            if (index &lt; 0) {
+                stringList.add(str);
+                break;
+            }
+            stringList.add(str.substring(0, index));
+            str = str.substring(index + delim.length());
+        }
+        return stringList;
+    }
+}
+</code></pre>
+
+<h3 id="42">4.2.集合类初始化容量</h3>
+<p>HashMap、ArrayList等底层使用数组实现的集合类，在到达阈值时，都会有数组扩容的现象（创建新的数组，将旧数组的数据复制到新的数组中）。</p>
+<p>这样不仅浪费的一部分内存也降低了性能。所以最好的处理方法是提前初始化好容量。</p>
+<pre class="codehilite"><code>new HashMap(num/0.75d + 1);
+new ArrayList(num);
+</code></pre>
+
+<h3 id="43-map">4.3.加快 map 的查表效率</h3>
+<p>针对，长度较大的字符串的key。我们知道 string 的 equals 方法其实是遍历比对 char[] 中的字符，key 越长则比对效率越低。</p>
+<p>对于长度超过20，map entry 数据量大的map，性能明显。</p>
+<p>所以，将 key 的长度缩短，或者甚至换成数值型，可以明显的提高性能。</p>
+<h3 id="44gc">4.4.GC的影响</h3>
+<p>在小型系统上开发时，GC 的性能开销可以忽略，但扩展到大型系统（尤其是那些具有大量数据、许多线程和高事务率的应用程序）时，GC 的开销不可忽视，甚至可能成为重要的性能瓶颈。</p>
+<p><img alt="" src="assets/images/性能调优_7352.png" /></p>
+<p>上图 模拟了一个理想的系统，除了垃圾收集之外，它是完全可伸缩的。红线表示在单处理器系统上只花费 1% 时间进行垃圾收集的应用程序。</p>
+<p>这意味着在拥有 32 个处理器的系统上，吞吐量损失超过 20% 。洋红色线显示，对于垃圾收集时间为 10% 的应用程序(在单处理器应用程序中， 垃圾收集时间不算太长)，当扩展到 32 个处理器时，会损失 75% 以上的吞吐量。</p>
+<p>一位的增加服务器配置是无法有效提高应用性能的。所以在jdk14新增G1 NUMA感知内存分配，提高多核服务器的应用性能。</p>
+<p>建议：避免在配置太高的服务器上使用Java应用（在服务器上搭建虚拟机分配适当的资源），或者使用jdk14以上的版本并开启NUMA感知内存分配。</p>
+<h2 id="5">5.性能优化</h2>
+<ul>
+<li><a href="https://code2life.top/blog/0055-performance/">软件设计杂谈——性能优化的十种手段（上篇）</a></li>
+<li><a href="https://code2life.top/blog/0056-performance2/">软件设计杂谈——性能优化的十种手段（中篇）</a></li>
+<li><a href="https://code2life.top/blog/0056-performance3/">软件设计杂谈——性能优化的十种手段（下篇）</a></li>
+</ul>
+<p>性能优化通常是"时间"与"空间"的互换与取舍</p>
+<ul>
+<li>索引术。比如数据库中的索引技术，数据结构，字段类型，使用注意事项（聚簇索引、索引覆盖）</li>
+<li>压缩术。时间换空间。操作系统内核与网络设备处理负担 vs 压缩解压的CPU/GPU负担</li>
+<li>缓存术。DNS缓存、浏览器缓存、应用程序缓存、数据库缓存、操作系统缓存、CPU缓存。甚至一些复用技术也算是缓存的一种应用方式。</li>
+<li>预取术。原理是在缓存空间换时间基础上，用事先预取的耗时，换取第一次加载的时间</li>
+<li>削峰填谷术。原理也是"时间换时间"。预取是事先花时间做，削峰填谷是事后花时间做</li>
+<li>批量处理术。批量处理同样可以看成"时间换时间"，其原理是减少了重复的事情，是一种对执行流程的压缩</li>
+</ul>
+<p>提升并行能力</p>
+<ul>
+<li>榨干计算资源。零拷贝技术，epool，CPU亲和性</li>
+<li>水平扩容。水平扩容的前提是无状态</li>
+<li>分片术。水平扩容针对无状态组件，分片针对有状态组件。二者原理都是提升并行度，但分片的难度更大。负载均衡也不再是简单的加权轮询了，而是进化成了各个分片的协调器</li>
+<li>无锁术。不管是单机还是分布式微服务，锁都是制约并行度的一大因素</li>
+</ul>
+<h2 id="5_1">5.项目启动优化</h2>
+<p>线上业务jar都很大，几百MB，启动时间更是分钟级别，拖慢故障恢复、服务扩容、本地调试等效率</p>
+<ul>
+<li><a href="https://mp.weixin.qq.com/s/lzC62G8bCnh7ICJOOpUAlg">使用Spring Startup Analyzer优化应用启动效率</a></li>
+<li>源码：<a href="https://github.com/linyimin0812/spring-startup-analyzer">https://github.com/linyimin0812/spring-startup-analyzer</a></li>
+</ul>
+<p>通常需要考虑的几个因素：</p>
+<ul>
+<li>Spring bean 加载耗时。可能是依赖复杂、或者进行操作。</li>
+<li>应用未加载的jar包(Jar瘦身)</li>
+<li>class加载太多</li>
+<li>缓存数据加载太多</li>
+</ul>
+<p>包括以下几个方向：</p>
+<h3 id="51">5.1.数据库相关优化</h3>
+<ol>
+<li>数据库初始化。比如Druid数据连接池，可用设置异步初始化。spring.datasource.druid.async-init=true</li>
+<li>shardingJDBC启动慢。其中的SchemaMetaDataLoader加载、处理元数据效率低。分析与优化方案：<a href="https://blog.csdn.net/firstendhappy/article/details/126802491">sharding-jdbc中的max.connections.size.per.query</a></li>
+</ol>
+<h3 id="52mq">5.2.MQ</h3>
+<ol>
+<li>连接消息队列。使用延迟加载</li>
+</ol>
+<h2 id="6">6.缓存</h2>
+<h3 id="61web">6.1.web缓存体系</h3>
+<p><img alt="" src="assets/images/性能调优_8889.png" /></p>
+<h3 id="62">6.2.堆外内存缓存</h3>
+<p>如何能尽量缓存较多的数据，同时避免过大的 GC 压力呢。推荐使用堆外内存。 我们想到了把缓存对象移到堆外，这样可以不受堆内内存大小的限制；并且堆外内存，并不受 JVM GC 的管控，避免了缓存过大对 GC 的影响。 经过调研，我们决定采用成熟的开源堆外缓存组件 OHC 。</p>
+<h3 id="63">6.3.缓存预热</h3>
+<p>预热的作用:提升项目启动后的响应速度，降低对数据库的压力。</p>
+<p>预热的方法:</p>
+<ol>
+<li>启动时加载：项目启动后直接就可以满载运行。</li>
+<li>缺点：项目启动速度会大大变慢。</li>
+<li>通常这种缓存不会设置过期时间，所以刷新机制需要考虑。可以结合guava或者coffe等</li>
+<li>定时任务加载：通常这种缓存不会设置过期时间。</li>
+<li>手动触发加载：在系统达到高峰期之前，手动触发加载常用数据到缓存中，以提高缓存命中率和系统性能。</li>
+<li>用时加载：在用户请求到来时，根据用户的访问模式和业务需求，动态地将数据加载到缓存中。</li>
+</ol>
+<p>启动时预热实现方案：</p>
+<ol>
+<li>监听ApplicationReadyEvent</li>
+<li>实现CommandLineRunner和 ApplicationRunner 接口</li>
+<li>实现InitializingBean</li>
+<li>使用注解PostConstruct</li>
+</ol>
+<h3 id="64">6.4.缓存问题</h3>
+<ol>
+<li>缓存穿透：某个缓存失效或者未命中，导致一个请求透过缓存层直接进入后端</li>
+<li>缓存击穿：大量的请求出现缓存穿透，原因还是一个缓存为命中导致的。</li>
+<li>缓存雪崩：大量的缓存失效或者未命中，导致大量请求透过缓存层直接进入后端。</li>
+<li>解决方案：缓存失效的可以设置随机的过期时间</li>
+</ol>
+<h3 id="65">6.5.缓存更新策略</h3>
+<p><a href="https://coolshell.cn/articles/17416.html">缓存更新的套路</a></p>
+<h3 id="66">6.6.缓存一致性</h3>
+<p>要么通过2PC或是Paxos协议保证一致性，要么就是拼命的降低并发时脏数据的概率，但是2PC太慢，而Paxos太复杂，通常使用降低概率的方案。</p>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/12.%E6%9E%B6%E6%9E%84/%E6%80%A7%E8%83%BD%E8%B0%83%E4%BC%98.html">https://lucksnow1989.github.io/article/12.架构/性能调优.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_3">资源文件</h2>
+<h3 id="_4">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/性能调优_4886.png" /></li>
+<li><img alt="图片" src="assets/images/性能调优_7352.png" /></li>
+<li><img alt="图片" src="assets/images/性能调优_8889.png" /></li>
+</ul>
+<h3 id="_5">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_6">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/5.云原生&amp;云服务/">返回分类</a></li>
+</ul>
+<h2 id="_7">标签</h2>
+<p><code>5.云原生&amp;云服务</code> <code>性能调优</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

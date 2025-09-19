@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>云原生&云服务 - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">云原生&云服务</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-18 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 7.数据库
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="_1">云原生&amp;云服务</h1>
+<h1 id="_2">云原生&amp;云服务</h1>
+<h2 id="1">1.云原生</h2>
+<h3 id="11">1.1.什么是云原生</h3>
+<p>知乎-华为开发者社区回复： <a href="https://zhuanlan.zhihu.com/p/150190166">https://zhuanlan.zhihu.com/p/150190166</a></p>
+<p>什么是云原生？ <a href="https://blog.csdn.net/weixin_44296862/article/details/108675404">https://blog.csdn.net/weixin_44296862/article/details/108675404</a></p>
+<p>私有云、公共云、混合云安全性的优点和缺点： http://www.d1net.com/cloud/news/569151.html</p>
+<p>什么是私有云： https://www.zhihu.com/question/315549505/answer/2002077655</p>
+<p>腾讯云首次披露自研业务上云历程：https://baijiahao.baidu.com/s?id=1641761636187313687&amp;wfr=spider&amp;for=pc</p>
+<p>简单理解：</p>
+<ul>
+<li>一种概念</li>
+<li>将微服务、DevOps、持续集成等继承在一起</li>
+</ul>
+<h3 id="1212">1.2.云原生12要素</h3>
+<p><a href="https://www.12factor.net/zh_cn/">https://www.12factor.net/zh_cn/</a></p>
+<p>I. 基准代码： 一份基准代码，多份部署</p>
+<p>II. 依赖： 显式声明依赖关系</p>
+<p>III. 配置： 在环境中存储配置</p>
+<p>IV. 后端服务： 把后端服务当作附加资源</p>
+<p>V. 构建，发布，运行： 严格分离构建和运行</p>
+<p>VI. 进程： 以一个或多个无状态进程运行应用</p>
+<p>VII. 端口绑定： 通过端口绑定提供服务</p>
+<p>VIII. 并发： 通过进程模型进行扩展</p>
+<p>IX. 易处理： 快速启动和优雅终止可最大化健壮性</p>
+<p>X. 开发环境与线上环境等价： 尽可能的保持开发，预发布，线上环境相同</p>
+<p>XI. 日志： 把日志当作事件流</p>
+<p>XII. 管理进程： 后台管理任务当作一次性进程运行</p>
+<p>进阶要素：</p>
+<ul>
+<li>优先考虑设计API</li>
+<li>通过遥测感知系统状态（比如，系统探针）</li>
+<li>认证和授权</li>
+</ul>
+<h2 id="2">2.公有云</h2>
+<h3 id="21">2.1.基础云服务架构</h3>
+<p>如何通俗解释 IaaS、PaaS、SaaS 的区别：</p>
+<p><a href="https://www.zhihu.com/question/21641778/answer/62523535">https://www.zhihu.com/question/21641778/answer/62523535</a></p>
+<p><img alt="image" src="assets/images/云原生&amp;云服务_1565.png" /></p>
+<p>常见几类云架构如上图所示：</p>
+<ul>
+<li>On-Premises（本地部署）。</li>
+<li>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IaaS（基础设施即服务）：用户：租用（购买</td>
+<td>分配权限）云主机，用户不需要考虑网络，DNS，硬件环境方面的问题；运营商：提供网络，存储，DNS，这样服务就叫做基础设施服务。</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>PaaS（平台即服务）：MySQL/elasticSearch/MQ/Redis等等</li>
+<li>SaaS（软件即服务）：钉钉，财务管理。</li>
+</ul>
+<h3 id="22serverless">2.2.Serverless</h3>
+<p>Serverless：无服务架构，不需要服务器。站在用户的角度考虑问题，用户只需要使用云服务器即可，在云服务器所在的基础环境，软件环境都不需要用户关心。 无服务器计算结合了无状态的函数即服务（FaaS，比如AWS Lambda）与有状态的存储后端即服务（BaaS，比如AWS S3）。</p>
+<p>"根据我们的定义，无服务器的服务无需明确配置也能够自动伸缩，而且能够根据使用量收费。"</p>
+<blockquote>
+<p>—— Berkeley（关于无服务器计算的观点）</p>
+<ul>
+<li>在无服务器计算中，云服务被全面托管。你可以通过编写代码来构建应用程序，同时无需管理或维护服务器等基础设施。</li>
+<li>无服务器计算支持按需付费的计费方式，允许用户按照消耗的资源量付费。与传统计算平台相比，无服务器计算允许用户根据具体的情况选择收费方式，从而帮助他们降低成本。</li>
+<li>无服务器计算面向的是应用程序，不同于虚拟机和容器等面向资源的计算平台。</li>
+</ul>
+</blockquote>
+<ul>
+<li>serverless官网： <a href="https://cn.serverless.com/">https://cn.serverless.com/</a></li>
+<li>概念： <a href="https://cn.serverless.com/framework/docs">https://cn.serverless.com/framework/docs</a></li>
+<li><a href="https://mp.weixin.qq.com/s/rZzW1Dnm7I3m6SCGABC2Vg">Serverless 兴起，下一代微服务的雏形和标准化开始呈现</a></li>
+</ul>
+<p>简单理解就是：无服务应用，也就是我们可以不用自己部署服务，通过我们自己编写的业务脚本（js、Python等），直接发布为可用的URL接口。 低代码，发展了十几年的旧概念，但是结合如今快速发展的互联网应用，这个概念重新赋予了新的使命。 目前的低代码，最突出的体现在前端应用上面。例如AntDesign、elementUi等，通过拖拽、配置的方式构建一个新的web应用。 通过serverless与低代码结合，能够让架构出一套单一领域的真正意义上的低代码平台。 能够让开发人员的精力集中在更有价值的地方。 推动这一概念的人主要是企业，为了降低人力成本，和复杂的业务逻辑。</p>
+<h3 id="23">2.3.云服务商</h3>
+<p>在传统软件架构下，撇开业务层代码，都需要部署计算节点、存储资源、网络资源，然后安装、配置操作系统等。而云服务本质上是实现 IT 架构软件化和 IT 平台智能化， 通过软件的形式定义这些硬件资源，充分抽象并封装其操作接口，任何资源均可直接调用相关 API 完成创建、删除、修改、查询等操作。</p>
+<p>资源(ECS)短缺问题日益严峻，加上粗粒度的扩缩容、升降配功能已不能满足客户的需求，资源池化(Resource Pooling)、自动伸缩(Auto Scaling)、 滚动升级(Rolling Update) 被提上日程并成为提升产品竞争力的一大利器。</p>
+<h3 id="24">2.4.公有云架构</h3>
+<p>以下为ucloud私有云架构图： <img alt="" src="assets/images/云原生&amp;云服务_1637.png" /></p>
+<h3 id="25sla">2.5.SLA（服务等级协议）</h3>
+<p>服务级别协议是指提供服务的企业与客户之间就服务的品质、水准、性能等方面所达成的双方共同认可的协议或契约。</p>
+<p>比较简单的数据指标案例就是，服务器的可靠性达到4个9， 也就是99.99%=(1-0.9999)<em>264</em>24=52.6分钟。</p>
+<p>腾讯云CVM的SLA: <a href="https://cloud.tencent.com/document/product/213/48920">https://cloud.tencent.com/document/product/213/48920</a></p>
+<h2 id="3">3.云产品</h2>
+<h3 id="31">3.1.虚拟化技术</h3>
+<p>各个云服务商的云服务器，几乎全都使用的虚拟化技术实现。</p>
+<p>比如：kvm</p>
+<h3 id="32rds">3.2.云rds</h3>
+<p>关系型数据库。主流的包括MySQL、SQL Server、PostgreSQL、MariaDB</p>
+<h4 id="321">3.2.1.实现方案</h4>
+<p>如下为搜狗的实现方案</p>
+<p>采用docker容器化部署的方式。</p>
+<ul>
+<li>选择最优解宿主算法</li>
+</ul>
+<p>一、宿主最优解字典表：</p>
+<p>typeA 内存124000、磁盘2417G 最优解=124000/2417=51</p>
+<p>typeB 内存124000、磁盘3755G 最优解=124000/3755=33</p>
+<p>二、宿主当前资源使用量表：</p>
+<p>标号1 宿主typeA 当前内存使用量M1 当前磁盘使用量D1</p>
+<p>标号2 宿主typeB 当前内存使用量M2 当前磁盘使用量D2</p>
+<p>标号3 宿主typeA 当前内存使用量M3 当前磁盘使用量D3</p>
+<p>标号4 宿主typeA 当前内存使用量M4 当前磁盘使用量D4</p>
+<p>三、本次申请规格 4C12000M75G</p>
+<p>1、选择满足基础条件的宿主为标号1、2、3</p>
+<p>2、分别计算新增后最优解内存量/磁盘量</p>
+<p>新增后 标号1最优解Y1= （M1+12000）/ (D1+75)</p>
+<p>新增后 标号2最优解Y2= （M2+12000）/ (D2+75)</p>
+<p>新增后 标号3最优解Y3= （M3+12000）/ (D3+75)</p>
+<p>3、比较第2步骤中的最优解Y1、Y2、Y3 与对应type最优解的偏移程度；</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>typeA类型最优解为51 标号1新增后最优解为Y1</td>
+<td>51-Y1</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>typeB类型最优解为33 标号2新增后最优解为Y2</td>
+<td>33-Y2</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>typeA类型最优解为51 标号3新增后最优解为Y3</td>
+<td>51-Y3</td>
+</tr>
+</tbody>
+</table>
+<p>4、 将各宿主分配后的值进行排序</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>51-Y1</td>
+<td>&gt;</td>
+<td>33-Y2</td>
+<td>&gt;</td>
+<td>51-Y3</td>
+</tr>
+</tbody>
+</table>
+<p>申请2台虚机时，选择较小的两个做为结果</p>
+<p>申请1台虚机时，选择最小的做为结果</p>
+<p>5、 若选择的最优值一样，优先选择宿主容器最小的宿主（2021-08-24朱玄补充）</p>
+<h3 id="33vpc">3.3.VPC</h3>
+<p>同一个VPC内实例默认是可以相互访问的，存在安全风险，因此在系统设计初期就需要考虑到相关问题的应对方案。</p>
+<p>一个比较常用的安全的IP规划策略是分配多个VPC,不同的vpc网段也不同，比如</p>
+<ul>
+<li>vpc1 10.101.0.0/16 可用地址 65534 个 可用区 北京1</li>
+<li>vpc2 10.102.0.0/16 可用地址 65534 个 可用区 上海2</li>
+<li>vpc3 10.103.0.0/16 可用地址 65534 个 可用区 广东3</li>
+</ul>
+<p>一般的公司也是完全足够了。</p>
+<p>注意:vpc与地域是同级的，每个vpc可以拆分为多个subnet，比如北京的vpc只能分给北京可用区，不能分给上海。 且网络是基于vpc隔离的，vpc之间网络不通，如果需要通讯的话，可以进行云联网，打通网络即可。</p>
+<h3 id="34oss">3.4.OSS</h3>
+<p>对象存储服务（Object Storage Service，OSS）是一种海量、安全、低成本、高可靠的云存储服务，适合存放任意类型的文件。 容量和处理能力弹性扩展，多种存储类型供选择，全面优化存储成本。</p>
+<h3 id="35slb">3.5.SLB</h3>
+<p>负载均衡（Server Load Balancer，简称SLB）是云原生时代应用高可用的基本要素。通过将流量分发到不同的后端服务来扩展应用系统的服务吞吐能力，消除单点故障并提升应用系统的可用性。</p>
+<ul>
+<li><a href="https://blog.csdn.net/qq_50660509/article/details/127884984">阿里云SLB负载均衡配置教程</a></li>
+<li>公有云服务地址：<a href="https://www.aliyun.com/product/slb">https://www.aliyun.com/product/slb</a></li>
+</ul>
+<p>阿里云SLB产品如下三种：</p>
+<ol>
+<li>面向4层的网络型负载均衡NLB，单实例最大支持1亿并发连接，基于NFV虚拟化平台，支持弹性伸缩，一般作为公司服务集群的入口。</li>
+<li>场景1:四层大流量高并发业务场景</li>
+<li>场景2:物联网、车联网等IoT业务入口</li>
+<li>场景3:多活容灾、IDC云上出入口场景</li>
+<li>面向7层的应用型负载均衡ALB，单实例最大支持100万QPS，基于NFV虚拟化平台，支持弹性伸缩，一般作为某个服务的入口。</li>
+<li>场景1:互联网应用7层高性能自动弹性负载均衡场景</li>
+<li>场景2:音视频应用大流量低时延负载均衡场景</li>
+<li>场景3:云原生应用金丝雀蓝绿发布负载均衡场景</li>
+<li>面向4层传统型负载均衡CLB，单实例最大支持100万并发、5万QPS，基于物理机架构，与nginx相似。</li>
+<li>场景1:网站/系统同地域高可靠负载均衡场景</li>
+<li>场景2:四层流量大并发业务负载均衡场景</li>
+<li>场景3：同城双活/跨地域容灾负载均衡场景</li>
+</ol>
+<h3 id="36">3.6.弹性网卡</h3>
+<p>弹性网卡公有云的一种云服务，可以与服务器、NAT网关、ENI网卡、SLB绑定，并可以动态解绑满足灵活管理的要求。</p>
+<p>使用场景：</p>
+<ol>
+<li>服务器有绑定多个IP的需求，可以借住弹性网卡，与服务器进行绑定。每台机器上面都会有一个主网卡，以及0以上各辅助网卡。</li>
+</ol>
+<h2 id="4">4.使用方案</h2>
+<p>云服务器怎么限制ip访问</p>
+<p>要限制云服务器的IP访问，可以采取以下几种方法：</p>
+<ol>
+<li>配置防火墙规则：使用云服务器提供的防火墙功能，可以设置只允许特定IP地址或IP地址段访问服务器。通过配置防火墙规则，可以限制来自指定IP的访问请求，从而实现IP访问限制。</li>
+<li>使用访问控制列表（ACL）：某些云服务提供商提供ACL功能，它可以帮助你限制云服务器的IP访问。通过配置ACL规则，你可以指定允许或拒绝的IP地址或IP地址范围，从而实现IP访问限制。</li>
+<li>使用安全组：安全组是一种虚拟防火墙，可以用来控制云服务器的入站和出站流量。你可以在安全组中配置规则，只允许特定IP地址或IP地址段访问云服务器，从而限制IP访问。</li>
+<li>通过服务器软件配置：一些服务器软件（如Nginx）允许你在配置文件中指定只允许特定IP地址访问服务器。你可以编辑配置文件，在其中配置允许的IP地址，从而实现IP访问限制。</li>
+</ol>
+<p>无论使用哪种方法，都需要仔细考虑需要限制的IP地址范围，并确保只有授权的IP地址可以访问云服务器。</p>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/5.%E4%BA%91%E5%8E%9F%E7%94%9F&amp;%E4%BA%91%E6%9C%8D%E5%8A%A1/%E4%BA%91%E5%8E%9F%E7%94%9F&amp;%E4%BA%91%E6%9C%8D%E5%8A%A1.html">https://lucksnow1989.github.io/article/5.云原生&amp;云服务/云原生&amp;云服务.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_3">资源文件</h2>
+<h3 id="_4">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/云原生&amp;云服务_1565.png" /></li>
+<li><img alt="图片" src="assets/images/云原生&amp;云服务_1637.png" /></li>
+</ul>
+<h3 id="_5">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_6">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/7.数据库/">返回分类</a></li>
+</ul>
+<h2 id="_7">标签</h2>
+<p><code>7.数据库</code> <code>云原生&amp;云服务</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

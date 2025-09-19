@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.杂七杂八 - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">3.杂七杂八</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-17 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 5.云原生&云服务
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="3">3.杂七杂八</h1>
+<h1 id="3_1">3.杂七杂八</h1>
+<h2 id="windows">Windows优化</h2>
+<h3 id="_1">磁盘清理</h3>
+<p>WinSxS 是一个关键的系统文件夹，位于 C:\Windows\ 目录中。这个文件夹存储了操作系统的多个版本组件，以确保向后兼容性和系统更新的稳定性。由于其包含重要的系统文件和组件，因此不能完全删除这个文件夹。</p>
+<p>清理 WinSxS 文件夹的方法如下：</p>
+<ol>
+<li>使用磁盘清理工具：打开"磁盘清理"，选择系统驱动器，点击"清理系统文件"，然后选择"Windows 更新清理"。</li>
+<li>使用 DISM 命令：打开命令提示符（管理员），输入 DISM.exe /online /Cleanup-Image /StartComponentCleanup，可选使用 /ResetBase 参数移除更新的备份。</li>
+<li>启用存储感知器（适用于 Windows 10/11）：在"设置" -&gt; "系统" -&gt; "存储"中，启用"存储感知器"功能。</li>
+</ol>
+<h3 id="_2">性能提升</h3>
+<p><a href="https://zhuanlan.zhihu.com/p/82583125">关闭这几个系统服务，让你的电脑不再卡！</a></p>
+<ol>
+<li>禁用 "Connected User Experiences and Telemetry "服务</li>
+<li>禁用 四个"Diagnostic"服务</li>
+<li>高级优化工具。Dism++<a href="https://github.com/Chuyu-Team/Dism-Multi-language/releases">https://github.com/Chuyu-Team/Dism-Multi-language/releases</a></li>
+</ol>
+<h2 id="_3">投屏</h2>
+<p>将电脑投票到其他电脑、笔记本、平板、手机。</p>
+<ol>
+<li>品牌生态。例如华为、苹果、小米、荣耀等</li>
+<li>使用spacedesk。电脑安装服务端、显式端安装客户端。可以使用USB和WiFi连接。有一定的延迟。 <a href="https://www.spacedesk.net/">https://www.spacedesk.net/</a></li>
+</ol>
+<h2 id="_4">内网穿透</h2>
+<h3 id="1ngrok">1.ngrok</h3>
+<p>ngrok 是一个反向代理，通过在公共端点和本地运行的 Web 服务器之间建立一个安全的通道，实现内网主机的服务可以暴露给外网。 ngrok 可捕获和分析所有通道上的流量，便于后期分析和重放，所以ngrok可以很方便地协助服务端程序测试</p>
+<p>使用方法</p>
+<ul>
+<li>进入ngrok官网<a href="https://ngrok.com/">https://ngrok.com/</a> ，注册ngrok账号并下载ngrok；</li>
+<li>根据官网给定的授权码，本地运行如下授权命令；</li>
+<li>./ngrok authtoken 1hAotxhmORtzCYvUc3BsxDBPh1H_<em>**</em></li>
+<li>./ngrok http 80 即可将机器的80端口http服务暴露到公网，并且会提供一个公网域名。</li>
+</ul>
+<p>注意：ngrok 官网服务在国外,访问速度慢，国内有ngrok服务： natapp、frp、nat123端口映射、内网通 等</p>
+<p>常用命令</p>
+<pre class="codehilite"><code>有授权的设置文件共享
+ngrok http -auth=&quot;user:password&quot; file:///D:\share
+
+无授权的设置文件共享
+ngrok http &quot;file:///D:\share&quot;  
+
+将主机的3389的TCP端口暴露到公网
+ngrok tcp 3389
+</code></pre>
+
+<h3 id="3frp">3.frp</h3>
+<p>frp 是一个专注于内网穿透的高性能的反向代理应用，支持 TCP、UDP、HTTP、HTTPS 等多种协议。可以将内网服务以安全、便捷的方式通过具有公网 IP 节点的中转暴露到公网。 需要自行提供公有云服务器。</p>
+<ul>
+<li>开源地址： <a href="https://github.com/fatedier/frp">https://github.com/fatedier/frp</a></li>
+<li>官网：<a href="https://gofrp.org/docs/">https://gofrp.org/docs/</a></li>
+</ul>
+<h3 id="4nps">4.nps</h3>
+<p>开原地址：<a href="https://github.com/ehang-io/nps">https://github.com/ehang-io/nps</a></p>
+<p>NPS 是一款轻量级、高性能、功能强大的内网穿透代理服务器。需要自行提供公有云服务器。 目前支持 tcp、udp 流量转发，可支持任何 tcp、udp 上层协议（访问内网网站、本地支付接口调试、ssh 访问、远程桌面， 内网 dns 解析等等……），此外还支持内网 http 代理、内网 socks5 代理、p2p 等，并带有功能强大的 web 管理端。</p>
+<h3 id="5">5.花生壳</h3>
+<p>官网<a href="https://hsk.oray.com/">https://hsk.oray.com/</a></p>
+<p>商业软件，提供限量使用的个人免费版本。</p>
+<h3 id="6">6.远程桌面</h3>
+<p>比如，向日葵，TeamView等</p>
+<h2 id="_5">代码统计工具</h2>
+<p>下载得到cloc-1.64.exe，https://sourceforge.net/projects/cloc/files/</p>
+<p>改名为cloc.exe （因为要在cmd中执行）</p>
+<p>放到工程所在目录，E:\Workspace\app，统计app文件夹内所有代码</p>
+<p>打开cmd窗口，cd E:\Workspace\app 到app目录下</p>
+<p>执行命令 cloc . 注意后面有个句号，代表当前目录 或者再简单点：cloc-1.64.exe D:\workspace17\dataParse</p>
+<h2 id="office">office技巧</h2>
+<p>1.word批量替换样式</p>
+<p>指针停留在需要替换的文本段落上，按 ctl + f，选择替换</p>
+<p><img alt="" src="assets/images/3.杂七杂八_3450.png" /></p>
+<p>鼠标光标选择在查找内容上后，高级搜索–&gt;格式–&gt;样式</p>
+<p><img alt="" src="assets/images/3.杂七杂八_6659.png" /></p>
+<p>选择当前文本的样式，点确认</p>
+<p><img alt="" src="assets/images/3.杂七杂八_2772.png" /></p>
+<p>鼠标光标选择在《替换为》后，继续上面的操作。可以预览替换前后的样式，没有问题的话，就点全部替换即可</p>
+<p><img alt="" src="assets/images/3.杂七杂八_203.png" /></p>
+<p>2.excel 动态拼接SQL</p>
+<p>利用公式，使用="select * from a where id="&amp;A1&amp;";"&amp;与代码中的+号效果等同 <img alt="" src="assets/images/3.杂七杂八_8096.png" /></p>
+<p>3.匹配多列数据</p>
+<pre class="codehilite"><code>=VLOOKUP(B2,O:P,2,FALSE)
+
+B2      是需要比较的列
+O:P     是数据范围
+2       是显示哪列数据
+FALSE   精准匹配
+</code></pre>
+
+<p>4.excel表格下拉选项颜色如何设置</p>
+<p><a href="https://www.cnblogs.com/wangyongwei/p/16332631.html">excel表格下拉选项颜色如何设置</a></p>
+<h2 id="mac-os">Mac OS</h2>
+<pre class="codehilite"><code>Navicat Premium：https://xclient.info/s/navicat-premium.html
+
+与其他网络用户共享 Mac 上的互联网连接:https://support.apple.com/zh-cn/guide/mac-help/mchlp1540/mac
+
+https://isapplesiliconready.com/zh
+https://github.com/ThatGuySam/doesitarm
+
+关闭SIP : https://www.macapp.so/tips/mac-disable-sip/
+Mac电脑进入恢复模式详细教程:https://www.csdn.net/tags/NtzaAgysODc5NzMtYmxvZwO0O0OO0O0O.html
+Mac上最大化窗口：https://www.jianshu.com/p/e5800e925204
+
+虚拟机：https://mac.getutm.app/
+目前 M1 芯片还不支持VirtualBox
+
+Mac软件下载站
+  Client.info： https://xclient.info/
+  okaapps：https://zh.okaapps.com/#
+  爱奶酪：https://www.icheese.org/
+  Mac毒：https://www.macdo.cn/
+  马可菠萝：https://www.macbl.com/
+</code></pre>
+
+<h2 id="_6">浏览器插件</h2>
+<ul>
+<li>插件商店： https://chrome.google.com/webstore/category/extensions?hl=zh-CN</li>
+<li>极简插件： https://chrome.zzzmh.cn/#/index</li>
+<li>【推荐】<a href="https://www.chajianxw.com/">https://www.chajianxw.com/</a></li>
+<li><a href="https://huajiakeji.com/">https://huajiakeji.com/</a></li>
+<li><a href="https://www.crx4chrome.com/">https://www.crx4chrome.com/</a></li>
+<li><a href="https://www.chromefor.com/">https://www.chromefor.com/</a></li>
+<li><a href="https://www.cnplugins.com/">https://www.cnplugins.com/</a></li>
+<li>代码工具</li>
+<li>GitCodeTree：基于 Octotree 的<a href="http://gitee.com">码云</a>文件树插件</li>
+<li>Octotree： GitHub 文件树插件</li>
+<li>GitHub Isometric Contributions：渲染GitHub贡献图的插件</li>
+<li>GitHub加速： GitHub下载加速。</li>
+<li>JSON Formatter：JSON数据自动格式化插件</li>
+<li>Simple Allow Copy:允许在每个网站上复制文本，针对一些网站无法右击复制设计。</li>
+<li>页面优化</li>
+<li>稀土掘金：为程序员、设计师、产品经理每日发现优质内容。</li>
+<li>页面优化。去除搜索引擎的广告。可以使用的插件：AdGuard【推荐】、Adblock Plus、AdBlocker Ultimate、uBlock Origin、广告终结者</li>
+<li>其他工具</li>
+<li>Tampermonkey。自定义脚本，比如刷网课，自动答题，解除VIP等。</li>
+<li>AIX智能下载器插件：下载视频/图片/音频等文件</li>
+<li>ChatGPT for Google: 在搜索引擎结果中同时显示ChatGPT的回答 【需要梯子】</li>
+<li>WebChatGPT：可访问互联网的 ChatGPT</li>
+<li>网站分析</li>
+<li>Wappalyzer。可以检测出许多不同的 Web 技术，例如：服务器端语言、客户端脚本、数据库、API 等等。</li>
+<li>Proxy SwitchyOmega。是Chrome和Firefox浏览器上的代理扩展程序，可以轻松快捷的管理和切换多个代理设置，支持HTTP、HTTPS、SOCKS4、SOCKS5等多种代理协议。</li>
+<li>FindSomething。该插件用于快速在网页的html源码或js代码中提取一些有趣的信息，包括可能请求的资源、接口的url，可能请求的ip和域名，泄漏的证件号、手机号、邮箱等信息。</li>
+<li>Hack-Tools。是一个用于web应用程序渗透测试的web插件，它包括渗透测试期间使用的大部分工具，如XSSpayload、反弹shell payload等等</li>
+</ul>
+<h2 id="linux">安卓手机刷Linux系统</h2>
+<p>手机上安装原生的Linux系统，目前最成熟的三个方案：一个是Ubuntu Touch，另一个是PostmarketOS，还有一个是Mobian。</p>
+<p><a href="https://zhuanlan.zhihu.com/p/542041705?utm_id=0">刷机教程</a></p>
+<p><a href="https://baijiahao.baidu.com/s?id=1749092503265842291&amp;wfr=spider&amp;for=pc">玩转旧手机：红米刷入Linux（Ubuntu touch）系统详细教程</a></p>
+<h2 id="_7">历史</h2>
+<ul>
+<li><a href="http://114.xixik.com/chinese-dynasties/">中国历史朝代顺序详表</a></li>
+<li><a href="http://114.xixik.com/country/#anchor8">世界各国</a></li>
+<li>世界地图： <img alt="" src="http://img2.xixik.com/custom/section/country/xixik-5d2ab81c98b96483.jpg" /></li>
+<li><a href="https://zhuanlan.zhihu.com/p/603361817">地球以及生物进化史</a></li>
+</ul>
+<h2 id="_8">公众号</h2>
+<p><img alt="" src="assets/images/3.杂七杂八_5437.gif" /> <img alt="" src="assets/images/3.杂七杂八_3211.gif" /> <img alt="" src="assets/images/3.杂七杂八_5918.gif" /> <img alt="" src="assets/images/3.杂七杂八_7050.gif" /> <img alt="" src="assets/images/3.杂七杂八_5594.gif" /> <img alt="" src="assets/images/3.杂七杂八_5242.gif" /> <img alt="" src="assets/images/3.杂七杂八_1843.gif" /> <img alt="" src="assets/images/3.杂七杂八_9373.gif" /> <img alt="" src="assets/images/3.杂七杂八_4572.gif" /> <img alt="" src="assets/images/3.杂七杂八_753.gif" /> <img alt="" src="assets/images/3.杂七杂八_8640.jpg" /> <img alt="" src="assets/images/3.杂七杂八_587.jpg" /></p>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/99.%E8%87%AA%E5%B7%B1/3.%E6%9D%82%E4%B8%83%E6%9D%82%E5%85%AB.html">https://lucksnow1989.github.io/article/99.自己/3.杂七杂八.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_9">资源文件</h2>
+<h3 id="_10">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/3.杂七杂八_3450.png" /></li>
+<li><img alt="图片" src="assets/images/3.杂七杂八_6659.png" /></li>
+<li><img alt="图片" src="assets/images/3.杂七杂八_2772.png" /></li>
+<li><img alt="图片" src="assets/images/3.杂七杂八_203.png" /></li>
+<li><img alt="图片" src="assets/images/3.杂七杂八_8096.png" /></li>
+<li><img alt="图片" src="assets/images/3.杂七杂八_5437.gif" /></li>
+<li><img alt="图片" src="assets/images/3.杂七杂八_3211.gif" /></li>
+<li><img alt="图片" src="assets/images/3.杂七杂八_5918.gif" /></li>
+<li><img alt="图片" src="assets/images/3.杂七杂八_7050.gif" /></li>
+<li><img alt="图片" src="assets/images/3.杂七杂八_5594.gif" /></li>
+<li><img alt="图片" src="assets/images/3.杂七杂八_5242.gif" /></li>
+<li><img alt="图片" src="assets/images/3.杂七杂八_1843.gif" /></li>
+<li><img alt="图片" src="assets/images/3.杂七杂八_9373.gif" /></li>
+<li><img alt="图片" src="assets/images/3.杂七杂八_4572.gif" /></li>
+<li><img alt="图片" src="assets/images/3.杂七杂八_753.gif" /></li>
+<li><img alt="图片" src="assets/images/3.杂七杂八_8640.jpg" /></li>
+<li><img alt="图片" src="assets/images/3.杂七杂八_587.jpg" /></li>
+</ul>
+<h3 id="_11">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_12">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/5.云原生&amp;云服务/">返回分类</a></li>
+</ul>
+<h2 id="_13">标签</h2>
+<p><code>5.云原生&amp;云服务</code> <code>3.杂七杂八</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

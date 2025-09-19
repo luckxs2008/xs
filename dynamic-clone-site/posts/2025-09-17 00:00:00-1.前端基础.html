@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.前端基础 - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">1.前端基础</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-17 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 5.云原生&云服务
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="1">1.前端基础</h1>
+<h1 id="1_1">1.前端基础</h1>
+<h2 id="1_2">1.基础</h2>
+<h3 id="11html">1.1.HTML</h3>
+<ul>
+<li><a href="/article/14.%E5%89%8D%E7%AB%AF%E6%8A%80%E6%9C%AF/%E8%AF%BE%E4%BB%B6/1.html/HTML%E5%B8%B8%E7%94%A8%E5%A3%B0%E6%98%8E.txt">HTML常用声明.txt</a></li>
+<li><a href="课件/1.html/HTML常用标签.txt">HTML常用标签.txt</a></li>
+</ul>
+<h3 id="12javascript">1.2.JavaScript</h3>
+<ul>
+<li><a href="/article/14.%E5%89%8D%E7%AB%AF%E6%8A%80%E6%9C%AF/%E8%AF%BE%E4%BB%B6/2.JavaScript/1%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95.txt">1基础语法.txt</a></li>
+<li><a href="/article/14.%E5%89%8D%E7%AB%AF%E6%8A%80%E6%9C%AF/%E8%AF%BE%E4%BB%B6/2.JavaScript/2%E5%9F%BA%E6%9C%AC%E5%AF%B9%E8%B1%A1%E4%B8%8EBOM.txt">2基本对象与BOM.txt</a></li>
+<li><a href="/article/14.%E5%89%8D%E7%AB%AF%E6%8A%80%E6%9C%AF/%E8%AF%BE%E4%BB%B6/2.JavaScript/3DOM%E4%B8%8E%E4%BA%8B%E4%BB%B6.txt">3DOM与事件.txt</a></li>
+</ul>
+<h3 id="13ajax">1.3.Ajax</h3>
+<ul>
+<li><a href="/article/14.%E5%89%8D%E7%AB%AF%E6%8A%80%E6%9C%AF/%E8%AF%BE%E4%BB%B6/3.ajax/AJAX.txt">AJAX.txt</a></li>
+<li><a href="/article/14.%E5%89%8D%E7%AB%AF%E6%8A%80%E6%9C%AF/%E8%AF%BE%E4%BB%B6/3.ajax/%E8%8E%B7%E5%8F%96xmlhttpQequest%E5%AF%B9%E8%B1%A1.txt">获取xmlhttpQequest对象.txt</a></li>
+</ul>
+<p><img alt="" src="assets/images/1.前端基础_9638.jpg" /></p>
+<h3 id="14jquery">1.4.jQuery</h3>
+<ul>
+<li><a href="/article/14.%E5%89%8D%E7%AB%AF%E6%8A%80%E6%9C%AF/%E8%AF%BE%E4%BB%B6/4.jQuery/1CSS%E9%A3%8E%E6%A0%BC%E9%80%89%E6%8B%A9%E5%99%A8.txt">1CSS风格选择器.txt</a></li>
+<li><a href="/article/14.%E5%89%8D%E7%AB%AF%E6%8A%80%E6%9C%AF/%E8%AF%BE%E4%BB%B6/4.jQuery/2%E5%AF%B9DOM%E8%AE%BF%E9%97%AE%EF%BC%8C%E6%93%8D%E4%BD%9C.txt">2对DOM访问，操作.txt</a></li>
+<li><a href="/article/14.%E5%89%8D%E7%AB%AF%E6%8A%80%E6%9C%AF/%E8%AF%BE%E4%BB%B6/4.jQuery/3%E5%8A%9F%E8%83%BD%E4%B8%8E%E4%BA%8B%E4%BB%B6.txt">3功能与事件.txt</a></li>
+<li><a href="/article/14.%E5%89%8D%E7%AB%AF%E6%8A%80%E6%9C%AF/%E8%AF%BE%E4%BB%B6/4.jQuery/4%E5%8A%A8%E6%80%81%E6%95%88%E6%9E%9C.txt">4动态效果.txt</a></li>
+<li><a href="/article/14.%E5%89%8D%E7%AB%AF%E6%8A%80%E6%9C%AF/%E8%AF%BE%E4%BB%B6/4.jQuery/5ajax.txt">5ajax.txt</a></li>
+<li><a href="/article/14.%E5%89%8D%E7%AB%AF%E6%8A%80%E6%9C%AF/%E8%AF%BE%E4%BB%B6/4.jQuery/6json.txt">6json.txt</a></li>
+</ul>
+<h3 id="15">1.5.前端模板</h3>
+<ul>
+<li><a href="模板/BUI前端框架模板.zip">BUI前端框架模板.zip</a></li>
+<li><a href="模板/layui-admin.zip">layui-admin.zip</a></li>
+<li><a href="模板/气象局项目原型.zip">气象局项目原型.zip</a></li>
+</ul>
+<h2 id="2javascript">2.JavaScript库</h2>
+<p>为了调整困难且耗时的JavaScript高级程序设计而产生的；所有js框架都提供针对常见JavaScript任务的函数，包括动画、DOM 操作以及Ajax处理。</p>
+<p>也就对JavaScript进行了高级封装，更像是一种新的语音。</p>
+<h3 id="21vue">2.1.vue</h3>
+<p>VueJS是一个渐进的JavaScript框架，用于开发交互式Web界面。聚焦更多的是视图，也就是前端部分。与其他项目和类库整合是非常容易的。 VueJS的安装非常简单，初学者可以轻松理解并开始构建自己的用户界面。内容分为不同的章节，包含相关的主题，简单而有用的例子。</p>
+<ul>
+<li>官方中文网:<a href="https://cn.vuejs.org/">https://cn.vuejs.org/</a></li>
+<li>简单教程： https://www.yiibai.com/vuejs/</li>
+</ul>
+<h3 id="22react">2.2.React</h3>
+<p>React 是市场上最大的前端 JavaScript 框架（完美的前端 Web 开发工具）之一，因其易用性和高性能而广受欢迎。 中文网<a href="http://react.caibaojian.com.cn/">http://react.caibaojian.com.cn/</a></p>
+<h3 id="23angular">2.3.Angular</h3>
+<p>Angular 使用一种称为 TypeScript 的脚本语言，与其他 JavaScript 框架相比，它更直观、更易于使用。但也是最复杂的。 中文网<a href="https://angular.cn/">https://angular.cn/</a></p>
+<h3 id="24jquery">2.4.jQuery</h3>
+<p>中文网<a href="https://www.jquery123.com/">https://www.jquery123.com/</a></p>
+<h2 id="3ui">3.UI 类库</h2>
+<p>对常用的功能页面进行了封装，通常会提供vue、React、Angular、原生js等的支持。</p>
+<h3 id="31easyui">3.1.EasyUI</h3>
+<p>easyui是一种基于jQuery、Angular、Vue和React的用户界面插件集合。 功能齐全、但是页面非常简约，适合做办公类的应用。 官网<a href="https://www.jeasyui.net/">https://www.jeasyui.net/</a></p>
+<h3 id="32bootstrap">3.2.Bootstrap</h3>
+<p>支持多种语音，但是操作比较繁琐。中文网<a href="https://www.bootcss.com/">https://www.bootcss.com/</a></p>
+<h3 id="33layui">3.3.layui</h3>
+<p>Layui 是一套开源的 Web UI 组件库，采用自身轻量级模块化规范，遵循原生态的 HTML/CSS/JavaScript 开发模式，极易上手，拿来即用。 其风格简约，而内在丰盈，利于实现网页界面的快速构建。 国内做开源项目失败，已经转为完全的开源项目。 中文网<a href="https://layui.github.io/">https://layui.github.io/</a></p>
+<h3 id="34ant-designui">3.4.ant design【UI设计器】</h3>
+<p>Ant Design 源自蚂蚁金服体验技术部的后台产品开发。是基于 Ant Design 设计体系的 React UI 组件库，主要用于研发企业级中后台产品。 中文网<a href="https://ant.design/index-cn">https://ant.design/index-cn</a></p>
+<h3 id="35element-uiui">3.5.element ui【UI设计器】</h3>
+<p>是一套基于VUE2.0的桌面端组件库，ElementUI提供了丰富的组件帮助开发人员快速构建功能强大、风格统一的页面 中文网<a href="https://element.eleme.cn/#/zh-CN">https://element.eleme.cn/#/zh-CN</a></p>
+<h2 id="4">4.前端组件</h2>
+<h3 id="41">4.1.图表</h3>
+<ul>
+<li>highcharts： https://www.highcharts.com.cn/</li>
+<li>echarts： https://echarts.apache.org/zh/index.html</li>
+</ul>
+<h2 id="5nodejs">5.node.js</h2>
+<h3 id="51">5.1.介绍</h3>
+<p>Node.js 就是运行在服务端的 JavaScript。 Node.js 是一个基于 Chrome JavaScript 运行时建立的一个平台。</p>
+<p>官网： <a href="https://nodejs.org/zh-cn/">https://nodejs.org/zh-cn/</a></p>
+<p>NPM是随同NodeJS一起安装的包管理工具，能解决NodeJS代码部署上的很多问题，常见的使用场景有以下几种：</p>
+<ul>
+<li>允许用户从NPM服务器下载别人编写的第三方包到本地使用。</li>
+<li>允许用户从NPM服务器下载并安装别人编写的命令行程序到本地使用。</li>
+<li>允许用户将自己编写的包或命令行程序上传到NPM服务器供别人使用。</li>
+</ul>
+<p>我们可能不会用到nodejs，但是npm是前端的重要的使用工具</p>
+<pre class="codehilite"><code>npm install
+npm run build ## 自定义后面的构建内容，命令会不同
+npm config get registry #查看仓库地址
+npm config set registry http://registry.npm.taobao.org/repository/npm-public # 切换阿里源
+</code></pre>
+
+<h3 id="52">5.2.多版本管理</h3>
+<ul>
+<li>nvm下载: <a href="https://github.com/coreybutler/nvm-windows/releases">https://github.com/coreybutler/nvm-windows/releases</a></li>
+<li>安装教程：<a href="http://www.manongjc.com/detail/26-nbmqbsbnrxxzspj.html">http://www.manongjc.com/detail/26-nbmqbsbnrxxzspj.html</a></li>
+</ul>
+<pre class="codehilite"><code>下载版本：nvm install 16
+切换版本：nvm use 16
+</code></pre>
+
+<h3 id="53">5.3.依赖引入流程</h3>
+<ul>
+<li>npm install命令输入 &gt;</li>
+<li>检查node_modules目录下是否存在指定的依赖 &gt;</li>
+<li>如果已经存在则不必重新安装 &gt;</li>
+<li>若不存在，继续下面的步骤 &gt;</li>
+<li>向 registry（本地电脑的.npmrc文件里有对应的配置地址）查询模块压缩包的网址 &gt;</li>
+<li>下载压缩包，存放到根目录里的.npm目录里 &gt;</li>
+<li>解压压缩包到当前项目的node_modules目录中。</li>
+</ul>
+<h2 id="6">6.性能优化</h2>
+<p><a href="https://mp.weixin.qq.com/s/jK2j281Ymo2vimY8DyL6pw">京东亿级体量微信小程序优化实践</a></p>
+<h2 id="_1">经典的配色方案</h2>
+<p><img alt="img" src="assets/images/1.前端基础_5273.gif" /> <img alt="img" src="assets/images/1.前端基础_6080.gif" /> <img alt="img" src="assets/images/1.前端基础_36.gif" /> <img alt="img" src="assets/images/1.前端基础_9906.gif" /> <img alt="img" src="assets/images/1.前端基础_7341.gif" /> <img alt="img" src="assets/images/1.前端基础_5005.gif" /> <img alt="img" src="assets/images/1.前端基础_5654.gif" /> <img alt="img" src="assets/images/1.前端基础_743.gif" /> <img alt="img" src="assets/images/1.前端基础_9334.gif" /> <img alt="img" src="assets/images/1.前端基础_7703.gif" /> <img alt="img" src="assets/images/1.前端基础_3542.gif" /> <img alt="img" src="assets/images/1.前端基础_3632.gif" /> <img alt="img" src="assets/images/1.前端基础_8735.gif" /> <img alt="img" src="assets/images/1.前端基础_5920.gif" /></p>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/14.%E5%89%8D%E7%AB%AF%E6%8A%80%E6%9C%AF/%E5%89%8D%E7%AB%AF%E5%9F%BA%E7%A1%80.html">https://lucksnow1989.github.io/article/14.前端技术/前端基础.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_2">资源文件</h2>
+<h3 id="_3">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/1.前端基础_9638.jpg" /></li>
+<li><img alt="图片" src="assets/images/1.前端基础_5273.gif" /></li>
+<li><img alt="图片" src="assets/images/1.前端基础_6080.gif" /></li>
+<li><img alt="图片" src="assets/images/1.前端基础_36.gif" /></li>
+<li><img alt="图片" src="assets/images/1.前端基础_9906.gif" /></li>
+<li><img alt="图片" src="assets/images/1.前端基础_7341.gif" /></li>
+<li><img alt="图片" src="assets/images/1.前端基础_5005.gif" /></li>
+<li><img alt="图片" src="assets/images/1.前端基础_5654.gif" /></li>
+<li><img alt="图片" src="assets/images/1.前端基础_743.gif" /></li>
+<li><img alt="图片" src="assets/images/1.前端基础_9334.gif" /></li>
+<li><img alt="图片" src="assets/images/1.前端基础_7703.gif" /></li>
+<li><img alt="图片" src="assets/images/1.前端基础_3542.gif" /></li>
+<li><img alt="图片" src="assets/images/1.前端基础_3632.gif" /></li>
+<li><img alt="图片" src="assets/images/1.前端基础_8735.gif" /></li>
+<li><img alt="图片" src="assets/images/1.前端基础_5920.gif" /></li>
+</ul>
+<h3 id="_4">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_5">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/5.云原生&amp;云服务/">返回分类</a></li>
+</ul>
+<h2 id="_6">标签</h2>
+<p><code>5.云原生&amp;云服务</code> <code>1.前端基础</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

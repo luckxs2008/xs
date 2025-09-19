@@ -1,0 +1,521 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.Python - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">1.Python</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-17 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 5.云原生&云服务
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="1python">1.Python</h1>
+<h1 id="1python_1">1.Python</h1>
+<h2 id="1">1.基础</h2>
+<p>跟着廖雪峰学习python即可：<a href="https://www.liaoxuefeng.com/">https://www.liaoxuefeng.com/</a></p>
+<p>开发工具：推荐 pycharm</p>
+<p>基本语法：</p>
+<ul>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/1%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95.html">1基本语法</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/2%E5%9F%BA%E6%9C%AC%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B.html">2基本数据类型</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/3%E8%BF%90%E7%AE%97%E7%AC%A6.html">3运算符</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/4%E6%8E%A7%E5%88%B6%E8%AF%AD%E5%8F%A5.html">4控制语句</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/6%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84.html">6数据结构</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/7%E6%A8%A1%E5%9D%97.html">7模块</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/8%E6%96%87%E4%BB%B6.html">8文件</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/9%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86.html">9异常处理</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/10%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1.html">10面向对象</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/11%E6%A0%87%E5%87%86%E5%BA%93.html">11标准库</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/12CGI.html">12CGI</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/13%E6%95%B0%E6%8D%AE%E5%BA%93.html">13数据库</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/14%E7%BD%91%E7%BB%9C%E7%BC%96%E7%A8%8B.html">14网络编程</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/15%E5%A4%9A%E7%BA%BF%E7%A8%8B.html">15多线程</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/16json.html">16json</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/16XML%E8%A7%A3%E6%9E%90.html">16XML解析</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/17%E6%97%B6%E9%97%B4.html">17时间</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/18%E9%AB%98%E7%BA%A7%E8%AF%AD%E6%B3%95%E7%B3%96.html">18高级语法糖</a></li>
+<li><a href="/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/19%E7%88%AC%E8%99%AB.html">19爬虫</a></li>
+</ul>
+<h2 id="2pip">2.pip</h2>
+<h3 id="21">2.1.介绍</h3>
+<p>pip 是一个通用的 Python 包管理工具。提供了对 Python 包的查找、下载、安装、卸载的功能。</p>
+<p>官网：<a href="https://pypi.org/">https://pypi.org/</a></p>
+<p>可以在官网查看python支持的库有哪些</p>
+<h3 id="22">2.2.自行安装</h3>
+<p>pip 已内置于 Python 3.4 和 2.7 及以上版本，其他版本需另行安装。</p>
+<p>在ubuntu下pip需要自行安装</p>
+<ul>
+<li>python3：sudo apt install python3-pip</li>
+<li>python2：sudo apt install python2-pip</li>
+</ul>
+<p>注：安装前最好sudo apt-get update一下</p>
+<h3 id="23">2.3.安装库的目录</h3>
+<p>可通过pip3 和 pip分别为python3.5和python2.7安装各自的库</p>
+<p>python的可执行文件的目录一般在/usr/bin下，通过apt-get安装的应用一般会在这个目录。自行安装的一般在/usr/local/bin下</p>
+<pre class="codehilite"><code>python3.5的自带库目录在
+/usr/lib/python3/dist-packages
+/usr/lib/python3.5/
+
+python2.7的自带库目录在
+/usr/lib/python2.6/dist-packages
+/usr/lib/python2.7/
+
+通过pip安装的模块目录在
+/usr/local/lib/python3.5/dist-packages
+
+
+/usr/local/lib/python2.7/site-packages
+或者
+/usr/local/lib/python2.7/dist-packages
+</code></pre>
+
+<h3 id="24">2.4.常用参数</h3>
+<p>1.参数的帮助文档</p>
+<pre class="codehilite"><code>C:\Users\zhangxue&gt;pip
+
+Usage:
+  pip &lt;command&gt; [options]
+
+Commands:
+  install                     Install packages.
+  download                    Download packages.
+  uninstall                   Uninstall packages.
+  freeze                      Output installed packages in requirements format.
+  list                        List installed packages.
+  show                        Show information about installed packages.
+  check                       Verify installed packages have compatible dependencies.
+  config                      Manage local and global configuration.
+  search                      Search PyPI for packages.
+  wheel                       Build wheels from your requirements.
+  hash                        Compute hashes of package archives.
+  completion                  A helper command used for command completion.
+  help                        Show help for commands.
+
+General Options:
+  -h, --help                  Show help.
+  --isolated                  Run pip in an isolated mode, ignoring environment variables and user configuration.
+  -v, --verbose               Give more output. Option is additive, and can be used up to 3 times.
+  -V, --version               Show version and exit.
+  -q, --quiet                 Give less output. Option is additive, and can be used up to 3 times (corresponding to
+                              WARNING, ERROR, and CRITICAL logging levels).
+  --log &lt;path&gt;                Path to a verbose appending log.
+  --proxy &lt;proxy&gt;             Specify a proxy in the form [user:passwd@]proxy.server:port.
+  --retries &lt;retries&gt;         Maximum number of retries each connection should attempt (default 5 times).
+  --timeout &lt;sec&gt;             Set the socket timeout (default 15 seconds).
+  --exists-action &lt;action&gt;    Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup,
+                              (a)bort).
+  --trusted-host &lt;hostname&gt;   Mark this host as trusted, even though it does not have valid or any HTTPS.
+  --cert &lt;path&gt;               Path to alternate CA bundle.
+  --client-cert &lt;path&gt;        Path to SSL client certificate, a single file containing the private key and the
+                              certificate in PEM format.
+  --cache-dir &lt;dir&gt;           Store the cache data in &lt;dir&gt;.
+  --no-cache-dir              Disable the cache.
+  --disable-pip-version-check
+                              Don't periodically check PyPI to determine whether a new version of pip is available for
+                              download. Implied with --no-index.
+  --no-color                  Suppress colored output
+</code></pre>
+
+<p>2.常用参数</p>
+<pre class="codehilite"><code>1、判断是否已安装pip：
+    pip --version     # Python2.x 版本命令
+    pip3 --version    # Python3.x 版本命令
+2、显示版本和路径：pip --version
+3、安装包：
+    pip install SomePackage              # 最新版本
+    pip install SomePackage==1.0.4       # 指定版本
+    pip install 'SomePackage&gt;=1.0.4'     # 最小版本
+4、升级包：pip install --upgrade SomePackage（升级指定的包，通过使用==, &gt;=, &lt;=, &gt;, &lt; 来指定一个版本号。）
+5、卸载包：pip uninstall SomePackage
+6、搜索包：pip search SomePackage
+7、查看指定包的详细信息：pip show -f SomePackage
+8、列出已安装的包：pip list
+</code></pre>
+
+<h3 id="25">2.5.离线安装</h3>
+<p>1.需要再一个有网络的环境下载安装包</p>
+<pre class="codehilite"><code>pip download -d 路径 包名 -i 镜像
+
+pip download -d ./pandas pandas -i https://pypi.tuna.tsinghua.edu.cn/simple/
+</code></pre>
+
+<p>2.在路径文件夹中创建 requirements.txt 文件，在里面写入要安装的包名。例如</p>
+<pre class="codehilite"><code>pandas-2.2.2-cp35-cp35m-manylinux1_x86_64.whl
+</code></pre>
+
+<p>3.将pandas文件夹打包好上传到目标服务器。解压后执行安装命令</p>
+<pre class="codehilite"><code>pip install -r requirements.txt
+</code></pre>
+
+<h3 id="26">2.6.常见问题</h3>
+<p>问题1：connection timeout</p>
+<p>若由于一些局域网的原因，使用 pip 出现 "connection timeout"，连接超时可以使用国内的镜像网站下载：</p>
+<pre class="codehilite"><code>阿里云 http://mirrors.aliyun.com/pypi/simple/
+中国科技大学 https://pypi.mirrors.ustc.edu.cn/simple/
+豆瓣(douban) http://pypi.douban.com/simple/
+清华大学 https://pypi.tuna.tsinghua.edu.cn/simple/
+中国科学技术大学 http://pypi.mirrors.ustc.edu.cn/simple/
+
+pip install -i http://pypi.douban.com/simple --trusted-host pypi.douban.com packagename # packagename是要下载的包的名字
+</code></pre>
+
+<p>问题2：Permission denied</p>
+<p>Could not install packages due to an EnvironmentError: [Errno 13] Permission denied: ‘/usr/local/lib/python3.5/dist-packages/pylab.py' Consider using the <code>--user</code> option or check the permissions.</p>
+<p>我们在实际工作中，一会不允许使用root权限，这就导致我们无法正常安装python的包。解决方案有以下2个：</p>
+<pre class="codehilite"><code>1、sudo pip3安装。但是需要有root权限
+sudo pip3获取了管理员权限，把第三方包安装在/usr/local/lib/python3.5/dist-packages/路径下，可供任何用户使用。
+
+2、pip3 --user安装
+根据报错信息提示，可以使用 pip3 install 包名 --user 的方法进行安装。
+该包自动安装在/home/用户名/.local/lib/python3.5/site-packages/路径下，仅供该用户使用。
+</code></pre>
+
+<h2 id="3">3.实现原理</h2>
+<p>不同于Java，现在很多开发语言把高级的数据结构封装到了虚拟机中，对用户是黑盒不用关系。</p>
+<p><a href="https://flaggo.github.io/python3-source-code-analysis/">Python 3.7 的源码分析</a></p>
+<p>1.列表实现原理</p>
+<p><a href="https://blog.csdn.net/cqcre/article/details/128017074">深度解密 Python 列表的实现原理</a></p>
+<p>列表的结构和Java的ArrayList一样，通过数组和设置最大容量实现，让元素超过容量则创建新数组，copy旧数据过去，实现扩容。</p>
+<p>2.字典实现原理</p>
+<p><a href="https://cloud.tencent.com/developer/article/1831479">python 字典实现的原理与探析</a></p>
+<p>hash桶：也就是 数组 + 数组。结构比较复杂</p>
+<p>3.垃圾回收</p>
+<p><a href="https://blog.51cto.com/u_13536788/3230434">Python 垃圾回收</a></p>
+<h2 id="4">4.项目管理工具</h2>
+<h3 id="uv">UV</h3>
+<p>uv是一个用 Rust 编写的极快的 Python 包和项目管理器。源码： <a href="https://github.com/astral-sh/uv">https://github.com/astral-sh/uv</a></p>
+<p>环境相关命令</p>
+<pre class="codehilite"><code>1. 创建虚拟环境：uv venv create myenv
+2. 激活虚拟环境：uv venv activate myenv
+3. 列出所有虚拟环境：uv venv list
+4. 删除虚拟环境 ：uv venv remove myenv
+</code></pre>
+
+<p>依赖管理</p>
+<pre class="codehilite"><code>1. 安装依赖:  uv install requests
+   此命令可安装 `requests` 包，还可以指定版本，像 `uv install requests==2.28.1` 这样。
+2. 安装项目所有依赖：uv install
+   在项目根目录运行该命令，会依据 `pyproject.toml` 或者 `requirements.txt` 文件来安装所有依赖。
+3. 卸载依赖：uv uninstall requests
+4. 更新依赖：uv update requests
+   运行此命令可将 `requests` 包更新到最新版本。若要更新所有依赖，可使用 `uv update`。
+</code></pre>
+
+<p>其他命令</p>
+<pre class="codehilite"><code>1. 初始化新项目：uv init
+   该命令会在当前目录初始化一个新的 Python 项目，同时创建 `pyproject.toml` 文件。
+
+2. 运行自定义脚本：uv run test
+假定 pyproject.toml 文件中有如下配置：
+toml
+[tool.uv.scripts]
+test = &quot;pytest&quot;
+</code></pre>
+
+<h3 id="hatch">Hatch</h3>
+<p>Hatch 是一个综合性的 Python 项目管理工具，提供了虚拟环境管理、依赖管理、项目构建和发布等功能。它使用 <code>hatch.toml</code> 文件来配置项目，可以方便地管理多个 Python 版本和环境。</p>
+<ul>
+<li>安装：可以通过 <code>pip</code> 进行安装：</li>
+</ul>
+<p><code>pip install hatch</code>
+- 使用示例：创建一个新的 Python 项目可以使用如下命令：</p>
+<p><code>hatch new myproject</code></p>
+<h3 id="pdm">PDM</h3>
+<p>PDM 是一个现代的 Python 包管理工具，采用了 <code>PEP 582</code> 规范，允许在项目根目录下创建一个本地的 <code>__pypackages__</code> 目录来存储包，而不需要创建虚拟环境。 它支持依赖解析、版本锁定和项目发布等功能。</p>
+<ul>
+<li>安装：通过以下命令安装：</li>
+</ul>
+<p><code>pip install pdm</code>
+- 使用示例：在项目中添加依赖：</p>
+<p><code>pdm add requests</code></p>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/13.%E8%84%9A%E6%9C%AC%E8%AF%AD%E8%A8%80/python/1.python.html">https://lucksnow1989.github.io/article/13.脚本语言/python/1.python.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_1">资源文件</h2>
+<h3 id="_2">图片资源</h3>
+<ul>
+<li>暂无图片资源</li>
+</ul>
+<h3 id="_3">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_4">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/5.云原生&amp;云服务/">返回分类</a></li>
+</ul>
+<h2 id="_5">标签</h2>
+<p><code>5.云原生&amp;云服务</code> <code>1.Python</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

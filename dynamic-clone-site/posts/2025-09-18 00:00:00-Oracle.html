@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oracle - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">Oracle</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-18 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 7.数据库
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="oracle">Oracle</h1>
+<h1 id="oracle_1">Oracle</h1>
+<h2 id="_1">学习笔记</h2>
+<ul>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91Oracle/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/1oracle%E5%9F%BA%E6%9C%AC%E4%BB%8B%E7%BB%8D.txt">1oracle基本介绍.txt</a></li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91Oracle/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/2oracle%E5%9F%BA%E7%A1%80.txt">2oracle基础.txt</a></li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91Oracle/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/3%E5%8D%95%E8%A1%8C%E5%87%BD%E6%95%B0.txt">3单行函数.txt</a></li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91Oracle/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/4%E5%AD%90%E6%9F%A5%E8%AF%A2%E3%80%81%E8%A7%86%E5%9B%BE%E3%80%81%E7%BA%A6%E6%9D%9F.txt">4子查询、视图、约束.txt</a></li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91Oracle/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/5oracle%E5%AF%B9%E8%B1%A1%E3%80%81%E9%9B%86%E5%90%88%E8%BF%90%E7%AE%97%E3%80%81%E5%88%86%E7%BA%A7%E5%8F%96%E5%9B%9E.txt">5oracle对象、集合运算、分级取回.txt</a></li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91Oracle/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/6--1PLSQL%E8%AF%AD%E6%B3%95%E3%80%81%E6%B8%B8%E6%A0%87%E4%B8%8E%E5%AD%98%E5%82%A8%E8%BF%87%E7%A8%8B.txt">6–1PLSQL语法、游标与存储过程.txt</a></li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91Oracle/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/6--2%E8%A7%A6%E5%8F%91%E5%99%A8.txt">6–2触发器.txt</a></li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91Oracle/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/6plsql%E7%BC%96%E7%A8%8B.txt">6plsql编程.txt</a></li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91Oracle/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/7%E3%80%90%E7%AC%AC%E4%B8%89%E6%96%B9%E5%B7%A5%E5%85%B7%E3%80%91%E5%85%B3%E4%BA%8Eplsqldeveloper.txt">7【第三方工具】关于plsqldeveloper.txt</a></li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91Oracle/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/8oracle%E7%94%A8%E6%88%B7%E5%92%8C%E6%9D%83%E9%99%90.txt">8oracle用户和权限.txt</a></li>
+</ul>
+<h2 id="_2">问题</h2>
+<ul>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91Oracle/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/oracle%E4%B8%8EMySQL%E5%AD%97%E6%AE%B5%E5%88%9B%E5%BB%BA%E6%97%B6%E6%B3%A8%E6%84%8F.txt">oracle与MySQL字段创建时注意.txt</a></li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91Oracle/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/oracle%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4.txt">oracle基本命令.txt</a></li>
+<li><a href="/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91Oracle/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/oracle%E6%97%B6%E9%97%B4%E5%87%BD%E6%95%B0.txt">oracle时间函数.txt</a></li>
+<li><a href="assets/docs/Oracle_2451.docx">plsql编程练习题.docx</a></li>
+</ul>
+<h2 id="_3">高可用方案</h2>
+<p>Oracle提供了多种高可用性解决方案，包括 Oracle RAC、Data Guard等。 高可用性体系结构要求数据库和数据库客户端具有快速故障切换功能。所以提供了Oracle数据库驱动层面上的客户端故障切换功能，主要的功能包括重试连接、自动故障检测和故障转移等。 Oracle数据库提供了将数据库故障切换与故障切换过程集成的功能，故障切换过程在数据库故障切换后几秒钟内自动将客户端重定向到新的主数据库。</p>
+<p>故障转移的工作流程如下：</p>
+<ol>
+<li>客户端连接时的故障转移，服务器端和客户端无需任何配置，缺省情况下即被开启，即failover=yes</li>
+<li>客户端的连接请求会逐个尝试列出的VIP，直到连接成功为止，如果所有不可连接，返回错误</li>
+<li>客户端已经建立后，服务器端实例或节点故障，都将导致客户端必须重新发起新的连接请求</li>
+</ol>
+<h3 id="oracle-rac">Oracle RAC</h3>
+<h3 id="oracle-data-guard">Oracle Data Guard</h3>
+<ul>
+<li><a href="http://blog.itpub.net/29785807/viewspace-2854651/">Oracle Data Guard简介</a></li>
+</ul>
+<h3 id="oracle-goldengateogg">Oracle GoldenGate(OGG)</h3>
+<p>数据传输工具，本质就是一种日志级别的ETL工具。</p>
+<ul>
+<li><a href="https://blog.csdn.net/qq_42629988/article/details/121923847">Oracle GoldenGate(OGG)详细概述</a></li>
+<li><a href="http://www.360doc.com/content/22/1207/09/1720440_1059278889.shtml">Oracle GoldenGate(OGG)基础知识整理</a></li>
+</ul>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/7.%E6%95%B0%E6%8D%AE%E5%BA%93/%E3%80%90%E5%85%B3%E7%B3%BB%E5%9E%8B%E3%80%91Oracle/Oracle.html">https://lucksnow1989.github.io/article/7.数据库/【关系型】Oracle/Oracle.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_4">资源文件</h2>
+<h3 id="_5">图片资源</h3>
+<ul>
+<li>暂无图片资源</li>
+</ul>
+<h3 id="_6">文档资源</h3>
+<ul>
+<li><a href="assets/docs/Oracle_2451.docx">文档</a></li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_7">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/7.数据库/">返回分类</a></li>
+</ul>
+<h2 id="_8">标签</h2>
+<p><code>7.数据库</code> <code>Oracle</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

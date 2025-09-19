@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.过滤器 - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">5.过滤器</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-17 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 5.云原生&云服务
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="5">5.过滤器</h1>
+<h1 id="5_1">5.过滤器</h1>
+<h2 id="_1">一、编写过滤的步骤</h2>
+<p>1、编写一个类，实现javax.servlet.Filter接口，这样的类一般称之为过滤器类</p>
+<pre class="codehilite"><code>public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) 
+        throws IOException, ServletException {
+    System.out.println(&quot;FilterDemo1拦截了&quot;);
+    chain.doFilter(request, response);//放行
+}
+</code></pre>
+
+<p>2、在web.xml中进行配置，要拦截哪些资源。</p>
+<pre class="codehilite"><code>&lt;filter&gt;
+    &lt;filter-name&gt;FilterDemo1&lt;/filter-name&gt;
+    &lt;filter-class&gt;cn.itcast.filter.FilterDemo1&lt;/filter-class&gt;
+&lt;/filter&gt;
+&lt;filter-mapping&gt;
+    &lt;filter-name&gt;FilterDemo1&lt;/filter-name&gt;
+    &lt;url-pattern&gt;/*&lt;/url-pattern&gt;
+&lt;/filter-mapping&gt;
+</code></pre>
+
+<h2 id="_2">二、过滤器的执行过程</h2>
+<p>多个过滤器的拦截顺序是按照web.xml中filter-mapping元素的出现顺序进行拦截的。 过滤器只会被初始化一次，应用被加载时就完成了初始化。</p>
+<h2 id="_3">三、</h2>
+<ol>
+<li>全部过滤 /*</li>
+<li>过滤以do结尾 *.do</li>
+<li>过滤资源文件 <em>.css,</em>.js,<em>.html,</em>.jsp等</li>
+</ol>
+<h2 id="_4">四、案例</h2>
+<p>1.设置编码</p>
+<pre class="codehilite"><code>@Override
+public void doFilter(ServletRequest req, ServletResponse resp, FilterChain chain) 
+        throws IOException, ServletException {
+
+    HttpServletRequest request = (HttpServletRequest) req;
+    HttpServletResponse response = (HttpServletResponse) resp;
+
+    request.setCharacterEncoding(encoding);
+    response.setContentType(&quot;text/html;charset=UTF-8&quot;);
+
+    System.out.println(&quot;Filter前&quot;);
+    chain.doFilter(request, response);//放行
+    System.out.println(&quot;Filter后&quot;);
+}
+</code></pre>
+
+<p>2.设置静态资源缓存时间</p>
+<pre class="codehilite"><code>@WebFilter(filterName=&quot;NeedCacheFilter&quot;, urlPatterns = {&quot;*.html&quot;,&quot;*.js&quot;,&quot;*.css&quot;}, 
+    initParams = {
+        @WebInitParam(name = &quot;html&quot;, value = &quot;1&quot;),// value是缓存的时间
+        @WebInitParam(name = &quot;css&quot;, value = &quot;1&quot;),
+        @WebInitParam(name = &quot;js&quot;, value = &quot;1&quot;) 
+    }
+)
+public class NeedCacheFilter implements Filter {
+    private FilterConfig filterConfig;
+    @Override
+    public void destroy() {
+    }
+    @Override
+    public void doFilter(ServletRequest req, ServletResponse resp,
+            FilterChain chain) throws IOException, ServletException {
+        HttpServletRequest request = (HttpServletRequest) req;
+        HttpServletResponse response = (HttpServletResponse) resp;
+        // 获取html、css、js各自的缓存时间，如果没有，给个默认值是1小时
+        String value = null;
+        String uri = request.getRequestURI();// /day19/index.html
+        String extendName = uri.substring(uri.lastIndexOf(&quot;.&quot;) + 1);
+
+        if (&quot;html&quot;.equals(extendName)) {// 访问的html资源
+            value = filterConfig.getInitParameter(&quot;html&quot;);
+        } else if (&quot;css&quot;.equals(extendName)) {// 访问的css资源
+            value = filterConfig.getInitParameter(&quot;css&quot;);
+        } else if (&quot;js&quot;.equals(extendName)) {// 访问的js资源
+            value = filterConfig.getInitParameter(&quot;js&quot;);
+        }
+        if (value != null) {
+            int time = Integer.parseInt(value);
+            response.setDateHeader(&quot;Expires&quot;, System.currentTimeMillis() + time * 60 * 60 * 1000);
+        }
+        System.out.println(111);
+        chain.doFilter(request, response);
+        System.out.println(222);
+    }
+
+    @Override
+    public void init(FilterConfig config) throws ServletException {
+        this.filterConfig = config;
+    }
+}
+</code></pre>
+
+<p>3.控制动态资源(Servlet JSP)不要缓存的过滤器</p>
+<pre class="codehilite"><code>@WebFilter(filterName=&quot;NoCacheFilter&quot;, urlPatterns = {&quot;/servlet/*&quot;,&quot;*.jsp&quot;})
+public class NoCacheFilter implements Filter {
+    public void destroy() {
+    }
+    public void doFilter(ServletRequest req, ServletResponse resp,
+            FilterChain chain) throws IOException, ServletException {
+        HttpServletRequest request = (HttpServletRequest)req;
+        HttpServletResponse response = (HttpServletResponse)resp;
+        response.setHeader(&quot;Expires&quot;, &quot;-1&quot;);
+        response.setHeader(&quot;Cache-Control&quot;, &quot;no-cache&quot;);
+        response.setHeader(&quot;Pragma&quot;, &quot;no-cache&quot;);
+        chain.doFilter(request, response);
+    }
+    public void init(FilterConfig filterConfig) throws ServletException {
+    }
+}
+</code></pre>
+
+<p>4.(敏感词)脏话过滤器</p>
+<p>5.全站默认全部压缩</p>
+<p>6.HTML特殊符号过滤器</p>
+<h2 id="_5">五、过滤器的高级配置</h2>
+<p>filter默认只过滤REQUEST(请求)</p>
+<pre class="codehilite"><code>&lt;filter-mapping&gt;
+    &lt;filter-name&gt;FilterDemo3&lt;/filter-name&gt;
+    &lt;url-pattern&gt;/*&lt;/url-pattern&gt;
+    &lt;dispatcher&gt;REQUEST&lt;/dispatcher&gt; 默认情况。如果写了另外一种情况，默认的就没有了
+    &lt;dispatcher&gt;FORWARD&lt;/dispatcher&gt;--&gt;过滤转发
+    &lt;dispatcher&gt;INCLUDE&lt;/dispatcher&gt;--&gt;过滤动态包含
+    &lt;dispatcher&gt;ERROR&lt;/dispatcher&gt;--&gt;过滤页面错误
+&lt;/filter-mapping&gt;
+</code></pre>
+
+<h2 id="_6">六、多个过滤器的执行顺序</h2>
+<ol>
+<li>在xml的配置文件中，有上至下的执行，</li>
+<li>在注解中，按类名称（不是配置filter-那么，是class文件的名称）a-z的顺序。</li>
+</ol>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/2.JavaEE/5.%E8%BF%87%E6%BB%A4%E5%99%A8.html">https://lucksnow1989.github.io/article/2.JavaEE/5.过滤器.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_7">资源文件</h2>
+<h3 id="_8">图片资源</h3>
+<ul>
+<li>暂无图片资源</li>
+</ul>
+<h3 id="_9">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_10">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/5.云原生&amp;云服务/">返回分类</a></li>
+</ul>
+<h2 id="_11">标签</h2>
+<p><code>5.云原生&amp;云服务</code> <code>5.过滤器</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

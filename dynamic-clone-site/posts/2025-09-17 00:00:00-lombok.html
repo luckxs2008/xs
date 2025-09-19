@@ -1,0 +1,497 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lombok - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">lombok</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-17 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 5.云原生&云服务
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="lombok">lombok</h1>
+<h1 id="lombok_1">lombok</h1>
+<p>在我们 Java 项目里面，有很多 Java Bean 需要为每个属性生成 get/ set 方法，增删改属性都需要维护这些 get/ set 方法甚是麻烦。 今天给大家介绍一款能帮助我们简化这些代码的神器：Lombok！有了这个神器，你的 Java Bean 类的代码量至少可以省一半。</p>
+<h2 id="1lombok">1.什么是Lombok？</h2>
+<p>官网<a href="https://projectlombok.org/">https://projectlombok.org/</a></p>
+<blockquote>
+<p>Project Lombok is a java library that automatically plugs into your editor and build tools, spicing up your java. Never write another getter or equals method again. Early access to future java features such as val, and much more.</p>
+</blockquote>
+<p>翻译过来就是说，Lombok项目是一个 Java 库，它能够自动嵌入到你的 IDE 编辑器和编译工具中。有了它，你再也不用写 getter 或者 equals 方法了， 还有 val 特性等。</p>
+<p>总之，有了这个家伙，可以省掉很多代码的编写，大大减少了工作量和维护的难度。</p>
+<h2 id="2lombok">2.使用Lombok</h2>
+<h3 id="21">2.1.安装插件和配置依赖</h3>
+<p><img alt="image" src="assets/images/lombok_9152.jpeg" /></p>
+<p>如上图所示，Lombok支持所有主流的 IDE 开发工具及编译构建工具。在 IDEA 中安装 Lombok 插件，这样在使用 Lombok 的时候就不会编译报错。 下面是 Maven 的依赖配置，在用 Maven 打包的时候也能自动生成需要的代码。</p>
+<pre class="codehilite"><code>&lt;dependency&gt;
+    &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
+    &lt;artifactId&gt;lombok&lt;/artifactId&gt;
+    &lt;version&gt;1.18.10&lt;/version&gt;
+    &lt;scope&gt;provided&lt;/scope&gt;
+&lt;/dependency&gt;
+</code></pre>
+
+<h3 id="22">2.2.常用注解</h3>
+<pre class="codehilite"><code>@Getter and @Setter
+@FieldNameConstants
+@ToString
+@EqualsAndHashCode
+@AllArgsConstructor, @RequiredArgsConstructor and @NoArgsConstructor
+@Log, @Log4j, @Log4j2, @Slf4j, @XSlf4j, @CommonsLog, @JBossLog, @Flogger
+@Data
+@Builder
+@Singular
+@Delegate
+@Value
+@Accessors
+@Wither
+@SneakyThrows
+from Intellij 14.1 @val
+from Intellij 15.0.2 @var
+from Intellij 14.1 @var
+from Intellij 2016.2 @UtilityClass
+Lombok config system
+Code inspections
+Refactoring actions (lombok and delombok)
+</code></pre>
+
+<h3 id="23tostring">2.3.<a href="https://github.com/ToString">@ToString</a></h3>
+<p>作用于类，覆盖默认的toString()方法，可以通过of属性限定显示某些字段，通过exclude属性排除某些字段。</p>
+<p><code>@ToString(of = {"name", "birth"}, exclude = {"id"})</code></p>
+<h3 id="24noargsconstructorrequiredargsconstructor-allargsconstructor">2.4.NoArgsConstructor,RequiredArgsConstructor, AllArgsConstructor</h3>
+<p>作用于类上，用于生成构造函数。有staticName、access等属性。</p>
+<p>staticName属性一旦设定，将采用静态方法的方式生成实例，access属性可以限定访问权限。</p>
+<h3 id="25log">2.5.<a href="https://github.com/Log">@Log</a></h3>
+<p>作用于类上，生成日志变量。针对不同的日志实现产品，有不同的注解：<a href="https://github.com/Log4j">@Log4j</a>, <a href="https://github.com/Log4j2">@Log4j2</a>, <a href="https://github.com/Slf4j">@Slf4j</a>, <a href="https://github.com/XSlf4j">@XSlf4j</a>, <a href="https://github.com/CommonsLog">@CommonsLog</a>, <a href="https://github.com/JBossLog">@JBossLog</a>, <a href="https://github.com/Flogger">@Flogger</a></p>
+<h3 id="26cleanup">2.6.<a href="https://github.com/Cleanup">@Cleanup</a></h3>
+<p>自动关闭资源，针对实现了java.io.Closeable接口的对象有效，如：典型的IO流对象</p>
+<pre class="codehilite"><code>public static void main(String[] args) throws Exception {
+    @Cleanup BufferedOutputStream bos = new BufferedOutputStream(new
+    FileOutputStream(&quot;D://a.txt&quot;));
+    bos.write(&quot;123&quot;.getBytes());
+    bos.flush();
+}
+</code></pre>
+
+<p>通过反编译后，发现内容就是我们常见的关闭方式</p>
+<p><img alt="image" src="assets/images/lombok_9098.png" /></p>
+<h3 id="27accessors">2.7.<a href="https://github.com/Accessors">@Accessors</a></h3>
+<pre class="codehilite"><code>@Data
+//@Accessors(chain = true)// 链式调用--调用set方法
+//@Accessors(fluent = true)//  链式调用--调用字段的简单方法(没有get/set方法)
+@Accessors(chain = true, prefix = &quot;f&quot;)//  使用prefix属性，getter和setter方法会忽视属性名的指定前缀（遵守驼峰命名）
+public class UserDto5 {
+
+    private Long fId;
+
+    private String fName;
+
+    private Date fBirth;
+
+    public static void main(String[] args) {
+        //@Accessors(chain = true)// 链式调用--调用set方法
+        //UserDto5 user = new UserDto5().setId(2L).setName(&quot;paty&quot;).setBirth(new Date());
+
+        //@Accessors(fluent = true)//  链式调用--调用字段的简单方法
+        //UserDto5 user = new UserDto5().id(2L).name(&quot;paty&quot;).birth(new Date());
+
+        //@Accessors(chain = true, prefix = &quot;f&quot;)//  使用prefix属性，getter和setter方法会忽视属性名的指定前缀（遵守驼峰命名）
+        UserDto5 user = new UserDto5().setId(2L).setName(&quot;paty&quot;).setBirth(new Date());
+
+        System.out.println(user);
+    }
+}
+</code></pre>
+
+<h3 id="28sneakythrows">2.8.<a href="https://github.com/SneakyThrows">@SneakyThrows</a></h3>
+<p>可以对受检异常进行捕捉并抛出，可以写的方法上面</p>
+<h3 id="29nonnull">2.9.<a href="https://github.com/NonNull">@NonNull</a></h3>
+<p>用在属性上，用于字段的非空检查，如果传入到 set 方法中的值为空，则抛出空指针异常，该注解也会生成一个默认的构造方法。</p>
+<h2 id="3">3.案例</h2>
+<h3 id="31">3.1.案例一——实体类</h3>
+<pre class="codehilite"><code>@Data // @Data 相当于后面全部注解 @code @Getter @Setter @RequiredArgsConstructor @ToString @EqualsAndHashCode
+@AllArgsConstructor// 全部字段的构造数据
+@NoArgsConstructor//  没有部字段的构造数据
+@Accessors(chain = true)//链式风格
+public class UserDto {
+
+    private Long id;
+
+    private String name;
+
+    private Date birth; 
+
+    public static void main(String[] args) {
+        // 全部字段的构造数据
+        UserDto u1 = new UserDto(1L, &quot;tom&quot;, new Date());
+        System.out.println(u1);
+
+        // 没有部字段的构造数据
+        UserDto u2 = new UserDto();
+        System.out.println(u2);
+
+        // 链式风格
+        u1.setId(2L).setName(&quot;paty&quot;).setBirth(new Date());
+        System.out.println(u1);
+    }
+
+}
+</code></pre>
+
+<h3 id="32">3.2.案例二——静态构造方法</h3>
+<pre class="codehilite"><code>@Data 
+@RequiredArgsConstructor(staticName = &quot;ofName&quot;)//静态构造方法
+@Accessors(chain = true)//也支持链式调用
+public class UserDto2 {
+
+    private Long id;
+
+    @NonNull// 如果静态构造函数中有些字段是必须传入的话，可以使用NonNull进行处理。
+    private String name;
+
+    private Date birth; 
+
+    public static void main(String[] args) {
+        UserDto2 user = UserDto2.ofName(&quot;张三&quot;).setBirth(new Date()).setId(1L);
+        System.out.println(user);
+    }
+
+}
+</code></pre>
+
+<h3 id="33builder">3.3.案例三——builder模式</h3>
+<pre class="codehilite"><code>@Data
+@Builder// builder 模式
+public class UserDto3 {
+
+    private Long id;
+
+    private String name;
+
+    private Date birth; 
+
+    public static void main(String[] args) {
+        UserDto3 user = UserDto3.builder()
+            .id(1L).name(&quot;Tom&quot;).birth(new Date())
+            .build();
+        System.out.println(user);
+    }
+
+}
+</code></pre>
+
+<h2 id="4">4.常见问题</h2>
+<h3 id="41generating-equalshashcode-implementation-but-without-a-call-to-superclass">4.1.Generating equals/hashCode implementation but without a call to superclass</h3>
+<p><a href="https://blog.csdn.net/qq_42449963/article/details/118440341">https://blog.csdn.net/qq_42449963/article/details/118440341</a></p>
+<p>当我们给一个继承了父类的子类上使用<a href="https://github.com/Data">@Data</a> <a href="https://github.com/ToString">@ToString</a> <a href="https://github.com/EqualsAndHashCode">@EqualsAndHashCode</a> 注解时，IDE 会警告</p>
+<p>Generating equals/hashCode implementation but without a call to superclass</p>
+<p>意思是，该注解在实现 ToString EqualsAndHashCode 方法时，不会考虑父类的属性，通过反编译的源码也是可以看到他是没有对父类的字段进行比较的</p>
+<p>解决</p>
+<pre class="codehilite"><code>在类上添加@EqualsAndHashCode(callSuper = true)注解
+</code></pre>
+
+<h2 id="5">5.实现原理</h2>
+<h3 id="51">5.1.实现原理</h3>
+<p>在使用 javac 编译器时（netbeans，maven，gradle），Lombok 会以 annotation processor 方式运行。 Javac 会以 SPI 方式加载所有 jar 包中 META-INF/services/javax.annotation.processing.Processor 文件所列举的类， 并以 annotation processor 的方式运行它。对于 Lombok，这个类是 lombok.launch.AnnotationProcessorHider$AnnotationProcessor ， 当它被 javac 加载创建后，会执行 init 方法，在这个方法中会启动一个特殊的类加载器 ShadowClassLoader ， 加载同 jar 包下所有以 .SCL.lombok 结尾的类（Lombok 为了对 IDE 隐藏这些类，所以不是通常地以 .class 结尾）。 其中就包含各式各样的 handler 。每个 handler 申明并处理一种注解，比如 <a href="https://github.com/Getter">@Getter</a> 对应 HandleGetter 。</p>
+<p>委派给 handler 时，Lombok Annotation Processor 会提供一个被注解节点的Abstract Syntax Tree (AST)节点对象， 它可能是一个方法、属性或类。在 handler 中 可以对这个 AST 进行修改，之后编译器将从被修改后的 AST 生成字节码。</p>
+<p>不同编译器的语法树结构不同，所以需要分别实现。</p>
+<ul>
+<li>Javac Handler</li>
+<li>Eclipse Handler</li>
+<li>lombok-intellij-plugin Handler</li>
+</ul>
+<p>原理<a href="/article/1.Java%E5%9F%BA%E7%A1%80/3.JDK%E7%89%B9%E6%80%A7.html#3JSR">/article/1.Java基础/3.JDK特性.html#3JSR</a></p>
+<h3 id="52lombok">5.2.自定义Lombok注解</h3>
+<p><a href="https://blog.csdn.net/qq_42563471/article/details/127890125">自定义Lombok注解</a></p>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/9.%E5%BC%80%E6%BA%90/lombok.html">https://lucksnow1989.github.io/article/9.开源/lombok.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_1">资源文件</h2>
+<h3 id="_2">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/lombok_9152.jpeg" /></li>
+<li><img alt="图片" src="assets/images/lombok_9098.png" /></li>
+</ul>
+<h3 id="_3">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_4">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/5.云原生&amp;云服务/">返回分类</a></li>
+</ul>
+<h2 id="_5">标签</h2>
+<p><code>5.云原生&amp;云服务</code> <code>lombok</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

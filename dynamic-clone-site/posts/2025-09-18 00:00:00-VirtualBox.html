@@ -1,0 +1,686 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VirtualBox - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">VirtualBox</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-18 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 7.数据库
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="virtualbox">VirtualBox</h1>
+<h1 id="virtualbox_1">VirtualBox</h1>
+<ul>
+<li><a href="https://www.zhihu.com/topic/19597193/hot">知乎VirtualBox专题</a></li>
+<li><a href="http://www.xitong86.com/article/upanjc/3648.html">UltraISO软碟通制作U盘启动盘</a></li>
+</ul>
+<p>PS: 正常情况下不推荐导出虚拟机再导入到别的机器上。因为不同的宿主机之间的硬件配置、操作系统、软件版本等各方面都可能存在差异，容易出现问题。 推荐的做法是重新安装与配置。</p>
+<h2 id="1">1.介绍</h2>
+<h3 id="11vmm">1.1.vmm技术</h3>
+<p>云计算是构建在虚拟化技术之上的，虚拟化技术可以实现资源池化和弹性扩展，将服务器的CPU、内存、磁盘等资源进行集中管理。 通过集中式的管理将资源动态按需分配，提供资源的利用率。</p>
+<p>重要角色：</p>
+<ul>
+<li>宿主机：在一个物理机上运行多个虚拟机，这个物理机就是宿主机</li>
+<li>客户机：运行的虚拟机就是客户机</li>
+</ul>
+<p>虚拟化技术：</p>
+<ol>
+<li>它是物理服务器与虚拟机的中间层。</li>
+<li>在服务器启动时负责给每个虚拟机分配适量的CPU、内存、磁盘、网络等资源。并加载所有虚拟机的 Guest OS。</li>
+<li>负责协调所有虚拟机共享访问一套底层硬件资源。</li>
+<li>
+<p>主流的Hypervisor有Hyper-V、Vmware、KVM、 Xen等。</p>
+</li>
+<li>
+<p>完全虚拟化：在客户操作系统看来，客户机操作系统察觉不到是运行在一个虚拟平台上，完全虚拟化的虚拟平台和现实平台是一样的， 这样的虚拟平台可以运行现有的操作系统，无须对操作系统进行任何修改，因此这种方式 被称为完全虚拟化; 但是VMM需要能够正确处理所有可能的指令。</p>
+</li>
+<li>半虚拟化：客户机操作系统知道其运行在虚拟平台上，并且会去主动适应;这样的虚拟平台需要对所运行的客户机操作系统进行修改使之适应虚拟环境。 因此这种方式被称为半虚拟化;因此VMM不需要处理所有的指令。通常认为半虚拟化的性能要高于完全虚拟化</li>
+</ol>
+<p>常见的三种架构</p>
+<ul>
+<li>裸金属架构。由硬件级别直接管理资源实现的虚拟化。性能最好，实现难度也打。例子：vmware vsphere</li>
+<li>宿主架构。运行在操作系统之上。例子：kvm、VirtualBox、vmware workstation</li>
+<li>混合架构。裸金属架构的一种升级，通过在硬件层面上虚拟出一个虚拟机进行资源的管理，通过这个特权的虚拟机进行虚拟环境的创建与管理。比如Xen</li>
+</ul>
+<h3 id="12">1.2.常见的虚拟化技术</h3>
+<p><a href="https://www.zhihu.com/question/289843223/answer/2852809831">除了 VirtualBox 和 VMware，还有么有更好更优秀的虚拟机软件？</a></p>
+<ul>
+<li>VMware Workstation。是一款功能强大的桌面虚拟计算机软件</li>
+<li>Vmware Fusion。Mac OS 上提供的个人版虚拟机</li>
+<li>VirtualBox。德国InnoTek软件公司出品的自由及开放源代码的虚拟机软件，现由甲骨文公司进行开发。个人和企业版都免费</li>
+<li>Parallels Desktop。在Mac上面模拟windows运行环境，用来运行windows的应用</li>
+<li>Microsoft Hyper-V。微软提供的虚拟化支持，windows server自带的虚拟化工具，不支持GPU。</li>
+<li>QEMU。可执行硬件虚拟化的开源仿真器，不仅仅是虚拟机，更是机器模拟器</li>
+<li>kvm。KVM本身是一个内核模块，它导出了一系列的接口到用户空间，用户态程序可以使用这些接口创建虚拟机。通常与QEMU一起实现几乎物理机性能的虚拟化</li>
+</ul>
+<p>通常：</p>
+<ul>
+<li>vmware vsphere是商业应用级别的软件。</li>
+<li>kvm会被作为一般的后端服务器的虚拟化技术，作为一个开源的技术与vmware vsphere对标</li>
+<li>桌面应用可使用VirtualBox 和 VMware个人版。</li>
+</ul>
+<h2 id="2">2.常用命令</h2>
+<p>处理使用界面操作外，我们还可以使用命令进行操作。从而实现虚拟机的自动化运维。</p>
+<p>1.创建虚拟机</p>
+<pre class="codehilite"><code>## 1.导入虚拟机
+VBoxManage import &lt;ova_path&gt; --vsys 0 --vmname &lt;vm_name&gt; --basefolder &lt;import_folder&gt;
+  参数：
+  1. ova_path     ova文件的全路径
+  2. vm_name      自定义的客户机名称
+  3. import_folder    安装的目录。该目录必须是空目录
+</code></pre>
+
+<p>2.启动/关闭虚拟机</p>
+<pre class="codehilite"><code>## 1.启动
+  VBoxManage startvm &lt;vm_name&gt; -type &lt;start_type&gt;
+  参数：
+  1. vm_name      客户机名称
+  2. start_type   启动类型。
+      --type separate 是 有界面启动
+      --type headless 是 无界面启动
+      --type vrdp     是 开启虚拟机并开启远程桌面连接的支持
+
+  例如：VBoxManage startvm centos-node1 -type headless
+  Waiting for VM &quot;centos-node1&quot; to power on...
+  VM &quot;centos-node1&quot; has been successfully started.
+
+## 2.关闭虚拟机
+  VBoxManage controlvm &lt;vm_name&gt; acpipowerbutton
+
+## 3.强制关闭虚拟机
+  VBoxManage controlvm &lt;vm_name&gt; poweroff
+</code></pre>
+
+<p>3.查看内容</p>
+<pre class="codehilite"><code>## 1.查看有哪些虚拟机
+  VBoxManage list vms
+
+  &quot;centos-node1&quot; {e692b664-1f53-42c4-b68b-24076ff2b899}
+  &quot;centos-node2&quot; {03dbac75-f008-4099-8a7a-a428488dea21}
+  &quot;centos-node3&quot; {649acb2d-3349-43c7-901b-8298b6d58d03}
+
+## 2.查看虚拟的详细信息【非常详细】
+  VBoxManage list vms --long
+
+## 3.查看运行着的虚拟机
+  VBoxManage list runningvms
+
+## 4.获取桥接的网卡
+  VBoxManage list hostifs
+
+## 5.查看虚拟机信息【与 list vms --long 命令的内容一样】
+  VBoxManage showvminfo &lt;vm_name&gt;
+</code></pre>
+
+<p>4.修改</p>
+<pre class="codehilite"><code>## 1.修改资源
+memory：VBoxManage modifyvm &lt;vm_name&gt; --memory &lt;use_memory&gt;
+cpu：VBoxManage modifyvm &lt;vm_name&gt; --cpus {use_cpu}
+
+## 2.一个虚拟机可以设置多个网卡 &lt;1-N&gt;  表示网卡的顺序
+设置桥接：VBoxManage modifyvm &lt;vm_name&gt; --nic&lt;1-N&gt; none|null|nat|bridged|intnet|hostonly|generic|natnetwork
+设置桥接：VBoxManage modifyvm &lt;vm_name&gt; --bridgeadapter&lt;1-N&gt; none|&lt;devicename&gt;
+
+## 3.改变虚拟机的远程连接端口,用于多个vbox虚拟机同时运行
+  VBoxManage controlvm &lt;vm_name&gt; vrdpprot &lt;ports&gt;
+
+## 4.删除虚拟机
+  VBoxManage unregistervm  &lt;vm_name&gt; --delete
+</code></pre>
+
+<h2 id="3">3.网络设置</h2>
+<h3 id="31">3.1.网络模式</h3>
+<h4 id="311network-address-translation-nat">3.1.1.Network Address Translation (NAT) 网络地址转发</h4>
+<p>这个一般是VirtualBox的默认网络模式,特点是可以直接访问外网,但是不能访问host主机,host主机当然也不能访问到虚拟机了.这是一个由VirtualBox分配的私有网络,如果需要它的一些端口对外部可见,我们可以添加一些转发规则.</p>
+<table>
+<thead>
+<tr>
+<th>机器</th>
+<th>IP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>host主机</td>
+<td>192.168.1.2</td>
+</tr>
+<tr>
+<td>虚拟机1</td>
+<td>10.0.2.15</td>
+</tr>
+<tr>
+<td>虚拟机2</td>
+<td>10.0.2.15</td>
+</tr>
+<tr>
+<td>虚拟机3</td>
+<td>10.0.2.15</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="image" src="assets/images/VirtualBox_2642.png" /></p>
+<p>在主机启动ssh连接客户端，连接选择127.0.0.1，端口2222。见图连接上了</p>
+<p><img alt="image" src="assets/images/VirtualBox_3046.png" /></p>
+<p><img alt="image" src="assets/images/VirtualBox_2926.png" /></p>
+<h4 id="312bridged-networking">3.1.2.Bridged networking 桥接网卡</h4>
+<p>可以满足虚拟机中的所有网络需求,通过使用host主机的网卡,直接连到host网络,此时的虚拟机就和真正的机器一样.虚拟机可以访问外网,可以访问host主机.host主机也可以访问虚拟机.</p>
+<table>
+<thead>
+<tr>
+<th>机器</th>
+<th>IP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>host主机</td>
+<td>192.168.1.2</td>
+</tr>
+<tr>
+<td>虚拟机1</td>
+<td>192.168.1.2</td>
+</tr>
+<tr>
+<td>虚拟机2</td>
+<td>192.168.1.3</td>
+</tr>
+<tr>
+<td>虚拟机3</td>
+<td>192.168.1.4</td>
+</tr>
+</tbody>
+</table>
+<h4 id="313internal-networking">3.1.3.Internal networking 内部网络</h4>
+<p>顾名思义,就是虚拟机内部之间通讯的网络,不能访问host,也不能访问外网</p>
+<table>
+<thead>
+<tr>
+<th>机器</th>
+<th>IP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>host主机</td>
+<td>192.168.1.2</td>
+</tr>
+<tr>
+<td>虚拟机1</td>
+<td>123.124.125.12</td>
+</tr>
+<tr>
+<td>虚拟机2</td>
+<td>123.124.125.13</td>
+</tr>
+<tr>
+<td>虚拟机3</td>
+<td>123.124.125.14</td>
+</tr>
+</tbody>
+</table>
+<h4 id="314host-only-networking">3.1.4.Host-only networking 仅主机</h4>
+<p>看名字就知道了,这个网络模式只有host主机可以访问虚拟机,虚拟机可以访问host主机,但是虚拟机是不可以访问外网的.</p>
+<p>NAT模式和仅主机模式,我们都可以在VirtualBox的全局设定中去添加并且设置一些我们需要的参数,</p>
+<p>比如设置仅主机的IP,这样我们可以直接这个网关下的IP访问到我们的虚拟机</p>
+<p><img alt="image" src="assets/images/VirtualBox_6721.png" /></p>
+<table>
+<thead>
+<tr>
+<th>机器</th>
+<th>IP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>host主机</td>
+<td>192.168.1.2</td>
+</tr>
+<tr>
+<td>虚拟机1</td>
+<td>192.168.10.2</td>
+</tr>
+<tr>
+<td>虚拟机2</td>
+<td>192.168.10.3</td>
+</tr>
+<tr>
+<td>虚拟机3</td>
+<td>192.168.10.4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32ubuntu">3.2.ubuntu中的网络设置</h3>
+<p>我们常用的大概也就这些,现在我们来说说具体在ubuntu中如何设置</p>
+<h4 id="321">3.2.1.桥接</h4>
+<p>这是最简单的一种方式,直接使你的ubuntu虚拟机和你的host主机是在同一个路由里面的,虚拟机可以访问外网和host主机.</p>
+<p>不过这种方式有一个前提,是你得有路由器.这样才能让路由器分配ip</p>
+<p>如果是我们使用的无线网卡,或者我们没有任何路由器,只是在本机无网络的情况下开发呢?我们就需要使用仅主机模式了</p>
+<h4 id="322nat">3.2.2.NAT网络转发 + 仅主机</h4>
+<p>个人认为这是最理想的一种方式了,首先在我们安装ubuntu的时候,VirtualBox就默认给我们安装了一个NAT网络转发的网卡,这个就让虚拟机可以访问外网了,但是不能访问host主机,host主机也不能访问到虚拟机.所以我们需要再添加一块网卡,设置一个仅主机的网络模式,这样双网卡,就实现了我们想要的效果了.</p>
+<p>我们首先要在VirtualBox全局设置里面添加一个仅主机的网络,并设置一下网关</p>
+<p><img alt="image" src="assets/images/VirtualBox_3833.png" /></p>
+<p>然后在设置ubuntu虚拟机,增加一块网卡</p>
+<p><img alt="image" src="assets/images/VirtualBox_4919.png" /></p>
+<p>在ubuntu中配置新添加的网卡</p>
+<p>sudo vim /etc/network/interfaces</p>
+<p>修改这个文件成下面这样的</p>
+<p><img alt="image" src="assets/images/VirtualBox_4427.png" /></p>
+<p>我试了重启网卡没有效果,就直接重启ubuntu系统了</p>
+<p>sudo reboot</p>
+<p>host主机连接ubuntu,IP就是我们刚才新添加的那个网卡的IP</p>
+<p>ssh lwt@192.168.10.100</p>
+<p><img alt="image" src="assets/images/VirtualBox_4675.png" /></p>
+<p>基本上这样配置足以满足我们的开发需求了</p>
+<h3 id="33ip">3.3.配置固定IP</h3>
+<p>VirtualBox 设置当前虚拟机的网络 桥接模式</p>
+<p>这样虚拟机与宿主机，处于同一个网段中，可以相互访问</p>
+<h2 id="4">4.常见问题</h2>
+<h3 id="41cannot-attach-medium-dxxxxxxvboxguestadditionsiso">4.1.Cannot attach medium ‘D:\XXXXXX\VBoxGuestAdditions.iso'</h3>
+<p>详细的错误信息如下：</p>
+<pre class="codehilite"><code>Cannot attach medium 'D:\\program\\VirtualBox\\VBoxGuestAdditions.iso'
+{83b35b10-8fa2-4b81-8187-b2fc212ded22}: medium is already associated
+with the current state of machine uuid{f36ac97e-4847-4390-89e9-e3296d5ed51d}!.
+</code></pre>
+
+<p>返回 代码:</p>
+<p>VBOX_E_OBJECT_IN_USE (0x80BB000C)</p>
+<p>组件:</p>
+<p>MediumWrap</p>
+<p>界面:</p>
+<p>IMedium {4afe423b-43e0-e9d0-82e8-ceb307940dda}</p>
+<p>解决办法：经过仔细观察，错误信息提示的很明显了</p>
+<ol>
+<li>打开系统所在位置C:\Users\Administrator\VirtualBox VMs\centos7-03\centos7-03.vbox</li>
+<li>备份旧文件</li>
+<li>修改，搜索VBoxGuestAdditions.iso，去掉DVDImages标签中的image标签</li>
+</ol>
+<p><img alt="image" src="assets/images/VirtualBox_9209.png" /></p>
+<p>4.重启virtualbox即可</p>
+<h3 id="42inte6">4.2.虚机复制后出现多个inte6</h3>
+<p>kvm在复制后，在ifconfig查看信息的时候发现出现了两个inte6的地址，其中一个为被克隆服务器的，另一个是新生成的。</p>
+<p>解决方案：将模板OS中的/etc/machine-id文件移走备份，并重新生成，之后再重启机器</p>
+<pre class="codehilite"><code>#查看当前此文件信息
+[root@localhost ~]# ll /etc/machine-id 
+-r--r--r--. 1 root root 33  6月 16 16:09 /etc/machine-id
+[root@localhost ~]# more /etc/machine-id 
+9d5ace5e1e714ee2bf8d830de29e7bc5
+
+#我移走它做好备份
+[root@localhost ~]# mkdir /baks
+[root@localhost ~]# cp /etc/machine-id /baks/ 
+[root@localhost ~]# rm -f /etc/machine-id 
+[root@localhost ~]# ll /etc/machine-id 
+ls: 无法访问 '/etc/machine-id': 没有那个文件或目录
+
+
+#重新创建这个文件
+[root@localhost ~]# systemd-machine-id-setup
+Initializing machine ID from random generator.
+[root@localhost ~]# ll /etc/machine-id 
+-r--r--r--. 1 root root 33  7月 29 13:16 /etc/machine-id
+[root@localhost ~]# more /etc/machine-id 
+4c8d90b2c5294743bf93d6b0408b2293
+[root@localhost ~]#
+</code></pre>
+
+<h3 id="43">4.3.增强功能</h3>
+<ol>
+<li>虚拟机内部系统与本地的文件拖拽必须安装 "增强功能"</li>
+<li>虚拟机内部系统分辨率修改必须安装 "增强功能"</li>
+</ol>
+<h3 id="44">4.4.数据盘扩容</h3>
+<p><a href="https://blog.csdn.net/qq_41805514/article/details/88826215">https://blog.csdn.net/qq_41805514/article/details/88826215</a></p>
+<h2 id="5-vdi">5.虚拟机文件 vdi 瘦身</h2>
+<p>vdi是Virtualbox在建立虚拟空间时的动态磁盘格式，相对于固定磁盘格式来说，它的最大好处在于在建立空间时速度较快，而且初始大小很小。但是缺点也是有的。相对于固定磁盘格式来说，速度较慢，并且当一个空间区域第一次被写入时，以后哪怕这部分空间的数据被移除了，但是增大的空间并不会减少…换言之这个vdi文件，它只会大不会小。</p>
+<h3 id="51">5.1.磁盘碎片整理，清理一下垃圾</h3>
+<p>一、如果客户机为Windows操作系统：</p>
+<ol>
+<li>下载SDelete工具，用于磁盘清零。https://docs.microsoft.com/zh-cn/sysinternals/downloads/sdelete</li>
+<li>以管理员模式（如果有）打开命令提示符，进入放置SDelete的文件夹内。</li>
+<li>执行以下命令开始清理未使用的空间，等待清理完成。 sdelete -z （或 sdelete -c -z C: ）</li>
+</ol>
+<p>二、如果客户机为Linux操作系统：（这里以Ubuntu 14.04 LTS为例）</p>
+<p>方法1：通过拷贝/dev/zero填充闲置空间</p>
+<pre class="codehilite"><code>sudo dd if=/dev/zero of=zero.fill
+sudo rm -f zero.fill
+</code></pre>
+
+<p>方法2：通过zerofree置零闲置空间</p>
+<p>有不少文档介绍使用remount根文件系统为ReadOnly的方法(init 1)，而这种方法在文件系统为ext4时无效。所以在这里我们采用另一种方式来实现。</p>
+<p>1、执行下面的命令安装zerofree sudo apt-get install zerofree -y</p>
+<p>2、重启系统，选择"Ubuntu高级选项"，启动到Recovery Mode，然后选择root。</p>
+<p>3、执行下面的命令：（/dev/sda1/ 需要替换成你的磁盘位置，换成 / 应该也OK）</p>
+<pre class="codehilite"><code>busybox mount -o ro,remount /dev/sda1
+zerofree /dev/sda1
+busybox mount -o rw,remount /dev/sda1
+</code></pre>
+
+<p>4、完成指令后关闭虚拟机</p>
+<h3 id="52">5.2.压缩文件</h3>
+<p>宿主机以管理员模式打开命令提示符，执行以下命令：（路径需要根据实际情况进行更改）</p>
+<p>cd /d "%ProgramFiles%\Oracle\VirtualBox"</p>
+<p>VboxManage modifyhd "%VDIPath%%Name%.vdi" –compact</p>
+<p>VBoxManage.exe modifyhd "D:\Program Files\vmISO\window\win10\win10.vdi" –compact</p>
+<p>等待进行到100%，便可以查看效果了。</p>
+<h3 id="53">5.3.常见问题</h3>
+<p>如果开始直接用VDI文件名，不成功；提示为：</p>
+<pre class="codehilite"><code>rocky@rocky-desktop:~/.VirtualBox/VDI$ VBoxManage modifyhd WinXP.vdi --compact
+VirtualBox Command Line Management Interface Version 2.2.2
+(C) 2005-2009 Sun Microsystems, Inc.
+All rights reserved.
+ERROR: Could not find a hard disk with location 'WinXP.vdi' in the media registry ('/home/rocky/.VirtualBox/VirtualBox.xml')
+Details: code VBOX_E_OBJECT_NOT_FOUND (0x80bb0001), component VirtualBox, interface IVirtualBox, callee nsISupports
+Context: &quot;FindHardDisk(Bstr(FilenameOrUuid), hardDisk.asOutParam())&quot; at line 415 of file VBoxManageDisk.cpp
+</code></pre>
+
+<p>我的这个VDI从vbox 1.5.2开始，存放目录中间改过多次，不知是否有关系。后改为使用UUID成功。</p>
+<p>虚拟机硬盘的UUID可以在~/.VirtualBox/VirtualBox.xml里找到。</p>
+<p>代码:</p>
+<pre class="codehilite"><code>VBoxManage modifyhd b5cf7595-9709-421e-a2b4-96c8683425c4 --compact
+VirtualBox Command Line Management Interface Version 2.2.2
+(C) 2005-2009 Sun Microsystems, Inc.
+All rights reserved.
+0%...10%...20%...30%...40%...50%...60%...70%...80%...
+</code></pre>
+
+<p>注：vdi文件的uuid可以从C:\Documents and Settings\用户名.VirtualBox文件夹下的VirtualBox.xml文件中查看，</p>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/16.Linux/VirtualBox.html">https://lucksnow1989.github.io/article/16.Linux/VirtualBox.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_1">资源文件</h2>
+<h3 id="_2">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/VirtualBox_2642.png" /></li>
+<li><img alt="图片" src="assets/images/VirtualBox_3046.png" /></li>
+<li><img alt="图片" src="assets/images/VirtualBox_2926.png" /></li>
+<li><img alt="图片" src="assets/images/VirtualBox_6721.png" /></li>
+<li><img alt="图片" src="assets/images/VirtualBox_3833.png" /></li>
+<li><img alt="图片" src="assets/images/VirtualBox_4919.png" /></li>
+<li><img alt="图片" src="assets/images/VirtualBox_4427.png" /></li>
+<li><img alt="图片" src="assets/images/VirtualBox_4675.png" /></li>
+<li><img alt="图片" src="assets/images/VirtualBox_9209.png" /></li>
+</ul>
+<h3 id="_3">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_4">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/7.数据库/">返回分类</a></li>
+</ul>
+<h2 id="_5">标签</h2>
+<p><code>7.数据库</code> <code>VirtualBox</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

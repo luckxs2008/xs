@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.娱乐 - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">4.娱乐</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-18 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 7.数据库
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="4">4.娱乐</h1>
+<h1 id="4_1">4.娱乐</h1>
+<h2 id="java">Java游戏</h2>
+<p>游戏下载：</p>
+<ul>
+<li><a href="https://www.jvgme.com/">https://www.jvgme.com/</a></li>
+<li><a href="http://java.52emu.cn/">http://java.52emu.cn/</a></li>
+<li><a href="https://iniche.cn/">https://iniche.cn/</a></li>
+<li><a href="http://jvgm.cn/">http://jvgm.cn/</a></li>
+<li><a href="https://java.owoemu.com/">https://java.owoemu.com/</a></li>
+<li><a href="http://j2mecloud.tpddns.cn:3092/">http://j2mecloud.tpddns.cn:3092/</a></li>
+<li><a href="https://app.cnmo.com/java/">https://app.cnmo.com/java/</a></li>
+</ul>
+<h3 id="_1">简乐互动</h3>
+<p><a href="https://baike.baidu.com/item/简乐互动/3451860">https://baike.baidu.com/item/简乐互动/3451860</a></p>
+<p>攻略：</p>
+<ul>
+<li><a href="assets/docs/4.娱乐_2197.docx">彩虹城堡1七彩宝石</a></li>
+<li><a href="assets/docs/4.娱乐_4005.docx">彩虹城堡2魔界双星</a></li>
+<li><a href="assets/docs/4.娱乐_9284.docx">彩虹城堡3命运的征程完美版详细攻略</a></li>
+<li><a href="assets/docs/4.娱乐_1481.docx">恶魔城RPG—血之召唤</a></li>
+<li><a href="assets/docs/4.娱乐_8585.docx">天使战纪香艳的追杀</a></li>
+<li><a href="assets/docs/4.娱乐_7823.pdf">女神转校生-心跳回忆</a></li>
+<li><a href="assets/docs/4.娱乐_9368.docx">战姬无双-花缭乱的全部结局和攻略</a></li>
+<li><a href="assets/docs/4.娱乐_3648.docx">幻想战国2完美结局</a></li>
+<li><a href="https://blog.csdn.net/weixin_32744173/article/details/114921153">仙侣情缘之麒麟劫-幻境攻略</a></li>
+</ul>
+<h3 id="_2">仙掌软件</h3>
+<p><a href="https://baike.baidu.com/item/仙掌软件">https://baike.baidu.com/item/仙掌软件</a></p>
+<ul>
+<li>满江红系列1~4</li>
+<li>怪兽仙境系列 2部</li>
+<li>七界传说系列 2部</li>
+<li>九天缥缈录系列 2部</li>
+<li>本大爷的青葱岁月</li>
+<li>山海经-情剑轩辕</li>
+<li>新绝代双骄</li>
+<li>真幻想三国志</li>
+<li>古龙群侠传</li>
+</ul>
+<h3 id="_3">拉阔</h3>
+<p>拉阔最著名的工作室当然就是午时三刻工作室。<a href="https://baike.baidu.com/item/拉阔">https://baike.baidu.com/item/拉阔</a></p>
+<ul>
+<li>《封神诀-仙界大战》</li>
+<li>《无情剑-了却红尘》</li>
+<li>《无情剑后传-梦断危情》</li>
+<li>《封魔录-斩妖问情》</li>
+<li>《幻神录-宿命情缘》</li>
+<li>《双龙传-风云天下》</li>
+<li>《山海伏妖录》</li>
+<li>《轩辕剑-天之痕》系列多部作品</li>
+<li>《天龙八部》</li>
+<li>《魔导纪元》</li>
+<li>《龙心》</li>
+<li>《侠缘I》</li>
+<li>《侠缘II》</li>
+<li>《小小武林》</li>
+<li>《口袋神兽三国志》</li>
+<li>《口袋神兽大闹天宫》</li>
+<li>《武当七侠》</li>
+<li>《火焰之纹章1圣火徽章》</li>
+<li>《火焰之纹章2纹章之谜》</li>
+<li>《火焰之纹章3纹章传说初章》</li>
+<li>《火焰之纹章3纹章传说第二章》</li>
+<li>《火焰之纹章3纹章传说终章》（注：区别于任天堂的火纹）</li>
+</ul>
+<h3 id="_4">上海井中月</h3>
+<p>神侣九天仙魔劫、醉剑逍遥征途天下、千世情天珠乾坤变、傲世九天千世奇缘、丧尸危机3之罪恶王朝、丧尸危机全城爆发、丧尸危机2自由之翼、君临天下之魔教教主</p>
+<h3 id="_5">华娱无线</h3>
+<p><a href="https://baike.baidu.com/item/华娱无线">https://baike.baidu.com/item/华娱无线</a></p>
+<ul>
+<li>三国猛将五部曲：三国猛将1赵云传、三国猛将2关羽传、三国猛将3典韦传、三国猛将4马超传、三国猛将5张飞传。</li>
+<li>宠物王国六部曲：：宠物王国蓝、宠物王国紫、宠物王国3金、宠物王国4白金、宠物王国5彩虹、宠物王国6烈火</li>
+<li>斩妖伏魔录四部曲：斩妖伏魔录、斩妖伏魔录2、斩妖伏魔录3、斩妖伏魔录4</li>
+<li>野人岛四部曲：超级野人岛、野人岛2宠物精灵、野人岛3时空之轮、野人岛4四季神器。</li>
+<li>水浒无双三部曲：水浒无双、水浒无双2、水浒无双3。</li>
+</ul>
+<h3 id="_6">华益天信</h3>
+<p>天劫变鬼泣剑灵、梦回三国、圣石记、武神侠客行、魔幻封神、剑问天下潇湘雪月、逸仙录、绝代双骄武林外传</p>
+<h3 id="_7">嘉丰永道</h3>
+<p><a href="https://baike.baidu.com/item/嘉丰永道">https://baike.baidu.com/item/嘉丰永道</a></p>
+<ul>
+<li>流星蝴蝶幻剑 1~3</li>
+<li>诛仙传说 1~3</li>
+<li>仙剑奇谭</li>
+</ul>
+<h3 id="_8">雅讯天地</h3>
+<p><a href="https://baike.baidu.com/item/雅讯天地">https://baike.baidu.com/item/雅讯天地</a></p>
+<ul>
+<li>三国群英杀-御龙飞天</li>
+<li>九阴真经-射雕英雄</li>
+<li>三国英杰之赵云传</li>
+<li>三国英杰传-赤壁之战</li>
+<li>仙剑奇谭-飘渺诛仙</li>
+</ul>
+<h3 id="e7play">e7play奥尔资讯</h3>
+<ul>
+<li>苍神录 1.1 ~ 1.3、2.1~2.8</li>
+<li>苍神录贰 上真龙觉醒 下龙鳞之怒</li>
+<li>苍神录外传-仓吾记 1~3</li>
+<li>苍神录序-极神传</li>
+<li>苍神录续-火凌之凰</li>
+<li>降魔师 上 下</li>
+<li>天卦伏魔录 1~4</li>
+</ul>
+<h2 id="fc">FC游戏</h2>
+<h3 id="_9">封神榜</h3>
+<ul>
+<li><a href="游戏/封神榜/FC封神榜%20药品功用%20法术功用%20人物装备.txt">FC封神榜 药品功用 法术功用 人物装备</a></li>
+<li><a href="/article/99.%E8%87%AA%E5%B7%B1/%E6%B8%B8%E6%88%8F/%E5%B0%81%E7%A5%9E%E6%A6%9C/FC%E5%B0%81%E7%A5%9E%E6%A6%9C%E6%94%BB%E7%95%A5%E9%9A%90%E8%97%8F%E7%89%A9%E5%93%81.txt">FC封神榜攻略隐藏物品</a></li>
+<li><a href="assets/docs/4.娱乐_6131.pdf">FC版《封神榜》全流程图文攻略</a></li>
+</ul>
+<p>同人重置版，非常不错，在TapTap</p>
+<ul>
+<li><a href="assets/docs/4.娱乐_6591.docx">封神外传修改方法</a></li>
+</ul>
+<h2 id="_10">小说</h2>
+<ul>
+<li>辰东：《圣墟》，《完美世界》，《遮天》，《长生界》，《神墓》，《不死不灭》</li>
+<li>我吃西红柿：《星峰传说》《寸芒》《星辰变》《盘龙》《九鼎记》《吞噬星空》《莽荒纪》《雪鹰领主》《飞剑问道》《沧元图》</li>
+<li>天蚕土豆：斗破苍穹，武动乾坤，大主宰，元尊</li>
+<li>耳根：仙逆，求魔，我欲封天，一念永恒，三寸人间</li>
+<li><a href="https://baike.baidu.com/item/%E4%BB%99%E9%80%86%E7%BC%96%E5%B9%B4%E5%8F%B2#2">仙逆编年史</a></li>
+<li>忘语：凡人修仙传，凡人修仙传-仙界篇</li>
+<li>梦入神机：佛本是道、黑山老妖、龙蛇演义、阳神、永生、圣王、星河大帝、龙符、点道为止</li>
+<li>心梦无痕：《七界传说正传》、 《七界传说后传》、《七界传说前传》</li>
+<li>其他</li>
+<li>大奉打更人</li>
+<li>雪中悍刀行</li>
+<li>庆余年</li>
+<li>飞升之后</li>
+<li>鬼吹灯（天下霸唱）</li>
+<li>盗墓笔记（南派三叔）</li>
+</ul>
+<h2 id="_11">影视动漫</h2>
+<p>【腾讯文档】影视： https://docs.qq.com/sheet/DQmhGQVJaT3RldUVy?tab=BB08J2</p>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/99.%E8%87%AA%E5%B7%B1/4.%E5%A8%B1%E4%B9%90.html">https://lucksnow1989.github.io/article/99.自己/4.娱乐.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_12">资源文件</h2>
+<h3 id="_13">图片资源</h3>
+<ul>
+<li>暂无图片资源</li>
+</ul>
+<h3 id="_14">文档资源</h3>
+<ul>
+<li><a href="assets/docs/4.娱乐_2197.docx">文档</a></li>
+<li><a href="assets/docs/4.娱乐_4005.docx">文档</a></li>
+<li><a href="assets/docs/4.娱乐_9284.docx">文档</a></li>
+<li><a href="assets/docs/4.娱乐_1481.docx">文档</a></li>
+<li><a href="assets/docs/4.娱乐_8585.docx">文档</a></li>
+<li><a href="assets/docs/4.娱乐_7823.pdf">文档</a></li>
+<li><a href="assets/docs/4.娱乐_9368.docx">文档</a></li>
+<li><a href="assets/docs/4.娱乐_3648.docx">文档</a></li>
+<li><a href="assets/docs/4.娱乐_6131.pdf">文档</a></li>
+<li><a href="assets/docs/4.娱乐_6591.docx">文档</a></li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_15">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/7.数据库/">返回分类</a></li>
+</ul>
+<h2 id="_16">标签</h2>
+<p><code>7.数据库</code> <code>4.娱乐</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

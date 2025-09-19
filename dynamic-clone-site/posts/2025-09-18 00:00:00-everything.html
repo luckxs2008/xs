@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>everything - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">everything</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-18 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 7.数据库
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="everything">everything</h1>
+<h1 id="everything_1">everything</h1>
+<h2 id="_1">搜索语法</h2>
+<p>常用查询</p>
+<pre class="codehilite"><code> 查询文本内容
+   txt|doc|java &quot;E:\1. Java\&quot; content:&quot;eth&quot;
+
+
+操作符:
+space   与 (AND)
+|   或 (OR)
+!   非 (NOT)
+&lt; &gt; 分组
+&quot; &quot; 搜索引号内的词组.
+
+通配符:
+*   匹配 0 个或多个字符.
+?   匹配 1 个字符.
+
+宏:
+quot:   双引号 (&quot;)
+apos:   单引号 (')
+amp:    与号 (&amp;)
+lt: 小于 (&lt;)
+gt: 大于 (&gt;)
+#&lt;n&gt;:   十进制 Unicode 字符 &lt;n&gt;.
+#x&lt;n&gt;:  十六进制 Unicode 字符 &lt;n&gt;.
+audio:  搜索音频文件.
+zip:    搜索压缩文件.
+doc:    搜索文档文件.
+exe:    搜索可执行文件.
+pic:    搜索图片文件.
+video:  搜索视频文件.
+
+修饰符:
+ascii:  启用快速 ASCII 大小写对比.
+case:   区分大小写.
+diacritics: 匹配变音标记.
+file:   仅匹配文件.
+folder: 仅匹配文件夹.
+noascii:    禁用快速 ASCII 大小写对比.
+nocase: 不区分大小写.
+nodiacritics:   不匹配变音标记.
+nofileonly: 仅不允许文件.
+nofolderonly:   仅不允许文件夹.
+nopath: 不匹配路径.
+noregex:    禁用正则表达式.
+nowfn:  不匹配完整文件名.
+nowholefilename:    不匹配完整文件名.
+nowholeword:    仅禁用全字匹配.
+nowildcards:    禁用通配符.
+noww:   仅禁用全字匹配.
+path:   匹配路径和文件名.
+regex:  启用正则表达式.
+utf8:   禁用快速 ASCII 大小写对比.
+wfn:    匹配完整文件名.
+wholefilename:  匹配完整文件名.
+wholeword:  仅匹配全字符.
+wildcards:  启用通配符.
+ww: 仅全字匹配.
+
+函数:
+album:&lt;text&gt;    搜索媒体专辑元数据.
+ansicontent:&lt;text&gt;  搜索 ANSI 格式文本内容.
+artist:&lt;text&gt;   搜索媒体艺术家元数据.
+attrib:&lt;attributes&gt; 搜索指定的文件属性的文件和文件夹.
+attribdupe: 搜索含有相同属性的文件和文件夹.
+attributes:&lt;attributes&gt; 搜索指定的文件属性的文件和文件夹.
+bitdepth:&lt;bitdepth&gt; 搜索指定像素密度的图片.
+child:&lt;filename&gt;    搜索包含匹配文件名文件的文件夹.
+childcount:&lt;count&gt;  搜索包含有指定数目子文件夹或文件的文件夹.
+childfilecount:&lt;count&gt;  搜索包含有指定数目文件的文件夹.
+childfoldercount:&lt;n&gt;    搜索包含有指定数目子文件的文件夹.
+comment:&lt;text&gt;  搜索媒体注释元数据.
+content:&lt;text&gt;  搜索文本内容.
+count:&lt;max&gt; 指定搜索结果最大值.
+dateaccessed:&lt;date&gt; 搜索指定访问时间的文件和文件夹.
+datecreated:&lt;date&gt;  搜索指定创建日期的文件和文件夹.
+datemodified:&lt;date&gt; 搜索指定修改日期的文件和文件夹.
+daterun:&lt;date&gt;  搜索指定打开时间的文件和文件夹.
+da:&lt;date&gt;   搜索指定访问时间的文件和文件夹.
+dadupe: 搜索含有相同访问时间的文件和文件夹.
+dc:&lt;date&gt;   搜索指定创建日期的文件和文件夹.
+dcdupe: 搜索含有相同创建时间的文件和文件夹.
+dimensions:&lt;w&gt;X&lt;h&gt;  搜索指定长宽的图片.
+dm:&lt;date&gt;   搜索指定修改日期的文件和文件夹.
+dmdupe: 搜索含有相同修改时间的文件和文件夹.
+dr:&lt;date&gt;   搜索指定打开时间的文件和文件夹.
+dupe:   搜索重复的文件名.
+empty:  搜索空文件夹.
+endwith:&lt;text&gt;  搜索以指定文本结尾的文件 (包含扩展名).
+ext:&lt;ext1;ext2;...&gt; 搜索和列表中指定的扩展名匹配的文件 (扩展名以分号分隔).
+filelist:&lt;fn1|fn2|...&gt;  搜索文件名列表中的文件.
+filelistfilename:&lt;name&gt; 搜索文件名列表中的文件和文件夹.
+frn:&lt;frn&gt;   搜索指定文件索引号的文件和文件夹.
+fsi:&lt;index&gt; 搜索指定盘符索引中文件或文件夹 (索引 0 表示 C 盘, 以此类推).
+genre:&lt;text&gt;    搜索媒体流派元数据.
+height:&lt;height&gt; 搜索指定像素高度的图片.
+infolder:&lt;path&gt; 搜索指定路径下的文件和文件夹 (不包含子文件夹).
+len:&lt;length&gt;    搜索和指定的文件名长度相匹配的文件和文件夹.
+namepartdupe:   搜索含有相同名称部分的文件和文件夹.
+orientation:&lt;type&gt;  搜索指定方向的图片 (水平或竖直).
+parent:&lt;path&gt;   搜索指定路径下的文件和文件夹 (不包含子文件夹).
+parents:&lt;count&gt; 搜索有指定数目父文件夹的文件和文件夹.
+rc:&lt;date&gt;   搜索指定最近修改日期的文件和文件夹.
+recentchange:&lt;date&gt; 搜索指定最近修改日期的文件和文件夹.
+root:   搜索没有父文件夹的文件和文件夹.
+runcount:&lt;count&gt;    搜索指定打开次数的文件和文件夹.
+shell:&lt;name&gt;    搜索已知的 Shell 文件夹名称, 包括子目录和文件.
+size:&lt;size&gt; 搜索指定大小的文件 (以字节为单位).
+sizedupe:   搜索大小重复的文件.
+startwith:&lt;text&gt;    搜索指定文本开头的文件.
+title:&lt;text&gt;    搜索媒体标题元数据.
+track:&lt;number&gt;  搜索指定音轨号的媒体文件.
+type:&lt;type&gt; 搜索指定的文件类型的文件和文件夹.
+utf16content:&lt;text&gt; 搜索 UTF-16 格式文本内容.
+utf16becontent:&lt;text&gt;   搜索 UTF-16 BE 格式文本内容.
+utf8content:&lt;text&gt;  搜索 UTF-8 格式文本内容.
+width:&lt;width&gt;   搜索指定像素宽度的图片.
+
+函数语法:
+function:value  等于某设定值.
+function:&lt;=value    小于等于某设定值.
+function:&lt;value 小于某设定值.
+function:=value 等于某设定值.
+function:&gt;value 大于某设定值.
+function:&gt;=value    大于等于某设定值.
+function:start..end 在起始值和终止值的范围内.
+function:start-end  在起始值和终止值的范围内.
+
+大小语法:
+size[kb|mb|gb]
+
+大小常数:
+empty
+tiny    0 KB &lt; 大小 &lt;= 10 KB
+small   10 KB &lt; 大小 &lt;= 100 KB
+medium  100 KB &lt; 大小 &lt;= 1 MB
+large   1 MB &lt; 大小 &lt;= 16 MB
+huge    16 MB &lt; 大小 &lt;= 128 MB
+gigantic    大小 &gt; 128 MB
+unknown
+
+日期语法:
+year
+month/year 或者 year/month 取决于本地设置
+day/month/year, month/day/year 或者 year/month/day 取决于本地设置
+YYYY[-MM[-DD[Thh[:mm[:ss[.sss]]]]]]
+YYYYMM[DD[Thh[mm[ss[.sss]]]]]
+
+日期常数:
+today
+yesterday
+tomorrow
+&lt;last|past|prev|current|this|coming|next&gt;&lt;year|month|week&gt;
+&lt;last|past|prev|coming|next&gt;&lt;x&gt;&lt;years|months|weeks|days|hours|minutes|mins|seconds|secs&gt;
+january|february|march|april|may|june|july|august|september|october|november|december
+jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec
+sunday|monday|tuesday|wednesday|thursday|friday|saturday
+sun|mon|tue|wed|thu|fri|sat
+unknown
+
+属性常数:
+A   存档
+C   压缩
+D   目录
+E   加密
+H   隐藏
+I   未索引的内容
+L   重解析点
+N   一般
+O   离线
+P   稀疏文件
+R   只读
+S   系统
+T   临时
+V   设备
+</code></pre>
+
+<p>正则表达式语法:</p>
+<pre class="codehilite"><code>a|b      匹配 a 或 b
+gr(a|e)y         匹配 gray 或 grey
+.        匹配任一字符
+[abc]        匹配任一字符: a 或 b 或 c
+[^abc]       匹配任一字符, 但不包括 a, b, c
+[a-z]        匹配从 a 到 z 之间的任一字符
+[a-zA-Z]         匹配从 a 到 z, 及从 A 到 Z 之间的任一字符
+^        匹配文件名的头部
+$        匹配文件名的尾部
+( )      匹配标记的子表达式
+\n       匹配第 nth 个标记的子表达式, nth 代表 1 到 9
+\b       匹配字词边界
+*        匹配前一项内容 0 或多次
+?        匹配前一项内容 0 或 1 次
++        匹配前一项内容 1 或多次
+*?       匹配前一项内容 0 或多次 (懒人模式)
++?       匹配前一项内容 1 或多次 (懒人模式)
+{x}      匹配前一项内容 x 次
+{x,}         匹配前一项内容 x 或多次
+{x,y}        匹配前一项内容次数介于 x 和 y 之间
+\        特殊转义字符
+</code></pre>
+
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/11.%E8%BE%85%E5%8A%A9%E5%BC%80%E5%8F%91/%E5%85%B6%E4%BB%96/everything.html">https://lucksnow1989.github.io/article/11.辅助开发/其他/everything.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_2">资源文件</h2>
+<h3 id="_3">图片资源</h3>
+<ul>
+<li>暂无图片资源</li>
+</ul>
+<h3 id="_4">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_5">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/7.数据库/">返回分类</a></li>
+</ul>
+<h2 id="_6">标签</h2>
+<p><code>7.数据库</code> <code>everything</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

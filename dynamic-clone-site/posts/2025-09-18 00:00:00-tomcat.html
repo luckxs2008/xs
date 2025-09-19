@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tomcat - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">tomcat</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-18 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 7.数据库
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="tomcat">tomcat</h1>
+<h1 id="tomcat_1">tomcat</h1>
+<h2 id="1">1.介绍</h2>
+<p>Tomcat服务器由Apache提供，开源免费。由于Sun和其他公司参与到了Tomcat的开发中，所以最新的JSP/Servlet规范总是能在Tomcat中体现出来。</p>
+<p>当前最新版本是Tomcat8，我们课程中使用Tomcat7。Tomcat7支持Servlet3.0，而Tomcat6只支持Servlet2.5！</p>
+<h2 id="2tomcat">2.Tomcat类加载</h2>
+<p><img alt="" src="assets/images/tomcat_3207.png" /></p>
+<p>Tomcat的类加载机制是什么样的？是否违反双亲委派机制？</p>
+<p>Tomcat并没有完全打破双亲委派模型，但它在某些场景下会打破双亲委派模型。</p>
+<p>Tomcat应用的类加载器，除了jdk原本的三层之外，构建了自己的一套类加载器：CommonClassloader-&gt;SharedClassloader-&gt;WebAppClassloader</p>
+<p>打破双亲委派场景：Tomcat 自定义类加载器在应用层级打破了双亲委派，主要体现在 WebAppClassloader</p>
+<ol>
+<li>正常双亲委派是优先委托父加载器进行加载，加载不到，子加载器才去加载。而WebAppClassloader是优先自己加载类，加载不到了才去委托给父加载器。</li>
+<li>每个WebAppClassloader中都可以加载同一个类，互不干扰。</li>
+</ol>
+<p>保留双亲委派的场景</p>
+<ol>
+<li>jdk核心类的加载任然符合双亲委派。</li>
+<li>Tomcat的公共类库由SharedClassloader加载，也是符合双亲委派。</li>
+</ol>
+<p>打破双亲委派的作用：应用隔离、热部署</p>
+<ol>
+<li>应用隔离。Tomcat可以部署多个应用，每个应用可能使用不同版本的某个第三方类，如果使用同一个父加载器可能出现类冲突。</li>
+<li>热部署。 当应用重新发布的时候，只需要卸载掉对应的WebAppClassloader，创建新的WebAppClassloader即可。</li>
+</ol>
+<p>保留双亲委派的作用</p>
+<ol>
+<li>确保程序的稳定性和安全性。会使用双亲委派模型来加载Java标准库和其他核心类库中的类</li>
+<li>提高热部署的效率。只打破应用的类加载，能确保公共类库记载性能，热部署时只需要加载单个WebAppClassloader而不是整个Tomcat。</li>
+</ol>
+<p>WebAppClassloader的应用：类覆盖机制。目的是为了可以灵活更改jar中的类，而不用修改和重新打包jar。加载顺序如下：</p>
+<ol>
+<li>WebAppClassloader加载类时，它会首先在当前Web应用程序的WEB-INF/classes目录中查找。</li>
+<li>如果没有找到，再去WEB-INF/lib目录下的JAR包中继续查找。</li>
+<li>如果还找不到，就委托给父类加载器去加载</li>
+</ol>
+<h2 id="3">3.学习资源</h2>
+<h3 id="31tomcat">3.1.Tomcat教程</h3>
+<p><a href="./tomcat/tomcat">tomcat教程.txt</a></p>
+<h3 id="32">3.2.虚拟主机的目录层次</h3>
+<h3 id="33tomcatdocx">3.3.Tomcat安装.docx</h3>
+<h3 id="34session">3.4.Session共享</h3>
+<h3 id="35">3.5.远程调试</h3>
+<p><a href="assets/docs/tomcat_7137.pdf">eclipse远程调试Tomcat方法</a></p>
+<h3 id="36tomcat">3.6.Tomcat常用配置</h3>
+<p><a href="./tomcat/Tomcat常用配置.sh">Tomcat常用配置</a></p>
+<h3 id="37tomcat7tomcat8txt">3.7.tomcat7和tomcat8编码问题.txt</h3>
+<p><a href="./tomcat/tomcat7和tomcat8编码问题.txt">tomcat7和tomcat8编码问题</a></p>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/6.web%E6%9C%8D%E5%8A%A1%E5%99%A8/tomcat.html">https://lucksnow1989.github.io/article/6.web服务器/tomcat.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_1">资源文件</h2>
+<h3 id="_2">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/tomcat_3207.png" /></li>
+</ul>
+<h3 id="_3">文档资源</h3>
+<ul>
+<li><a href="assets/docs/tomcat_7137.pdf">文档</a></li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_4">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/7.数据库/">返回分类</a></li>
+</ul>
+<h2 id="_5">标签</h2>
+<p><code>7.数据库</code> <code>tomcat</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

@@ -1,0 +1,1198 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.GitLab - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">3.GitLab</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-18 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 7.数据库
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="3gitlab">3.GitLab</h1>
+<h1 id="3gitlab_1">3.GitLab</h1>
+<ul>
+<li>官网首页：<a href="https://about.gitlab.com/">https://about.gitlab.com/</a></li>
+<li>官网文档：<a href="https://docs.gitlab.com/">https://docs.gitlab.com/</a></li>
+<li>官网安装【极狐】：<a href="https://about.gitlab.cn/install/">https://about.gitlab.cn/install/</a></li>
+<li>中文教程：<a href="https://www.cnblogs.com/sanduzxcvbnm/category/1777794.html">https://www.cnblogs.com/sanduzxcvbnm/category/1777794.html</a></li>
+<li><a href="https://mp.weixin.qq.com/s/aY-QJN2Fkp86ATdvqVvpZQ">美团代码托管平台的演进与实践</a></li>
+</ul>
+<p>GitLab，是一个利用 Ruby on Rails 开发的开源应用程序，实现一个自托管的Git项目仓库，可通过Web界面进行访问公开的或者私人项目安装。</p>
+<p>它拥有与GitHub类似的功能，能够浏览源代码，管理缺陷和注释。可以管理团队对仓库的访问，它非常易于浏览提交过的版本并提供一个文件历史库。</p>
+<p>团队成员可以利用内置的简单聊天程序（Wall）进行交流。它还提供一个代码片段收集功能可以轻松实现代码复用，便于日后有需要的时候进行查找。</p>
+<h2 id="1">1.安装</h2>
+<p>基于 CentOS 7 搭建 GitLab：<a href="https://cloud.tencent.com/developer/labs/lab/10288">https://cloud.tencent.com/developer/labs/lab/10288</a></p>
+<ul>
+<li>我们使用选择Gitlab官方提供的SaaS服务【与GitHub一样的服务】</li>
+<li>可以选择Gitlab的私有化部署服务–Gitlab极狐【分为收费版和免费版】</li>
+<li>也可以使用社区版【完全免费】</li>
+</ul>
+<p>大多是公司选择使用的都是社区版，本文档也是以社区版进行说明的。以下安装的环境是 centos7.4 cpu<em>4 mem</em>8</p>
+<h3 id="11">1.1.配置基础环境</h3>
+<ul>
+<li>配置yum源</li>
+</ul>
+<p>vim /etc/yum.repos.d/gitlab-ce.repo</p>
+<pre class="codehilite"><code>[gitlab-ce]
+name=Gitlab CE Repository
+baseurl=https://mirrors.tuna.tsinghua.edu.cn/gitlab-ce/yum/el$releasever/
+gpgcheck=0
+enabled=1
+</code></pre>
+
+<ul>
+<li>更新本地yum缓存</li>
+</ul>
+<pre class="codehilite"><code>yum makecache
+</code></pre>
+
+<ul>
+<li>安装 postfix</li>
+</ul>
+<p>GitLab 需要使用 postfix 来发送邮件。</p>
+<pre class="codehilite"><code>yum install -y postfix
+</code></pre>
+
+<p>打开 /etc/postfix/main.cf 文件，在第 119 行附近找到 inet_protocols = all，将 all 改为 ipv4</p>
+<pre class="codehilite"><code>inet_protocols = ipv4
+</code></pre>
+
+<p>启用并启动 postfix</p>
+<pre class="codehilite"><code>systemctl enable postfix
+systemctl start postfix
+</code></pre>
+
+<ul>
+<li>配置 swap 交换分区</li>
+</ul>
+<p>由于 GitLab 较为消耗资源，我们需要先创建交换分区，以降低物理内存的压力。</p>
+<p>在实际生产环境中，如果服务器配置够高，则不必配置交换分区。</p>
+<p>新建 2 GB 大小的交换分区：</p>
+<pre class="codehilite"><code>dd if=/dev/zero of=/root/swapfile bs=1M count=2048
+</code></pre>
+
+<p>格式化为交换分区文件并启用：</p>
+<pre class="codehilite"><code>mkswap /root/swapfile
+swapon /root/swapfile
+</code></pre>
+
+<p>添加自启用。打开 /etc/fstab 文件，在文件最后添加新的一行</p>
+<pre class="codehilite"><code>/root/swapfile swap swap defaults 0 0
+</code></pre>
+
+<h3 id="12">1.2.安装</h3>
+<ul>
+<li>安装GitLab社区版</li>
+</ul>
+<p>yum install gitlab-ce #自动安装最新版本</p>
+<p>注：若需安装指定版本，则添加版本号即可，即yum install gitlab-ce-x.x.x</p>
+<h3 id="13">1.3.修改默认配置</h3>
+<p>vim /etc/gitlab/gitlab.rb</p>
+<p>Ps:这个文件非常大，有3000行配置。配置文件中已经将文档的地址备注上去了，想要修改的时候可以查看</p>
+<ul>
+<li>修改git访问地址【必选】。</li>
+</ul>
+<pre class="codehilite"><code># 1.http访问地址，可以写域名。如果端口不写的话默认为80端口
+external_url='http://9.134.85.159'
+
+# 2.ssh方式端口
+#ssh主机ip
+gitlab_rails['gitlab_ssh_host'] = '9.134.85.159'
+#ssh连接端口
+gitlab_rails['gitlab_shell_ssh_port'] = 9922
+</code></pre>
+
+<p><img alt="image" src="assets/images/3.GitLab_7538.png" /></p>
+<ul>
+<li>Nginx模块配置【可选】</li>
+</ul>
+<p>用于外部访问Gitlab的配置。比如，默认端口是80。</p>
+<p><img alt="image" src="assets/images/3.GitLab_9571.png" /></p>
+<ul>
+<li>puma模块配置【可选】</li>
+</ul>
+<p>服务器本地的端口，Nginx会直接访问这个地址。默认8080端口，比如我们的服务器上已经有8080端口了，我们就需要修改这个地址了。需要修改2个地址</p>
+<p><img alt="image" src="assets/images/3.GitLab_6350.png" /></p>
+<p><img alt="image" src="assets/images/3.GitLab_2657.png" /></p>
+<ul>
+<li>配置邮箱</li>
+</ul>
+<p><img alt="image" src="assets/images/3.GitLab_9105.png" /></p>
+<p>部署成功后验证邮箱：gitlab-rails console</p>
+<p>Notify.test_email(‘test@example.com','Message Subject','Hello, 2020!').deliver_now</p>
+<ul>
+<li>防火墙配置【可选】</li>
+</ul>
+<p>配置防火墙，打开 /etc/sysctl.conf 文件</p>
+<pre class="codehilite"><code>net.ipv4.ip_forward = 1
+</code></pre>
+
+<p>启用并启动防火墙</p>
+<pre class="codehilite"><code>systemctl enable firewalld
+systemctl start firewalld
+</code></pre>
+
+<p>放通 HTTP</p>
+<pre class="codehilite"><code>firewall-cmd --permanent --add-service=http
+</code></pre>
+
+<p>重启防火墙</p>
+<pre class="codehilite"><code>systemctl reload firewalld
+</code></pre>
+
+<p>查看防火墙的状态</p>
+<pre class="codehilite"><code>systemctl status firewalld
+</code></pre>
+
+<p>修改clone地址:https://ftxtool.org/2021/11/20/326/ 项目中clone看到的地址可能和真实的地址不同，所以我们可以修好这个地址。 Admin Area &gt; Settings 的 General 中选择 Visibility and access controls。填写：Custom Git clone URL for HTTP(S)</p>
+<h3 id="14">1.4.初始化项目&amp;启动</h3>
+<ul>
+<li>构建项目</li>
+</ul>
+<p>修改完默认配置后，我们就可以初始化Gitlab的配置了。构建大概3~5分钟。并且后面我们每次修改默认配置文件后都需要执行这个命令。</p>
+<p>已经投入生产的话，就不要在修改默认配置文件了，会影响线上了，也会将启动后修改的配置全部还原为默认</p>
+<pre class="codehilite"><code>sudo gitlab-ctl reconfigure
+</code></pre>
+
+<ul>
+<li>重置密码</li>
+</ul>
+<p>正常我们安装之后初始的密码会保存在 /etc/gitlab/initial_root_password文件中。</p>
+<p>我们需要在24个小时之内登录到Gitlab上重置密码，否则这个文件就会自动被删除。</p>
+<p>所有忘记密码的时候需要登录到服务器上重置密码。</p>
+<pre class="codehilite"><code>登录到gitlab服务器
+cd /var/opt/gitlab/
+gitlab-rails console
+--- 进入到Ruby的一个界面，输入production 进入控制台
+production
+
+user = User.where(id:1).first
+user.password='xxxxxxxxx'
+user.save!
+</code></pre>
+
+<h3 id="15">1.5.基础命令</h3>
+<ul>
+<li>gitlab-ctl start # 启动所有 gitlab 组件；</li>
+<li>gitlab-ctl stop # 停止所有 gitlab 组件；</li>
+<li>gitlab-ctl restart # 重启所有 gitlab 组件；</li>
+<li>gitlab-ctl status # 查看服务状态；</li>
+<li>gitlab-ctl reconfigure # 启动服务；（重新加载配置文件，在GitLab初次安装后可以使用，但是在业务环境中不可随意使用，reconfigure会把一些过去的config还原，导致修改的端口以及域名等都没有了。）</li>
+<li>gitlab-rake gitlab:check SANITIZE=true –trace # 检查gitlab；</li>
+<li>sudo gitlab-ctl tail # 查看日志；</li>
+</ul>
+<h3 id="16">1.6.修改配置【项目启动后】</h3>
+<h4 id="161">1.6.1.修改域名</h4>
+<p>由于没有DNS服务器，无法进行域名解析，所以需要将域名修改为主机名，进入终端修改一下文件即可。</p>
+<p>vim /opt/gitlab/embedded/service/gitlab-rails/config/gitlab.yml</p>
+<pre class="codehilite"><code>## GitLab settings 
+gitlab:
+    ## Web server settings (note: host is the FQDN, do not include http://)
+host: 10.0.0.210
+    port: 8888
+    https: false
+</code></pre>
+
+<h4 id="162">1.6.2.备份与恢复</h4>
+<ul>
+<li>GitLab创建备份</li>
+</ul>
+<pre class="codehilite"><code>gitlab-rake gitlab:backup:create
+</code></pre>
+
+<p>使用以上命令会默认在/var/opt/gitlab/backups目录下创建一个名称类似为1520580592_2018_03_09_10.5.3_gitlab_backup.tar的压缩包, 这个压缩包就是Gitlab整个的完整部分,其中开头的1520580592_2018_03_09_10.5.3是备份创建的日期。</p>
+<ul>
+<li>GitLab恢复</li>
+</ul>
+<p>停止相关数据连接服务</p>
+<pre class="codehilite"><code>gitlab-ctl stop unicorn
+gitlab-ctl stop sidekiq
+</code></pre>
+
+<p>从1520580592_2018_03_09_10.5.3编号备份中恢复【人工选择】</p>
+<pre class="codehilite"><code>gitlab-rake gitlab:backup:restore BACKUP=1520580592_2018_03_09_10.5.3
+</code></pre>
+
+<p>启动Gitlab</p>
+<pre class="codehilite"><code>gitlab-ctl start
+</code></pre>
+
+<ul>
+<li>Gitla b 修改备份文件默认目录</li>
+</ul>
+<p>可以通过修改/etc/gitlab/gitlab.rb来修改默认存放备份文件的目录。</p>
+<p>vim /etc/gitlab/gitlab.rb</p>
+<pre class="codehilite"><code>gitlab_rails['backup_path'] = &quot;/mnt/gitlab/backup&quot;&gt;&gt;修改文件路径即可
+</code></pre>
+
+<p>修改完成之后使用gitlab-ctl reconfigure命令重载配置文件即可。</p>
+<p>注意：因为涉及到重新加载配置，reconfigure会把一些过去的config还原，导致修改的端口以及域名等都没有了。 建议在服务安装之后即修改仓库默认路径，若后期业务中修改此项，会对业务造成一定的影响。若后期业务需修改此项，请提前做好准备， 然后再修改配置文件中的相应参数。</p>
+<p>重载配置文件之后会发现/mnt/gitlab/backup的权限发生变化</p>
+<h4 id="163">1.6.3.修改仓库的默认路径</h4>
+<ul>
+<li>修改配置文件,找到git_data_dirs</li>
+</ul>
+<p>vim /etc/gitlab/gitlab.rb</p>
+<pre class="codehilite"><code># git_data_dirs({
+# &quot;default&quot; =&gt; {
+# &quot;path&quot; =&gt; &quot;/mnt/nfs-01/git-data&quot;
+# }
+# })
+git_data_dir &quot;/data/gitlab&quot; &gt;&gt;此处添加自定义的仓库路径，目录需提前创建
+</code></pre>
+
+<p>在git_data_dir下面添加一句git_data_dir "/data/gitlab"</p>
+<ul>
+<li>停止当前gitlab，重新加载配置</li>
+</ul>
+<p>注意：仓库路径的修改会导致已有project的丢失，请提前进行备份，具体备份操作请参考上文"GitLab的备份与恢复"，然后再修改配置文件中的相应参数。</p>
+<pre class="codehilite"><code>gitlab-ctl stop
+gitlab-ctl reconfigure
+</code></pre>
+
+<ul>
+<li>重新加载后，会发现在/data/gitlab目录下多出一个repositories目录</li>
+</ul>
+<p>启动gitlab即可</p>
+<pre class="codehilite"><code>gitlab-ctl start
+</code></pre>
+
+<h4 id="164gitlab">1.6.4.GitLab服务端口修改</h4>
+<p>yum方式安装的GitLab的配置文件路径为/var/opt/gitlab/nginx/conf（其他安装方式的配置文件路径不一定相同，请自行查找）。</p>
+<ul>
+<li>修改配置文件</li>
+</ul>
+<p>vim /var/opt/gitlab/nginx/conf/gitlab-http.conf</p>
+<pre class="codehilite"><code>###################################
+## configuration ##
+################################### 
+upstream gitlab-workhorse {
+server unix:/var/opt/gitlab/gitlab-workhorse/socket;
+}
+server {
+listen *:8888; &gt;&gt; 此处修改端口即可
+</code></pre>
+
+<ul>
+<li>重启服务</li>
+</ul>
+<p>gitlab-ctl restart</p>
+<h4 id="165">1.6.5.设置发送邮件的功能</h4>
+<p>参考链接：http://www.fayfox.com/post/39.html</p>
+<p>邮箱配置官方文档：https://docs.gitlab.com/omnibus/settings/smtp.html#mandrill</p>
+<p>安装后的测试：https://blog.csdn.net/yelllowcong/article/details/79939589</p>
+<p>如果测试不成功，请参照这篇文章：https://ruby-china.org/topics/20450（要将身份验证帐号和发件人保持一致。）</p>
+<h3 id="17">1.7.常见问题&amp;注意事项</h3>
+<ul>
+<li>Whoops, GitLab is taking too much time to respond 502：</li>
+</ul>
+<p><a href="https://blog.csdn.net/mqdxiaoxiao/article/details/104422826">https://blog.csdn.net/mqdxiaoxiao/article/details/104422826</a></p>
+<ul>
+<li>nginx 400 Bad Request Request Header Or Cookie Too Large：</li>
+</ul>
+<p><a href="https://blog.csdn.net/mqdxiaoxiao/article/details/104423995">https://blog.csdn.net/mqdxiaoxiao/article/details/104423995</a></p>
+<h3 id="18docker">1.8.docker安装</h3>
+<p>安装最新版本的 gitlab 社区版即可</p>
+<pre class="codehilite"><code>docker run  -itd -p 9980:80  -p 9922:22 \
+    -v /etc/gitlab:/etc/gitlab \
+    -v /var/log/gitlab:/var/log/gitlab \
+    -v /var/opt/gitlab:/var/opt/gitlab \
+    --restart=no \
+    --privileged=true \
+    --name gitlab \
+    gitlab/gitlab-ce
+</code></pre>
+
+<p>参数含义</p>
+<ul>
+<li>-i 以交互模式运行容器，通常与 -t 同时使用命令解释</li>
+<li>-t 为容器重新分配一个伪输入终端，通常与 -i 同时使用</li>
+<li>-d 后台运行容器，并返回容器ID</li>
+<li>-p 9980:80 将容器内80端口映射至宿主机9980端口，这是http访问端口</li>
+<li>-p 9922:22 将容器内22端口映射至宿主机9922端口，这是ssh访问的端口</li>
+<li>-v /home/gitlab/etc:/etc/gitlab 将容器/etc/gitlab目录挂载到宿主机/usr/local/gitlab-test/etc目录下，若宿主机内此目录不存在将会自动创建，其他两个挂载同这个一样</li>
+<li>–restart always 容器自启动</li>
+<li>–privileged=true 让容器获取宿主机root权限</li>
+<li>–name gitlab 设置容器名称为gitlab</li>
+<li>gitlab/gitlab-ce 镜像的名称，这里也可以写镜像ID</li>
+</ul>
+<pre class="codehilite"><code>1. 安装完成后，需要查看初始密码：
+docker exec -it gitlab grep 'Password:' /etc/gitlab/initial_root_password
+
+
+2.修改http访问地址，使用管理员在管理界面修改即可。
+</code></pre>
+
+<p>修改的配置，参考普通的安装方式即可。</p>
+<h2 id="2">2.使用</h2>
+<h3 id="21">2.1.管理功能</h3>
+<p><a href="https://blog.csdn.net/lijinzhou2017/article/details/88575700">用户管理、项目管理、组管理、权限管理</a></p>
+<blockquote>
+<p>第一：注册新用户</p>
+</blockquote>
+<p><img alt="image" src="assets/images/3.GitLab_785.png" /></p>
+<p>需要root管理员审批，才能正常使用</p>
+<blockquote>
+<p>第二：管理员审批</p>
+</blockquote>
+<p>管理员登录，进入账号</p>
+<p><img alt="image" src="assets/images/3.GitLab_5042.png" /></p>
+<p>选择管理控制台</p>
+<p><img alt="image" src="assets/images/3.GitLab_7077.png" /></p>
+<p>找到申请，统一或者拒绝就行</p>
+<p><img alt="image" src="assets/images/3.GitLab_9774.png" /></p>
+<h3 id="22">2.2.开启导入外部仓库</h3>
+<p>Gitlab想要导入外部系统的仓库需要单独配置。只能管理员操作。 操作的地址：admin area &gt; general &gt; Visibility and access controls 就可以看到Import sources。都选选项即可。</p>
+<p>参考：https://docs.gitlab.cn/jh/user/project/import/gitee_ui.html</p>
+<h3 id="23">2.3.辅助文件</h3>
+<p>项目中添加必要的文件，起到辅助项目管理的作用。</p>
+<ul>
+<li>README.md。项目的说明文档，可以写项目的介绍、简述使用案例等，如果内容非常多的话，可以使用Gitlab的wiki功能</li>
+<li>.gitlab-ci.yml。pipeline配置文件。<a href="https://docs.gitlab.com/ee/ci/yaml/index.html#stages">说明文档</a></li>
+<li>LICENSE。开源协议文件。</li>
+<li>CHANGELOG。每次版本的修改内容</li>
+</ul>
+<h3 id="24tagrelease">2.4.自动tag与发布release</h3>
+<p><a href="https://blog.51cto.com/u_16099320/10158024">gitlab 创建release, 发布release</a></p>
+<h2 id="3cicd">3.CI/CD</h2>
+<h3 id="31gitlab-runner">3.1.gitlab-runner</h3>
+<ul>
+<li>gitlab-runner安装到什么地方：并不是gitlab的服务器上，而是我们需要执行ci/cd命令的地方。</li>
+</ul>
+<p>可以是用户自己的服务器，docker以及k8s等。</p>
+<h4 id="311tokenurl">3.1.1.获得token和url</h4>
+<p>每个项目都有自己的token。我们也可以吧项目的runner共享给别的项目</p>
+<p><img alt="image" src="assets/images/3.GitLab_953.png" /></p>
+<h4 id="312gitlab-runner">3.1.2.安装gitlab-runner</h4>
+<p>参考官网： https://docs.gitlab.com/14.7/runner/install/linux-repository.html</p>
+<ul>
+<li>下面的是直接使用官方的安装程序安装：</li>
+</ul>
+<p>下载</p>
+<pre class="codehilite"><code>curl -L &quot;https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.rpm.sh&quot; | sudo bash
+</code></pre>
+
+<p>安装runner</p>
+<pre class="codehilite"><code>sudo yum install gitlab-runner
+</code></pre>
+
+<ul>
+<li>如果上面安装失败，可以直接下载安装包安装</li>
+</ul>
+<p><a href="https://docs.gitlab.com/14.7/runner/install/linux-manually.html#using-binary-file">https://docs.gitlab.com/14.7/runner/install/linux-manually.html#using-binary-file</a></p>
+<p>下载安装包</p>
+<pre class="codehilite"><code>sudo curl -L --output /usr/local/bin/gitlab-runner
+&quot;https://gitlab-runner-downloads.s3.amazonaws.com/latest/binaries/gitlab-runner-linux-amd64&quot;
+</code></pre>
+
+<p>授予它执行权限：</p>
+<pre class="codehilite"><code>sudo chmod +x /usr/local/bin/gitlab-runner
+</code></pre>
+
+<p>创建 GitLab CI 用户：</p>
+<pre class="codehilite"><code>sudo useradd --comment 'GitLab Runner' --create-home gitlab-runner --shell /bin/bash
+</code></pre>
+
+<p>安装并作为服务运行：</p>
+<pre class="codehilite"><code>sudo gitlab-runner install --user=gitlab-runner --working-directory=/home/gitlab-runner
+sudo gitlab-runner start
+</code></pre>
+
+<h4 id="313runner">3.1.3.注册runner</h4>
+<p>输入命令后，会提示输入很多参数</p>
+<pre class="codehilite"><code>gitlab-runner register
+</code></pre>
+
+<pre class="codehilite"><code>Please enter the gitlab-ci coordinator URL (e.g. https://gitlab.com )
+
+# 输入我们需要注入的URL
+Please enter the gitlab-ci token for this runner
+
+# 输入我们千辛万苦找到的 token
+Please enter the gitlab-ci description for this runner
+
+#写点介绍
+Please enter the gitlab-ci tags for this runner (comma separated):
+
+# mavenBuild,jarRunner
+# tag 就是这个 gitlab-runner 的名字，之后可以根据不同的 tag 给不同的
+gitlab-runner 指派任务
+
+Please enter the executor: ssh, docker+machine, docker-ssh+machine,
+kubernetes, docker, parallels, virtualbox, docker-ssh, shell:
+
+# shell 个人比较推荐 shell，因为即使选用了 shell
+也可以调用其他的运行环境比如 docker
+</code></pre>
+
+<h4 id="314runner">3.1.4.查看&amp;编辑runner</h4>
+<p><img alt="image" src="assets/images/3.GitLab_4530.png" /></p>
+<h4 id="315">3.1.5.用户权限</h4>
+<p>在执行流水线的时候默认的用户是gitlab-runner，而这个用户的权限很低。</p>
+<p>导致一些mv、npm、ln等常用shell执行都会报permission不够的提示信息，所以要提升用户的权限。有两种解决方案</p>
+<ul>
+<li>方案一 将gitlab-runner加入root用户组</li>
+</ul>
+<p><code>usermod -g root gitlab-runner</code>
+- 方案二 配置 /etc/sudoers 找到 <code>root ALL=(ALL) ALL</code> // 一般在第100行，在下面写入不同用户，同样的配置，如下</p>
+<p><code>\`gitlab-runner ALL=(ALL) ALL\` // 记住它们之间有空格</code></p>
+<p>sudoers这个文件一般只读，需要加wq!才可以保存成功</p>
+<h4 id="316">3.1.6.基本命令</h4>
+<ul>
+<li>启动命令</li>
+</ul>
+<p><code>gitlab-runner --debug &lt;command&gt; #调试模式排查错误特别有用。
+  gitlab-runner &lt;command&gt; --help #获取帮助信息
+  gitlab-runner run #普通用户模式 配置文件位置~/.gitlab-runner/config.toml
+  sudo gitlab-runner run # 超级用户模式配置文件位置/etc/gitlab-runner/config.toml</code>
+- 注册命令</p>
+<p><code>gitlab-runner register #默认交互模式下使用，非交互模式添加 --non-interactive
+  gitlab-runner list #此命令列出了保存在配置文件中的所有运行程序
+  gitlab-runner verify #此命令检查注册的runner是否可以连接，但不验证GitLab服务是否正在使用runner。 --delete 删除
+  gitlab-runner unregister #该命令使用GitLab取消已注册的runner。
+  #使用令牌注销
+  gitlab-runner unregister --url http://gitlab.example.com/ --token t0k3n
+  #使用名称注销（同名删除第一个）
+  gitlab-runner unregister --name test-runner
+  #注销所有
+  gitlab-runner unregister --all-runners</code>
+- 服务管理</p>
+<pre class="codehilite"><code>gitlab-runner install --user=gitlab-runner --working-directory=/home/gitlab-runner
+
+#user指定将用于执行构建的用户
+#working-directory 指定将使用 Shell executor运行构建时所有数据将存储在其中的根目录
+
+gitlab-runner uninstall #该命令停止运行并从服务中卸载GitLab Runner。
+gitlab-runner start #该命令启动GitLab Runner服务。
+gitlab-runner stop #该命令停止GitLab Runner服务。
+gitlab-runner restart #该命令将停止，然后启动GitLab Runner服务。
+gitlab-runner status #此命令显示GitLab Runner服务的状态。当服务正在运行时，退出代码为零；而当服务未运行时，退出代码为非零。
+</code></pre>
+
+<h3 id="32gitlab-ciyml">3.2.配置.gitlab-ci.yml</h3>
+<ul>
+<li>中文博客教程：<a href="https://www.cnblogs.com/sanduzxcvbnm/p/13891757.html">https://www.cnblogs.com/sanduzxcvbnm/p/13891757.html</a></li>
+<li>官方文档教程：https://www.cnblogs.com/sanduzxcvbnm/category/1871807.html</li>
+</ul>
+<h4 id="321">3.2.1.流水线语法</h4>
+<table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>script</td>
+<td>运行的Shell命令或脚本。</td>
+</tr>
+<tr>
+<td>image</td>
+<td>使用docker映像.</td>
+</tr>
+<tr>
+<td>services</td>
+<td>使用docker服务映像.</td>
+</tr>
+<tr>
+<td>before_script</td>
+<td>在每个阶段作业运行前运行脚本。</td>
+</tr>
+<tr>
+<td>after_script</td>
+<td>在每个阶段作业运行后运行脚本。</td>
+</tr>
+<tr>
+<td>stages</td>
+<td>定义管道中的阶段，运行顺序。</td>
+</tr>
+<tr>
+<td>stage</td>
+<td>为工作定义一个阶段，可选，未指定默认为test阶段。</td>
+</tr>
+<tr>
+<td>only</td>
+<td>限制创建作业的时间.</td>
+</tr>
+<tr>
+<td>except</td>
+<td>限制未创建作业的时间.</td>
+</tr>
+<tr>
+<td>rules</td>
+<td>条件列表，用于评估和确定作业的选定属性，以及是否创建该作业.</td>
+</tr>
+<tr>
+<td>allow_failure</td>
+<td>允许作业失败. 失败的工作不会影响提交状态.</td>
+</tr>
+<tr>
+<td>when</td>
+<td>什么时候开始工作</td>
+</tr>
+<tr>
+<td>environment</td>
+<td>作业部署到的环境的名称.</td>
+</tr>
+<tr>
+<td>cache</td>
+<td>在后续运行之间应缓存的文件列表.</td>
+</tr>
+<tr>
+<td>artifacts</td>
+<td>成功时附加到作业的文件和目录列表.</td>
+</tr>
+<tr>
+<td>dependencies</td>
+<td>通过提供要从中获取工件的作业列表，限制将哪些工件传递给特定作业.</td>
+</tr>
+<tr>
+<td>coverage</td>
+<td>给定作业的代码覆盖率设置.</td>
+</tr>
+<tr>
+<td>retry</td>
+<td>发生故障时可以自动重试作业的时间和次数。</td>
+</tr>
+<tr>
+<td>timeout</td>
+<td>定义自定义作业级别的超时，该超时优先于项目范围的设置。</td>
+</tr>
+<tr>
+<td>parallel</td>
+<td>多少个作业实例应并行运行.</td>
+</tr>
+<tr>
+<td>trigger</td>
+<td>定义下游管道触发器.</td>
+</tr>
+<tr>
+<td>include</td>
+<td>允许此作业包括外部YAML文件.</td>
+</tr>
+<tr>
+<td>extends</td>
+<td>该作业将要继承的配置条目.</td>
+</tr>
+<tr>
+<td>pages</td>
+<td>上载作业结果以用于GitLab页面.</td>
+</tr>
+<tr>
+<td>variables</td>
+<td>在作业级别上定义作业变量.</td>
+</tr>
+<tr>
+<td>interruptible</td>
+<td>定义在通过新的运行使其冗余时是否可以取消作业.</td>
+</tr>
+<tr>
+<td>resource_group</td>
+<td>限制作业并发.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="322">3.2.2.简单案例</h4>
+<p>需要编写.gitlab-ci.yml文件。一般放在项目的跟目录下【下面是个最简单的】</p>
+<pre class="codehilite"><code># 在任一阶段开始之前执行 echo &quot;ci&amp;cd要开始了啊~~~~~&quot;
+before_script:
+  - echo &quot;ci&amp;cd要开始了啊~~~~~&quot;
+
+# 说明有哪些阶段
+stages:        
+  - build
+  - test
+  - deploy
+
+# build 阶段
+build-job:     
+  stage: build
+  script:
+    - echo &quot;build begin&quot;
+    - sleep 5
+    - echo &quot;build end&quot;
+  tags:
+    - builder
+
+# test 阶段
+unit-test-job:
+  stage: test
+  script:
+    - echo &quot;test begin&quot;
+    - sleep 2
+- echo &quot;test end&quot;
+
+# test 阶段的第二个任务
+unit2-test-job:
+  stage: test
+  script:
+    - echo &quot;test2 begin&quot;
+    - sleep 2
+    - echo &quot;test2 end&quot;
+
+# 部署 阶段
+deploy-job:     
+  stage: deploy 
+  script:
+    - echo &quot;deploy begin&quot;
+    - sleep 5
+    - echo &quot;deploy end&quot;
+  tags:
+    - builder
+</code></pre>
+
+<p>效果如下</p>
+<p><img alt="image" src="assets/images/3.GitLab_8047.png" /></p>
+<h4 id="323run-pipeline">3.2.3.Run pipeline</h4>
+<p><img alt="image" src="assets/images/3.GitLab_4850.png" /></p>
+<p><img alt="image" src="assets/images/3.GitLab_3871.png" /></p>
+<p>流水线如下。可以看到各个阶段的允许结果</p>
+<p><img alt="image" src="assets/images/3.GitLab_8171.png" /></p>
+<p>我们可以看到每个run pipeline的时候，每个阶段都是一个job。</p>
+<p><img alt="image" src="assets/images/3.GitLab_4773.png" /></p>
+<p>点击每个job，都会看到详细的日志</p>
+<p><img alt="image" src="assets/images/3.GitLab_1615.png" /></p>
+<h3 id="33">3.3.案例</h3>
+<h4 id="331sonar">3.3.1.Sonar 质量监控</h4>
+<p>案例：其他项目替换projectKey,和login的token即可。扫描通过与否，可以在各个项目的配置中进行调整</p>
+<pre class="codehilite"><code>before_script:
+##设置环境变量
+  - export PATH=$PATH 
+
+## 定义有哪些stages 
+stages:
+  - sonarcheck
+  - build
+  - test
+  - deploy
+
+sonarcheck:
+  except:
+    - schedules
+  ### 指定只在PR、master和创建tag的时候运行    
+  only:
+    - merge_requests
+    - master
+    - tags
+  stage: analysis
+  script:
+   - source ~/.bashrc
+   - export PATH=/home/uniubi/software/sonar-scanner-4.6.0.2311-linux/bin:$PATH ### sonar-scanner的路径
+   - sonar-scanner -Dsonar.projectKey=demo -Dsonar.sources=. -Dsonar.host.url=http://XXX:9000 -Dsonar.login=b7db4dc570ab507c272557c2d0cec6487dbcc8a9 -Dsonar.gitlab.commit_sha=$CI_BUILD_REF -Dsonar.gitlab.ref_name=$CI_BUILD_REF_NAME -Dsonar.gitlab.project_id=$CI_PROJECT_PATH -Dsonar.language=c++ -Dsonar.sourceEncoding=UTF-8 -Dsonar.gitlab.max_blocker_issues_gate=-1 -Dsonar.gitlab.max_critical_issues_gate=-1 -Dsonar.gitlab.query_max_retry=50 -Dsonar.gitlab.query_wait=1000
+  ###允许失败，可根据自己项目需要设置 
+  allow_failure: true
+  ###对应gitlab-runner的tags
+  tags:
+    - sonar
+</code></pre>
+
+<h4 id="332spring-boot">3.3.2.spring boot直接部署</h4>
+<p>打包成jar包，复制到指定目录，设置日志目录，启动jar</p>
+<pre class="codehilite"><code># 说明有哪些阶段
+stages:          # List of stages for jobs, and their order of execution
+  - build
+  - test
+  - deploy
+
+# build 阶段
+build-job:     
+  stage: build
+  script:
+    - echo &quot;build begin&quot;
+    - mvn clean package -Dmaven.test.skip=true
+    - cp ./target/demo-0.0.1-SNAPSHOT.jar /search/odin/demo.jar
+    - cp ./restart.sh /search/odin/restart.sh
+    - echo &quot;build end&quot;
+  tags:
+    - builder
+
+
+# test 阶段
+unit-test-job:
+  stage: test
+  script:
+    - echo &quot;test begin&quot;
+    - sleep 5
+    - echo &quot;test end&quot;
+  tags:
+    - builder
+
+# 部署 阶段
+deploy-job:     
+  stage: deploy 
+  script:
+    - echo &quot;deploy begin&quot;
+    - bash /search/odin/restart.sh demo
+    - echo &quot;deploy end&quot;
+  tags:
+    - builder
+</code></pre>
+
+<p>配合重启的脚本完成启动</p>
+<pre class="codehilite"><code># restart.sh
+#!/bin/bash
+if [ $# -ne 1 ]
+then
+        echo &quot;arguments error!&quot;
+        exit 1
+else
+        jarname=$1
+        echo $jarname
+        pid=`ps -ef | grep &quot;$jarname.jar&quot;|grep -v grep|awk '{print $2}'`
+        for id in $pid
+        do
+                echo $id
+                kill -9 $id
+                echo &quot;killed $id&quot;
+        done
+        nohup java -jar /search/odin/$jarname.jar &gt; /search/odin/$jarname-log.log 2&gt;&amp;1 &amp;
+fi
+</code></pre>
+
+<h4 id="333spring-boot-docker">3.3.3.spring boot docker部署</h4>
+<pre class="codehilite"><code>stages:
+  - test
+  - docker
+  - publish
+
+## roc-config-center 单元测试!!!!!!!!
+#test:
+#  stage: test
+#  script:
+#    - echo &quot;start test $CI_COMMIT_SHA&quot;
+#    - gradle test -d
+    # 代码覆盖率
+#    - gradle jacocoTestReport
+    #- gradle sonarqube
+#    - echo &quot;end sonar&quot;
+#  tags:
+#    - testsvr-run
+
+# 生成镜像
+# 测试
+testDocker:
+  stage: docker
+  script:
+    # tag version!!
+    - tag_version=test-`expr $CI_PIPELINE_ID % 10`
+    # gen tagName
+    - tag_name=docker-reg.zhangxue.com/roc-ci/roc-tco-portal:$tag_version
+    - echo &quot;------------- start test deploy ------------- &quot;
+    - gradle build -x test
+    - echo &quot;build success&quot;
+    - docker build -t $tag_name .
+    - echo &quot;docker success&quot;
+    - ls ./build/libs/*.jar
+    - docker push $tag_name
+    - echo &quot;------------- end test deploy ------------- &quot;
+  tags:
+    - testsvr-run
+  only:
+    - test
+
+# 预生产和线上
+prdDocker:
+  stage: docker
+  script:
+    # gen tagName
+    - tag_name=docker-reg.zhangxue.com/roc-ci/roc-tco-portal:1.0.$CI_PIPELINE_ID
+    # gen tagName
+    - echo &quot;start package&quot;
+    - echo `pwd`
+    - gradle build -x test
+    - echo &quot;build success&quot;
+    - docker build -t $tag_name .
+    - echo &quot;docker success&quot;
+    - ls ./build/libs/*.jar
+    #    - docker tag roc-tco_portal `$tag_name`
+    - docker push $tag_name
+  tags:
+    - testsvr-run
+  only:
+    - dev
+  when: manual
+
+# 发布
+# 测试
+testPublish:
+  stage: publish
+  script:
+    # tag version
+    - tag_version=test-`expr $CI_PIPELINE_ID % 10`
+    # gen tagName
+    - tag_name=docker-reg.zhangxue.com/roc-ci/roc-tco-portal:$tag_version
+    - echo &quot;start publish&quot;
+    - echo `pwd`
+    - echo &quot;============start k8s gen============&quot;
+    - echo &quot;imagePath=$tag_name&quot; &gt;env.properties
+    - chmod u+x convert
+    - ./convert test
+    - echo &quot;============end k8s gen============&quot;
+    - kubectl apply -f k8s-final.yaml -n ted-opd --kubeconfig ~/k8scert/ted
+    - echo &quot;publish end&quot;
+  tags:
+    - testsvr-run
+  only:
+    - test
+
+# 预生产
+prePublish:
+  stage: publish
+  script:
+    # gen tagName
+    - tag_name=docker-reg.zhangxue.com/roc-ci/roc-tco-portal:1.0.$CI_PIPELINE_ID
+    # gen tagName
+    - echo &quot;start publish&quot;
+    - echo &quot;============start k8s gen============&quot;
+    - echo `pwd`
+    - echo &quot;imagePath=$tag_name&quot; &gt;env.properties
+    - chmod u+x convert
+    - ./convert pre
+    - echo &quot;============end k8s gen============&quot;
+    - kubectl apply -f k8s-final.yaml -n ted-opd --kubeconfig ~/k8scert/ted
+    - echo &quot;publish end&quot;
+  tags:
+    - testsvr-run
+  only:
+    - dev
+  when: manual
+
+# 生产
+prdPublish:
+  stage: publish
+  script:
+    # gen tagName
+    - tag_name=docker-reg.zhangxue.com/roc-ci/roc-tco-portal:1.0.$CI_PIPELINE_ID
+    # gen tagName
+    - echo &quot;start publish&quot;
+    - echo &quot;============start k8s gen============&quot;
+    - echo `pwd`
+    - echo &quot;imagePath=$tag_name&quot; &gt;env.properties
+    - chmod u+x convert
+    - ./convert prd
+    - echo &quot;============end k8s gen============&quot;
+    - kubectl apply -f k8s-final.yaml -n ted-opd --kubeconfig ~/k8scert/ted
+    - echo &quot;publish end&quot;
+  tags:
+    - testsvr-run
+  only:
+    - dev
+  when: manual
+</code></pre>
+
+<h2 id="4">4.高可用方案</h2>
+<p>Gitlab-ce是不支持分布式架构方案的。为了保证高可用，我们只能借助其他技术实现高可用</p>
+<p>方案1：DRBD。为整个Gitlab的服务器进行镜像</p>
+<p>DRBD是一个用软件实现的、无共享的、服务器之间镜像块设备内容的存储复制解决方案</p>
+<p>教程：<a href="https://www.cnblogs.com/wangshuyang/p/10946099.html">https://www.cnblogs.com/wangshuyang/p/10946099.html</a></p>
+<p>然后让镜像的服务器作为热备即可</p>
+<p>官网的一个方案：<a href="https://wxaxiaoyao.cn/article/67">https://wxaxiaoyao.cn/article/67</a></p>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/10.devOps/3.GitLab.html">https://lucksnow1989.github.io/article/10.devOps/3.GitLab.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_1">资源文件</h2>
+<h3 id="_2">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/3.GitLab_7538.png" /></li>
+<li><img alt="图片" src="assets/images/3.GitLab_9571.png" /></li>
+<li><img alt="图片" src="assets/images/3.GitLab_6350.png" /></li>
+<li><img alt="图片" src="assets/images/3.GitLab_2657.png" /></li>
+<li><img alt="图片" src="assets/images/3.GitLab_9105.png" /></li>
+<li><img alt="图片" src="assets/images/3.GitLab_785.png" /></li>
+<li><img alt="图片" src="assets/images/3.GitLab_5042.png" /></li>
+<li><img alt="图片" src="assets/images/3.GitLab_7077.png" /></li>
+<li><img alt="图片" src="assets/images/3.GitLab_9774.png" /></li>
+<li><img alt="图片" src="assets/images/3.GitLab_953.png" /></li>
+<li><img alt="图片" src="assets/images/3.GitLab_4530.png" /></li>
+<li><img alt="图片" src="assets/images/3.GitLab_8047.png" /></li>
+<li><img alt="图片" src="assets/images/3.GitLab_4850.png" /></li>
+<li><img alt="图片" src="assets/images/3.GitLab_3871.png" /></li>
+<li><img alt="图片" src="assets/images/3.GitLab_8171.png" /></li>
+<li><img alt="图片" src="assets/images/3.GitLab_4773.png" /></li>
+<li><img alt="图片" src="assets/images/3.GitLab_1615.png" /></li>
+</ul>
+<h3 id="_3">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_4">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/7.数据库/">返回分类</a></li>
+</ul>
+<h2 id="_5">标签</h2>
+<p><code>7.数据库</code> <code>3.GitLab</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

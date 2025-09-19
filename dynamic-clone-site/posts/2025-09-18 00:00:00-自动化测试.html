@@ -1,0 +1,1699 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自动化测试 - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">自动化测试</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-18 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 7.数据库
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="_1">自动化测试</h1>
+<h1 id="_2">自动化测试</h1>
+<ul>
+<li>IDEA自动生成单测代码插件：squaretest、TestMe<a href="https://mp.weixin.qq.com/s/H75TBitXLF2SBwELCxHZYQ">解放双手提高单测覆盖率之Java 自动生成单测代码神器推荐</a></li>
+<li>京东的整体架构体系（包括介绍、架构、使用、原则等）<a href="https://mp.weixin.qq.com/s/RW-i-y7q6AQsdD2cSjnWGw">一台不容错过的Java单元测试代码 "永动机"</a></li>
+<li>阿里内部各种单测用例：</li>
+<li><a href="https://mp.weixin.qq.com/s/e1IxnViIT9LEVHW8aOH1dg">值得收藏！Java单元测试典型案例集锦</a></li>
+<li><a href="https://mp.weixin.qq.com/s/HROhxieLa_g394QiYZUpuw">Java编程技巧之单元测试用例简化方法（内含案例）</a></li>
+</ul>
+<h2 id="1">1.基础知识</h2>
+<h3 id="11">1.1.测试分层</h3>
+<p><img alt="image" src="assets/images/自动化测试_5070.png" /></p>
+<p><a href="https://developer.android.com/training/testing/fundamentals">https://developer.android.com/training/testing/fundamentals</a></p>
+<p>这个是安卓官方对测试金字塔的描述。</p>
+<ul>
+<li>Small tests是单元测试，在local JVM就可以运行。</li>
+<li>Medium tests是集成测试，测试集成的几个模块，运行于真机或模拟器。</li>
+<li>Large tests是UI测试，测试整个UI工作流程，运行于真机或模拟器。</li>
+</ul>
+<p>开发写的单元测试和测试写的集成测试区别在哪里？</p>
+<p>单元测试测试的测试单元一定是远小于集成测试，主要原因是：单元测试是运行在JVM上，直接去测试某个类或某几个类， 因为没有走整个App正常的启动和调用流程，导致非常多的模块是没有初始化的，为了测试用例不崩溃，必须把需要用到，但没初始化的类或方法mock， 如果测试单元很大，需要mock的东西就非常多，很难保证不出错。而集成测试是运行在真机或模拟器，可以按照App正常的启动和调用流程， 需要mock的东西不多，所以测试单元可以很大。</p>
+<p>再者，单元测试是白盒测试。集成测试是黑盒测试。</p>
+<h3 id="12">1.2.单元测试</h3>
+<p>单元测试，是为了测试某一个类的某一个方法能否正常工作</p>
+<p>单元测试目的</p>
+<ul>
+<li>验收。提前发现代码中的bug。以后代码有改动或重构，跑下用例就可以了。</li>
+<li>帮助开发。开发过程中，可以快速验证自己的代码逻辑，不用一遍遍完整跑起来。提高效率。</li>
+<li>规范代码。为了让代码可测，会尽量避免些耦合特别多的代码。以及特别大的类和函数。</li>
+</ul>
+<pre class="codehilite"><code>public class NormalClassA {
+  public int testAdd(int a, int b) {
+    return a + b;
+  }
+}
+public class NormalClassATest {
+  @Test
+  public void testAdd() {
+    NormalClassA classA = new NormalClassA();
+    Assert.assertEquals(5, classA.testAdd(1,4));
+  }
+}
+</code></pre>
+
+<ol>
+<li>setup： 一般是new出你要测试的那个类，以及其他一些前提条件的设置：NormalClassA classA = new NormalClassA();</li>
+<li>执行操作： 一般是调用你要测试的那个方法，获得运行结果：classA.testAdd(1,4)</li>
+<li>验证结果： 验证得到的结果跟预期中是一样的：Assert.assertEquals(5, classA.testAdd(1,4));</li>
+</ol>
+<p><strong>《单元测试的艺术》一书中的优秀的单元测试特性</strong></p>
+<p>优秀单元测试的特性 一个单元测试应当具有如下特征:口它应该是自动化的，可重复执行;口它应该很容易实现;</p>
+<ul>
+<li>它应该第二天还有意义;</li>
+<li>任何人都应该能一键运行它;口它应该运行速度很快;</li>
+<li>它的结果应该是稳定的(如果运行之间没有进行修改的话，多次运行一个测试应该总是返回同样的结果);</li>
+<li>它应该能完全控制被测试的单元;</li>
+<li>它应该是完全隔离的(独立于其他测试的运行);</li>
+<li>如果它失败了，我们应该很容易发现什么是期待的结果，进而定位问题所在。</li>
+</ul>
+<h3 id="13">1.3.工具链</h3>
+<h4 id="131">1.3.1.单元测试工具</h4>
+<p>谷歌推荐的是：junit4 + mockito + robolectric</p>
+<p>我们最终选择的工具链：junit4 + mockito + powermock + robolectric</p>
+<ul>
+<li>JUnit：JUnit 是 Java 中最流行的单元测试框架之一，它提供了一组用于编写和运行测试的 API 和注解。JUnit 可以帮助你编写可靠的单元测试，并提供了丰富的断言和测试运行器。</li>
+<li>TestNG：TestNG 是另一个流行的 Java 单元测试框架，它与 JUnit 类似，但提供了更多的特性和灵活性。TestNG 支持测试分组、依赖性管理、参数化测试等功能。</li>
+<li>mock+powermock：mockito功能有点弱，很多功能受限。 powermock可以跟mockito兼容而且功能更强。 与mockito比，支持修改和mock静态类或对象的私有方法/成员，还支持很多反射方法，非常实用。 powermock目前使用人数非常多，github上的star很高。</li>
+<li>robolectric:可以比较完整的模拟安卓接口。这样case就可以运行在jvm上。目前这个没有其他类似框架，无可替代，而且谷歌官方推荐。 这套框架运行于JVM，不需要安卓模拟器和手机。</li>
+</ul>
+<h4 id="132">1.3.2.自动生成单测代码</h4>
+<ul>
+<li>idea和eclipse支持生成测试类，包括测试的方法等初级操作。</li>
+<li>Squaretest。【idea插件，收费】非常好用、非常智能的单测代码生成工具。官网：<a href="https://squaretest.com/">https://squaretest.com/</a></li>
+<li>TestMe。【idea插件】自动生成 Java JUnit 4/5, TestNG 单元测试 自动生成 Mockito mocks 自动生成 测试参数和断言语句 自动生成相关 mock 方法</li>
+</ul>
+<h4 id="133ui">1.3.3.UI测试</h4>
+<ul>
+<li>Selenium。用于Web应用程序测试的工具。Selenium测试直接运行在浏览器中，就像真正的用户在操作一样。</li>
+</ul>
+<h4 id="134">1.3.4.单测高效构造参数和返回值神器</h4>
+<ul>
+<li>easy-random。Java高效构造对象的神器。</li>
+<li>功能：一两行就可以构造一个非常复杂的对象或者对象列表。</li>
+<li>官网：<a href="https://github.com/j-easy/easy-random">https://github.com/j-easy/easy-random</a></li>
+<li>java-faker。Java 单元测试生成测试字符串的神器</li>
+<li>功能：如果我们想要随机构造人名、地名、天气、学校、颜色、职业，甚至符合某正则表达式的字符串</li>
+<li>官网：<a href="https://github.com/DiUS/java-faker">https://github.com/DiUS/java-faker</a></li>
+</ul>
+<h4 id="135">1.3.5.单测覆盖率报告</h4>
+<ul>
+<li>IDEA支持生成单测覆盖率。</li>
+<li><a href="https://mp.weixin.qq.com/s/HBfXdwRjfz8Uyzkb7UiGXg">jacoco成单测覆盖率报告</a></li>
+</ul>
+<h4 id="136">1.3.6.性能测试</h4>
+<ul>
+<li>JMeter：JMeter 是一个用于性能测试的工具，它可以模拟多种负载类型，并提供了丰富的图表和报告来帮助你分析测试结果。JMeter 可以测试 Web 应用程序、数据库、FTP 服务器等多种系统。</li>
+<li>Apache Bench：Apache Bench 是一个简单但功能强大的命令行工具，用于测试 Web 服务器性能。它可以模拟多个并发用户，并生成详细的测试报告。</li>
+<li>ContiPerf：轻量级的测试工具能轻松地利用的 JUnit 4 的性能测试</li>
+</ul>
+<h3 id="14android-project">1.4.如何在android project中运行单元测试</h3>
+<h5 id="141">1.4.1.安卓自动化测试有两种：</h5>
+<ol>
+<li>Local tests:运行与JVM上</li>
+<li>Instrumented tests:运行于手机或模拟器，因为要依赖Android Framework，例如Context等。</li>
+</ol>
+<p><img alt="image" src="assets/images/自动化测试_9609.png" /></p>
+<p>新建模块时会自动生成androidTest和test两个目录。androidTest中的测试用例对应上面提到的 Instrumented tests。 test中的测试用例对应上面提到的Local tests</p>
+<h4 id="142">1.4.2.创建一个测试类</h4>
+<p><img alt="image" src="assets/images/自动化测试_8660.png" /></p>
+<p><img alt="image" src="assets/images/自动化测试_6528.png" /></p>
+<p><img alt="image" src="assets/images/自动化测试_9104.png" /></p>
+<p>test的同级目录下就会生成测试类文件</p>
+<h4 id="142_1">1.4.2.如何运行？</h4>
+<h5 id="1421android-studio">1.4.2.1.方法一：通过Android Studio运行</h5>
+<p><img alt="image" src="assets/images/自动化测试_4000.png" /></p>
+<p>函数内右键，运行单个测试用例</p>
+<p><img alt="image" src="assets/images/自动化测试_7008.png" /></p>
+<p>在类名上右键，运行该类的所有测试用例</p>
+<h5 id="1422">1.4.2.2.方法二：通过命令行</h5>
+<p>在Terminal中运行：gradlew testDebug –continue</p>
+<p>通过命令行运行后，会生成测试用例的报告，用Android Studio运行不会生成。</p>
+<p>报告目录</p>
+<p>对应模块的build目录下，build\reports\tests\testDebugUnitTest</p>
+<p>以m_news_list模块为例：TencentNews\m_news_list\build\reports\tests\testDebugUnitTest</p>
+<p><img alt="image" src="assets/images/自动化测试_8143.png" /></p>
+<h3 id="15">1.5.两种函数不同的测试方法</h3>
+<p>函数有两种：验证返回值和验证函数调用。</p>
+<h4 id="151">1.5.1.有返回值函数</h4>
+<p>既可以验证返回值，也可以验证函数调用</p>
+<h4 id="152">1.5.2.无返回值</h4>
+<p>验证函数调用</p>
+<pre class="codehilite"><code>public class NormalClassA {
+  public NormalClassB mClassB = new NormalClassB();
+  public int testPlus(int a, int b) {
+      return mClassB.testPlus(a, b);
+  }
+}
+
+public class NormalClassB {
+  public int testPlus(int a, int b) {
+      return a + b;
+  }
+}
+
+public class NormalClassATest {
+  @Test
+  public void testPlusInvokeMock() {
+    NormalClassA classA = new NormalClassA();
+    classA.mClassB = Mockito.mock(NormalClassB.class);
+    //验证返回值
+    Assert.assertEquals(6,   classA.testPlus(3,3));
+    //验证函数调用，并且参数是3，3
+    Mockito.verify(classA.mClassB).testPlus(3, 3);
+  }
+}
+</code></pre>
+
+<h3 id="16">1.6. 单元测试基本规范</h3>
+<h4 id="161">1.6.1.测试用例存放目录</h4>
+<p>单元测试文件放在对应模块的test目录下</p>
+<h4 id="162">1.6.2.单元测试代码规范</h4>
+<ul>
+<li>测试类的包名：与被测类的包名保持一致</li>
+<li>测试类命名方式：被测类名+Test。示例：</li>
+<li>被测类名AppDownload，则测试类名为 AppDownloadTest</li>
+<li>测试用例命名方式：test+首字母大写的</li>
+<li>测方法名，如果同一个逻辑要测不同分支，产生多个同类测试用例的情况，用例前缀需保持一致，后面跟"_xxxx_xxxx"，xxxx明确分支意图。格式为大写开头驼峰。。示例：</li>
+<li>被测方法名sendRequest，则测试用例名称 为testSendRequest，如有多个，则为 testSendRequest_HasLogin_Success, testSendRequest_HasLogin_Fail,… 用例命名规范参考谷歌代码： <a href="https://cs.android.com/android/platform/superproject/+/master:packages/apps/WallpaperPicker2/tests/src/com/android/wallpaper/picker/individual/IndividualPickerActivityTest.java">https://cs.android.com/android/platform/superproject/+/master:packages/apps/WallpaperPicker2/tests/src/com/android/wallpaper/picker/individual/IndividualPickerActivityTest.java</a></li>
+<li>测试类必须有setup()、cleanup()方法，用 于初始化和资源释放。</li>
+<li>测试用例必须有断言。</li>
+</ul>
+<h4 id="163">1.6.3.单元测试验证标准</h4>
+<p>通过代码覆盖率判断，代码覆盖率包含：行覆盖，函数覆盖，分支覆盖。</p>
+<h4 id="164">1.6.4.单元测试验证标准</h4>
+<p>通过代码覆盖率判断，代码覆盖率包含：行覆盖，函数覆盖，分支覆盖。</p>
+<h4 id="165">1.6.5.那些需要做单元测试</h4>
+<p>非UI的逻辑代码，例如：工具方法、MVP中的P。</p>
+<h4 id="166">1.6.6.代码架构规范</h4>
+<p>保持UI和逻辑的分析，推荐采用MVP模式，方便单元测试。</p>
+<h2 id="2junit4">2.JUnit4</h2>
+<h3 id="21">2.1.引入依赖</h3>
+<pre class="codehilite"><code>dependencies {testCompile 'junit:junit:4.12'}
+</code></pre>
+
+<h3 id="22">2.2.常用注解</h3>
+<ul>
+<li><a href="https://github.com/Test">@Test</a>代表一条测试用例。</li>
+<li><a href="https://github.com/Before">@Before</a>修饰的方法，在每个测试方法调用之前，这个方法都会得到调用。所以上面的例子中，testAdd()被运行之前，setup()会被调用一次</li>
+<li><a href="https://github.com/After">@After</a>对应于<a href="https://github.com/Before">@Before</a>，每个测试方法运行结束之后，会运行的方法。比如一个测试文件操作的类，那么在它的测试类中，可能<a href="https://github.com/Before">@Before</a>里面需要去打开一个文件，而每个测试方法运行结束之后，都需要去close这个文件。这个时候就可以把文件close的操作放在<a href="https://github.com/After">@After</a>里面，让它自动去执行。</li>
+<li><a href="https://github.com/BeforeClass">@BeforeClass</a>，<a href="https://github.com/AfterClass">@AfterClass</a>。<a href="https://github.com/BeforeClass">@BeforeClass</a>的作用是，在跑一个测试类的所有测试方法之前，会执行一次被<a href="https://github.com/BeforeClass">@BeforeClass</a>修饰的方法，执行完所有测试方法之后，会执行一遍被<a href="https://github.com/AfterClass">@AfterClass</a>修饰的方法。这两个方法可以用来setup和release一些公共的资源，需要注意的是，被这两个annotation修饰的方法必须是静态的。</li>
+</ul>
+<p>这是比较常用的注解，其他注解可以参考下表：</p>
+<ul>
+<li><a href="https://github.com/Test">@Test</a> ：表示此方法为测试方法</li>
+<li><a href="https://github.com/Before">@Before</a> ：在每个测试方法前执行，可做初始化操作</li>
+<li><a href="https://github.com/After">@After</a> ：在每个测试方法后执行，可做释放资源操作</li>
+<li><a href="https://github.com/Ignore">@Ignore</a> ：忽略的测试方法</li>
+<li><a href="https://github.com/BeforeClass">@BeforeClass</a> ：在类中所有方法前运行。此注解修饰的方法必须是static void</li>
+<li><a href="https://github.com/AfterClass">@AfterClass</a> ：在类中最后运行。此注解修饰的方法必须是static void</li>
+<li><a href="https://github.com/RunWith">@RunWith</a> ：指定该测试类使用某个运行器</li>
+<li><a href="https://github.com/Parameters">@Parameters</a> ：指定测试类的测试数据集合</li>
+<li><a href="https://github.com/Rule">@Rule</a> ：重新制定测试类中方法的行为</li>
+<li><a href="https://github.com/FixMethodOrder">@FixMethodOrder</a> ：指定测试类中方法的执行顺序</li>
+</ul>
+<h3 id="23">2.3.执行顺序</h3>
+<ul>
+<li><a href="https://github.com/BeforeClass">@BeforeClass</a> –&gt;</li>
+<li><a href="https://github.com/Before">@Before</a> –&gt; <a href="https://github.com/Test">@Test</a> –&gt; <a href="https://github.com/After">@After</a> //case 1</li>
+<li><a href="https://github.com/Before">@Before</a> –&gt; <a href="https://github.com/Test">@Test</a> –&gt; <a href="https://github.com/After">@After</a> //case 2</li>
+<li><a href="https://github.com/Before">@Before</a> –&gt; <a href="https://github.com/Test">@Test</a> –&gt; <a href="https://github.com/After">@After</a> //case n</li>
+<li>–&gt; <a href="https://github.com/AfterClass">@AfterClass</a></li>
+</ul>
+<h3 id="24assert">2.4.Assert类</h3>
+<ul>
+<li>assertNotEquals ：断言传入的预期值与实际值是不相等的</li>
+<li>assertArrayEquals ：断言传入的预期数组与实际数组是相等的</li>
+<li>assertNull ：断言传入的对象是为空</li>
+<li>assertNotNull ：断言传入的对象是不为空</li>
+<li>assertTrue ：断言条件为真</li>
+<li>assertFalse ：断言条件为假</li>
+<li>assertSame ：断言两个对象引用同一个对象，相当于"=="</li>
+<li>assertNotSame ：断言两个对象引用不同的对象，相当于"!="</li>
+<li>assertThat ：断言实际值是否满足指定的条件</li>
+</ul>
+<p>通过Assert类验证结果是否符合预期</p>
+<h3 id="25assertthat">2.5.assertThat验证结果</h3>
+<p>Assert.assertEquals(4, classA.testAdd(1,4)); 出错时的提示：junit.framework.AssertionFailedError: Expected :4Actual :5</p>
+<p>assertThat(4, equalTo(5)); 出错时的提示： java.lang.AssertionError: Expected: &lt;5&gt;but: was &lt;4&gt;Expected :&lt;5&gt; Actual :&lt;4&gt;</p>
+<p>assertThat的作用跟Assert类似，提供的方法更多一些，返回错误也更容易读。</p>
+<p>匹配器 说明 例子</p>
+<ul>
+<li>is ：断言参数等于后面给出的匹配表达式</li>
+<li>not ：断言参数不等于后面给出的匹配表达式</li>
+<li>equalTo ：断言参数相等</li>
+<li>equalToIgnoringCase ：断言字符串相等忽略大小写</li>
+<li>containsString ：断言字符串包含某字符串</li>
+<li>startsWith ：断言字符串以某字符串开始</li>
+<li>endsWith ：断言字符串以某字符串结束</li>
+<li>nullValue ：断言参数的值为null</li>
+<li>notNullValue ：断言参数的值不为null</li>
+<li>greaterThan ：断言参数大于</li>
+<li>lessThan ：断言参数小于</li>
+<li>greaterThanOrEqualTo ：断言参数大于等于</li>
+<li>lessThanOrEqualTo ：断言参数小于等于</li>
+<li>closeTo ：断言浮点型数在某一范围内</li>
+<li>allOf ：断言符合所有条件，相当于&amp;&amp;</li>
+<li>anyOf ：断言符合某一条件，相当于或</li>
+<li>hasKey ：断言Map集合含有此键</li>
+<li>hasValue ：断言Map集合含有此值</li>
+<li>hasItem ：断言迭代对象含有此元素</li>
+</ul>
+<h2 id="3mockito">3.Mockito</h2>
+<h3 id="31mock">3.1.为什么要Mock</h3>
+<p>当你想进行单元测试的时候，立刻会遇到几个致命的问题。</p>
+<ol>
+<li>依赖外部环境。例如需要连接数据库，如果数据库没有启动或、网络不同、配置错误的时候，测试就会失败，但这并非是程序的错误。</li>
+<li>测试速度慢:涉及数据库或网络 I/O的操作常缓慢。成百上千个这样的测试会让整个构建过程变得无法忍受。</li>
+<li>难以控制场景:如何测试"用户名已存在"的场景?你必须先在数据库里插入一个同名用户。如何测试"数据库保存失败的场景?这几乎无法在测试中稳定地模拟。</li>
+<li>测试不独立:一个测试在数据库里插入了数据可能会影响到下一个测试的结果，这破坏了测试的独立性。</li>
+</ol>
+<p>Mockito 的解决方案:以 UserService 调用 UserRepository 为例</p>
+<p>Mockito 通过创建 模拟对象(Mock Object) 来斩断这些依赖，从而完美地解决了上述所有问题</p>
+<ol>
+<li>隔离(lsolation):Mockito 会创建一个 UserRepository 的"假"对象(替身)。这个假对象完全不连接数据库。你的UserService和这个假对象交互，从而与数据库完全隔离。</li>
+<li>速度(Speed):所有操作都在内存中完成，速度极快。</li>
+<li>控制(Control):你可以像导演一样为这个假"对象编写剧本。</li>
+<li>想测试"用户名已存在"? when(userRepository.findByUsername("existingUser")).thenReturn(newUser());</li>
+<li>想测试"用户不存在"? when(userRepository.findByUsername("newUser")).thenReturn(null);</li>
+<li>想测试"数据库保存失败"? ption(when(userRepository.save(any(User.class))).thenThrow(new DataAccessExcer.class("….")));</li>
+<li>验证（verification）：不仅可以控制方法的返回值，还能在测试后验证UserService是否按照预期完成与UserRepository的交互。</li>
+</ol>
+<p>实现原理：在运行时创建代理对象，字节码增强使用的事byte Buddy实现的。</p>
+<h4 id="311-">3.1.1.【核心原则-隔离】解决测试类对其他类的依赖</h4>
+<p>在实际的单元测试中，我们要测试的类很可能对其他类有依赖，要测试的方法对其他方法或变量有依赖，如果直接运行这个要测试的方法，很大可能会因为某些变量没初始化NP。这样我们就无法顺利的进行测试。如果mock方法模拟一个类，最大的特点是，该类所有的方法都是空，所有变量都是初始值。这样这个类就对其他类几乎没有依赖了。然后只针对你要测试的方法调用doCallRealMethod()真正执行方法的实现。这样依赖就很少了，就比较可控了。再把依赖的方法mock，方法运行了。</p>
+<pre class="codehilite"><code>public class JudgePresenter extends AbstractJudgePresenter {
+    public JudgePresenter(IJudgeContract.IView mView, QuestionInfo mCurrentQuestionInfo) {
+        super(mView, mCurrentQuestionInfo);
+    }
+
+    @Override
+    public void initUIData() {
+        mView.setBg();
+        updateLiveViewerCount();
+    }
+
+    private void updateLiveViewerCount() {
+        DataLoader.getLiveViewerBuilder(GlobalLocalData.getInstance().getArticleId())
+                .response(new TNResponseCallBack&lt;LiveViewersRet&gt;())
+                .build()
+                .submit();
+    }
+}
+</code></pre>
+
+<p>针对initUIData写测试用例：</p>
+<pre class="codehilite"><code>@Test
+public void initUIDataTest() {
+  IJudgeContract.IView mockView = Mockito.mock(JudgeDialog.class);
+  JudgePresenter presenter = new JudgePresenter(mockView, getFakeQuestionInfo());
+  presenter.initUIData();
+  Mockito.verify(mockView).setBg();
+}
+</code></pre>
+
+<p>直接运行测试用例，会报错，提示网络库某个方法NP了。 这是因为initUIDataTest()调到了updateLiveViewerCount()，该函数中调用到了网络请求库，而网络库模块是需要初始化的，所以有些值为null，导致NP。那只要把网络库初始化一下，不就可以了吗？然后如果尝试去初始话网络库，就会发现，初始化网络库又需要一堆依赖…，这就把问题搞复杂了。回到最初的目的，我们只是想测试initUIDataTest方法，我们只关心setBg()被调用了，至于updateLiveViewerCount方法的执行过程，不属于我们这个测试用例考虑的范畴， 所以这里我们其实只需要mock一下updateLiveViewerCount方法，让他不执行就可以。用PowerMockito来实现，代码如下</p>
+<p>PowerMockito.suppress(PowerMockito.method(JudgePresenter.class, "updateLiveViewerCount"));</p>
+<p>所以完整的测试代码：</p>
+<pre class="codehilite"><code>@Test
+public void initUIDataTest() {
+  IJudgeContract.IView mockView = Mockito.mock(JudgeDialog.class);
+  JudgePresenter presenter = new JudgePresenter(mockView, getFakeQuestionInfo());
+  PowerMockito.suppress(PowerMockito.method(JudgePresenter.class, &quot;updateLiveViewerCount&quot;));
+  presenter.initUIData();
+  Mockito.verify(mockView).setBg();
+}
+</code></pre>
+
+<h4 id="312">3.1.2.验证方法的调用</h4>
+<p>只有对mock的对象或类，才能调用verify方法，验证方法的调用。</p>
+<p>举个例子：</p>
+<pre class="codehilite"><code>@Test
+public void initUIDataTest() {
+    IJudgeContract.IView mockView = Mockito.mock(JudgeDialog.class);
+    JudgePresenter presenter = new JudgePresenter(mockView, getFakeQuestionInfo());
+    PowerMockito.suppress(PowerMockito.method(JudgePresenter.class, &quot;updateLiveViewerCount&quot;));
+    presenter.initUIData();
+    Mockito.verify(mockView).setBg();
+}
+</code></pre>
+
+<p>为了验证JudgeDialog中setBg()方法被调用了，需要mock一个JudgeDialog。</p>
+<h3 id="32-mockito">3.2. Mockito</h3>
+<p>Mockito是安卓官方推荐的，也是目前使用最广泛的。</p>
+<h4 id="321">3.2.1.用法</h4>
+<pre class="codehilite"><code>dependencies {
+  testCompile &quot;org.mockito:mockito-core:2.8.9&quot;
+}
+</code></pre>
+
+<pre class="codehilite"><code>@RunWith(MockitoJUnitRunner.class)
+public class NormalClassAMockitoTest {
+
+    @Test
+    public void testAPlusInvokeMock() {
+        NormalClassA mockClassA = Mockito.mock(NormalClassA.class);
+        mockClassA.testPlus(3,3);
+        Mockito.verify(mockClassA).testPlus(3, 3);
+    }
+}
+</code></pre>
+
+<p>这个例子中，mock了NormalClassA用于验证该对象的testPlus()方法是否被调用了。注意类前面的注解<em><a href="https://github.com/RunWith">@RunWith</a></em>(MockitoJUnitRunner.class) 指明本类中的用例用MockitoJUnitRunner运行。</p>
+<h4 id="322-mockspy">3.2.2 Mock和Spy的区别</h4>
+<h5 id="3221-mockvoidint0nullvoid">3.2.2.1 Mock方法创建的对象，所有方法都是空方法。非void方法都将返回默认值，比如int方法将返回0，对象方法将返回null等，而void方法将什么都不做。</h5>
+<h5 id="3222-spy">3.2.2.2 Spy方法创建的对象，跟正常类对象一样，是正常对象的替身。</h5>
+<h5 id="3223">3.2.2.3 被测试代码：</h5>
+<pre class="codehilite"><code>public class NormalClassB {
+
+    public int testPlus(int a, int b) {
+        return a + b;
+    }
+
+}
+</code></pre>
+
+<h5 id="3224-mock">3.2.2.4 用Mock方式的代码：</h5>
+<pre class="codehilite"><code>@Test
+public void testPlusValueMock() {
+    NormalClassA classA = new NormalClassA();
+    classA.mClassB = Mockito.mock(NormalClassB.class);
+    Assert.assertEquals(0, classA.testPlus(3, 3));
+}
+</code></pre>
+
+<p>在这个例子中，Mock了NormalClassB，所以它的testPlus方法就会是空的。调用classA.testPlus(3, 3)后，将会返回int的默认值0，并不会返回6。</p>
+<h5 id="3225-spy">3.2.2.5 用Spy方式的代码：</h5>
+<pre class="codehilite"><code>@Test
+public void testPlusValueSpy() {
+    NormalClassA classA = new NormalClassA();
+    classA.mClassB = Mockito.spy(new NormalClassB());
+    Assert.assertEquals(6, classA.testPlus(3, 3));
+}
+</code></pre>
+
+<p>在这个例子中，Spy了NormalClassB，它的testPlus方法不为空，是具体实现的。调用classA.testPlus(3, 3)后，将会返回6。</p>
+<p>好的，让我来帮您整理一下这个Markdown的格式。同样的，我会将标题的层次结构进行调整，将代码块语法应用于代码，并将更改应用于Markdown中。</p>
+<p>以下是更改后的Markdown：</p>
+<h4 id="323-mockspy">3.2.3 Mock和Spy各自适用的场景</h4>
+<h5 id="3231-mock">3.2.3.1 Mock</h5>
+<p>Mock适用于类中大多数方法只需要验证是否被调用，而不关心方法内部执行结果的场景。通过让类的所有方法都为空实现，可以减少对其他类的依赖。</p>
+<p>如果想要在Mock对象中执行某个函数的具体实现，该怎么办呢？可以使用doCallRealMethod()方法。</p>
+<pre class="codehilite"><code>@Test
+public void testPlusValueMockWithCallRealMethod() {
+    NormalClassA classA = new NormalClassA();
+    classA.mClassB = Mockito.mock(NormalClassB.class);
+    doCallRealMethod().when(classA.mClassB).testPlus(Mockito.anyInt(), Mockito.anyInt());
+    Assert.assertEquals(6, classA.testPlus(3, 3));
+}
+</code></pre>
+
+<h5 id="3232-spy">3.2.3.2 Spy</h5>
+<p>Spy与Mock相反，适用于类中大部分函数需要关注具体实现的场景。</p>
+<p>如果想要在Spy对象中，某个函数不执行，该怎么办呢？有两种情况：有返回值和无返回值。</p>
+<h6 id="3233">3.2.3.3 有返回值的函数</h6>
+<pre class="codehilite"><code>@Test
+public void testPlusValueSpyWithDoReturn() {
+    NormalClassA classA = new NormalClassA();
+    classA.mClassB = Mockito.spy(NormalClassB.class);
+    doReturn(0).when(classA.mClassB).testPlus(Mockito.anyInt(), Mockito.anyInt());
+    Assert.assertEquals(0, classA.testPlus(3, 3));
+}
+</code></pre>
+
+<h6 id="3234">3.2.3.4 无返回值的函数</h6>
+<pre class="codehilite"><code>@Test
+public void testPlusValueSpyWithDoThrow() throws Exception {
+    NormalClassA classA = new NormalClassA();
+    classA.mClassB = Mockito.spy(NormalClassB.class);
+    doNothing().when(classA.mClassB).voidMethod(Mockito.anyInt(), Mockito.anyInt());
+}
+</code></pre>
+
+<p>这些是Mockito的方法。后面我们将介绍PowerMock，它还提供了其他方法来禁用某个函数的执行。</p>
+<h4 id="324">3.2.4. 打桩方法</h4>
+<p>在Java中，我们常常需要使用Mockito等框架进行单元测试。在这些框架中，打桩方法是一个非常重要的概念。其中，doCallRealMethod()，doReturn()和doNothing()是我们经常使用的打桩方法。除此之外，还有以下全部打桩方法：</p>
+<table>
+<thead>
+<tr>
+<th>方法名</th>
+<th>方法描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>thenReturn(T value)</td>
+<td>设置要返回的值</td>
+</tr>
+<tr>
+<td>thenThrow(Throwable… throwables)</td>
+<td>设置要抛出的异常</td>
+</tr>
+<tr>
+<td>thenAnswer(Answer&lt;?&gt; answer)</td>
+<td>对结果进行拦截</td>
+</tr>
+<tr>
+<td>doReturn(Object toBeReturned)</td>
+<td>提前设置要返回的值</td>
+</tr>
+<tr>
+<td>doThrow(Throwable… toBeThrown)</td>
+<td>提前设置要抛出的异常</td>
+</tr>
+<tr>
+<td>doAnswer(Answer answer)</td>
+<td>提前对结果进行拦截</td>
+</tr>
+<tr>
+<td>doCallRealMethod()</td>
+<td>调用某一个方法的真实实现</td>
+</tr>
+<tr>
+<td>doNothing()</td>
+<td>设置void方法什么也不做</td>
+</tr>
+</tbody>
+</table>
+<h5 id="325">3.2.5. 验证方法</h5>
+<p>在Mockito中，Mockito.verify()用于验证方法是否被调用，调用次数等。下面是一些常用的验证方法：</p>
+<table>
+<thead>
+<tr>
+<th>方法名</th>
+<th>方法描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>after(long millis)</td>
+<td>在给定的时间后进行验证</td>
+</tr>
+<tr>
+<td>timeout(long millis)</td>
+<td>验证方法执行是否超时</td>
+</tr>
+<tr>
+<td>atLeast(int minNumberOfInvocations)</td>
+<td>至少进行n次验证</td>
+</tr>
+<tr>
+<td>atMost(int maxNumberOfInvocations)</td>
+<td>至多进行n次验证</td>
+</tr>
+<tr>
+<td>description(String description)</td>
+<td>验证失败时输出的内容</td>
+</tr>
+<tr>
+<td>times(int wantedNumberOfInvocations)</td>
+<td>验证调用方法的次数</td>
+</tr>
+<tr>
+<td>never()</td>
+<td>验证交互没有发生,相当于times(0)</td>
+</tr>
+<tr>
+<td>only()</td>
+<td>验证方法只被调用一次，相当于times(1)</td>
+</tr>
+</tbody>
+</table>
+<p>以下是一个示例代码：</p>
+<pre class="codehilite"><code>@Test
+public void testAPlusInvokeMock() {
+    NormalClassA mockClassA = Mockito.mock(NormalClassA.class);
+    mockClassA.testPlus(3,3);
+    Mockito.verify(mockClassA).testPlus(3, 3);
+    Mockito.verify(mockClassA, times(1)).testPlus(3, 3);
+    Mockito.verify(mockClassA, atLeast(1)).testPlus(3, 3);
+}
+</code></pre>
+
+<h4 id="326">3.2.6.参数匹配器</h4>
+<pre class="codehilite"><code>@RunWith(MockitoJUnitRunner.class)
+public class NormalClassAMockitoTest {
+    @Test
+    public void testAPlusInvokeMock() {
+        NormalClassA mockClassA = Mockito.mock(NormalClassA.class);
+        mockClassA.testPlus(3,3);
+        Mockito.verify(mockClassA).testPlus(3, 3);
+    }
+}
+</code></pre>
+
+<p>Mockito.verify(mockClassA).testPlus(3, 3); 这行验证成立条件有2个：</p>
+<ol>
+<li>testPlus被调用。</li>
+<li>testPlus的参数是3，3。</li>
+</ol>
+<p>如果调用 mockClassA.testPlus(3,4); 验证是失败，因为参数不一致。 那么如何忽略具体的参数呢。这就需要用到参数匹配器。</p>
+<p>Mockito.verify(mockClassA).testPlus(Mockito.anyInt(),Mockito.anyInt());</p>
+<p>这样写，只要参数是整型就能验证成功。</p>
+<h5 id="3261case">3.2.6.1.需要注意的特殊case</h5>
+<ul>
+<li>一个参数确定，另一个参数是匹配器</li>
+<li>Mockito.verify(mockClassA).testPlus(3 ,Mockito.anyInt());</li>
+<li>如果这样写，能配置成功吗？ 答案是不能。 正确写法： Mockito.verify(mockClassA).testPlus(Mockito.eq(3) ,Mockito.anyInt());</li>
+<li>匹配非基础类型</li>
+</ul>
+<p><code>//如果函数原型是这样：
+  void putItemToReportMap(String channel, Properties prop, HashMap&lt;String, HashSet&lt;Properties&gt;&gt; map)
+  //正确的验证方法：
+  Mockito.verify(mockClassA).putItemToReportMap(Mockito.anyString(), Mockito.any(Properties.class), Mockito.anyMap());</code></p>
+<table>
+<thead>
+<tr>
+<th>方法名</th>
+<th>方法描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>anyObject()</td>
+<td>匹配任何对象</td>
+</tr>
+<tr>
+<td>any(Class type)</td>
+<td>与anyObject()一样</td>
+</tr>
+<tr>
+<td>any()</td>
+<td>与anyObject()一样</td>
+</tr>
+<tr>
+<td>anyBoolean()</td>
+<td>匹配任何boolean和非空Boolean</td>
+</tr>
+<tr>
+<td>anyByte()</td>
+<td>匹配任何byte和非空Byte</td>
+</tr>
+<tr>
+<td>anyCollection()</td>
+<td>匹配任何非空Collection</td>
+</tr>
+<tr>
+<td>anyDouble()</td>
+<td>匹配任何double和非空Double</td>
+</tr>
+<tr>
+<td>anyFloat()</td>
+<td>匹配任何float和非空Float</td>
+</tr>
+<tr>
+<td>anyInt()</td>
+<td>匹配任何int和非空Integer</td>
+</tr>
+<tr>
+<td>anyList()</td>
+<td>匹配任何非空List</td>
+</tr>
+<tr>
+<td>anyLong()</td>
+<td>匹配任何long和非空Long</td>
+</tr>
+<tr>
+<td>anyMap()</td>
+<td>匹配任何非空Map</td>
+</tr>
+<tr>
+<td>anyString()</td>
+<td>匹配任何非空String</td>
+</tr>
+<tr>
+<td>contains(String substring)</td>
+<td>参数包含给定的substring字符串</td>
+</tr>
+<tr>
+<td>argThat(ArgumentMatcher matcher)</td>
+<td>创建自定义的参数匹配模式</td>
+</tr>
+</tbody>
+</table>
+<h4 id="327">3.2.7.其他方法</h4>
+<p>以下是Mockito库中一些其他方法的介绍：</p>
+<table>
+<thead>
+<tr>
+<th>方法名</th>
+<th>方法描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reset(T … mocks)</td>
+<td>重置Mock对象</td>
+</tr>
+<tr>
+<td>spy(Class classToSpy)</td>
+<td>创建一个真实的对象，并记录该对象的所有方法调用</td>
+</tr>
+<tr>
+<td>inOrder(Object… mocks)</td>
+<td>验证执行顺序</td>
+</tr>
+<tr>
+<td><a href="https://github.com/InjectMocks">@InjectMocks</a>注解</td>
+<td>自动将模拟对象注入到被测试对象中</td>
+</tr>
+</tbody>
+</table>
+<p>其中，<a href="https://github.com/InjectMocks">@InjectMocks</a>注解可以自动将模拟对象注入到被测试对象中，以便进行单元测试。需要注意的是，使用<a href="https://github.com/InjectMocks">@InjectMocks</a>注解时，被测试对象中的模拟对象必须已经创建并初始化。 另外，在使用<a href="https://github.com/InjectMocks">@InjectMocks</a>注解时，需要确保正确地配置了依赖关系，以便正确地注入模拟对象。</p>
+<h3 id="33mockito">3.3.Mockito局限性</h3>
+<p>针对上面的代码，可以使用Mockito框架编写单元测试。以下是一个测试<code>initUIData()</code>方法，需要验证mView.setBg()、updateLiveViewerCount被调用的示例：</p>
+<pre class="codehilite"><code>public class JudgePresenterTest {
+
+    private IJudgeContract.IView mView = Mockito.mock(IJudgeContract.IView.class);
+    private QuestionInfo mCurrentQuestionInfo = Mockito.mock(QuestionInfo.class);
+    private JudgePresenter mPresenter = new JudgePresenter(mView, mCurrentQuestionInfo);
+
+    @Test
+    public void testInitUIData() {
+        mPresenter.initUIData();
+        Mockito.verify(mView).setBg();
+        Mockito.verify(mPresenter).updateLiveViewerCount();
+    }
+
+}
+</code></pre>
+
+<p>在这个测试中，我们首先创建了一个<code>JudgePresenter</code>实例，并将其与一个模拟的<code>IJudgeContract.IView</code>和<code>QuestionInfo</code>对象一起传递给构造函数。 然后，我们调用<code>initUIData()</code>方法，并使用<code>Mockito.verify()</code>方法验证了<code>mView.setBg()</code>和<code>mPresenter.updateLiveViewerCount()</code>方法是否被调用。 需要注意的是，由于<code>updateLiveViewerCount()</code>方法是私有的，因此我们无法直接调用它。 但是，我们可以通过验证<code>mPresenter.updateLiveViewerCount()</code>方法是否被调用来验证该方法是否被正确执行。</p>
+<p>需要注意的是，Mockito框架有一些限制，例如无法访问私有方法、mock匿名类、final类、static方法等。</p>
+<h2 id="4powermock">4.PowerMock</h2>
+<h3 id="41powermock">4.1.PowerMock介绍</h3>
+<p>PowerMock是Mockito的扩展增强版，支持mock private、static、final方法和类，还增加了很多反射方法可以方便修改静态和非静态成员等。功能比Mockito增加很多。</p>
+<p>为什么 Mockito 不自己支持 private 方法？</p>
+<p><img alt="image" src="assets/images/自动化测试_4745.png" /></p>
+<p><a href="https://github.com/mockito/mockito/wiki/Mockito-And-Private-Methods">https://github.com/mockito/mockito/wiki/Mockito-And-Private-Methods</a></p>
+<p>简单点说：</p>
+<ol>
+<li>改动较大，不是特别必要。</li>
+<li>powermock已经实现了。</li>
+<li>被测代码不够规范</li>
+</ol>
+<h3 id="42powermock">4.2.PowerMock版本</h3>
+<p>PowerMock是依赖Mockito的，所以使用时要一同引入。 PowerMock跟Mockito的版本必须对应：</p>
+<p><a href="https://github.com/powermock/powermock/wiki/Mockito">https://github.com/powermock/powermock/wiki/Mockito</a></p>
+<p><img alt="image" src="assets/images/自动化测试_3437.png" /></p>
+<p>目前我们使用的版本：</p>
+<pre class="codehilite"><code>testCompile 'junit:junit:4.12'
+testCompile &quot;org.mockito:mockito-core:2.8.9&quot;
+testCompile &quot;org.powermock:powermock-module-junit4:1.7.1&quot;
+testCompile &quot;org.powermock:powermock-api-mockito2:1.7.1&quot;//注意，这里要用mockito2，否则报错
+testCompile 'org.powermock:powermock-core:1.7.1'
+testCompile &quot;org.powermock:powermock-module-junit4-rule:1.7.1&quot;
+testCompile &quot;org.powermock:powermock-classloading-xstream:1.7.1&quot;
+</code></pre>
+
+<h3 id="43">4.3.基本使用</h3>
+<pre class="codehilite"><code>@RunWith(PowerMockRunner.class)
+@PrepareForTest({NormalClassA.class})
+public class NormalClassAPowerMockTest {
+  @Test
+  public void testPrivateMethod() throws Exception {
+    NormalClassA classA = new NormalClassA();
+    NormalClassA mockClassA = PowerMockito.spy(classA);
+    mockClassA.publicAdd(2, 3);
+    PowerMockito.verifyPrivate(mockClassA, times(1)).invoke(&quot;privateAdd&quot;,
+    Mockito.anyInt(), Mockito.anyInt());
+  }
+}
+</code></pre>
+
+<ul>
+<li><a href="https://github.com/RunWith">@RunWith</a>(PowerMockRunner.class)，使用PowerMockRunner，使用这个Runner时，跟Mockito是兼容的，Mockito中的各种方法也是可以正常使用的。</li>
+<li><a href="https://github.com/PrepareForTest">@PrepareForTest</a>({NormalClassA.class})， PowerMock要mock的类一定要写在这个注解里，切记切记！ 写的时候实在太容易忘了，而且，就算不写也不会报错，只是verify永远成功，所以特别隐蔽，忘记写了也很难发现。</li>
+<li>通过PowerMockito.verifyPrivate验证私有方法的调用。Mocktio的次数验证times(1)和参数匹配符也都是可以用的。</li>
+</ul>
+<h3 id="44">4.4.针对对象的操作</h3>
+<h4 id="441">4.4.1.读取对象私有成员</h4>
+<pre class="codehilite"><code>public class ObjectWhiteBoxClass {
+    private final List&lt;String&gt; mObjectList = new ArrayList&lt;&gt;();
+
+    public void publicObjectAdd(String str) {
+        mObjectList.add(str);
+    }
+
+    public List&lt;String&gt; getObjectList() {
+        return mObjectList;
+    }
+}
+
+@Test
+public void testGetInternalState() {
+    ObjectWhiteBoxClass objectWhiteBoxClass = new ObjectWhiteBoxClass();
+    objectWhiteBoxClass.publicObjectAdd(&quot;test1str&quot;);
+    objectWhiteBoxClass.publicObjectAdd(&quot;test2str&quot;);
+    objectWhiteBoxClass.publicObjectAdd(&quot;test3str&quot;);
+
+    List&lt;String&gt; list = Whitebox.getInternalState(objectWhiteBoxClass, &quot;mObjectList&quot;);
+
+    Assert.assertEquals(3, list.size());
+    Assert.assertEquals(&quot;test3str&quot;, list.get(list.size()-1));
+}
+</code></pre>
+
+<h4 id="442">4.4.2.修改对象私有成员</h4>
+<pre class="codehilite"><code>java
+Copy code
+public class MockPrivateObjectClass {
+    private InnerClass innerClass;
+
+    public MockPrivateObjectClass() {
+
+    }
+
+    public int doPlus(int a, int b) {
+        return innerClass.plus(a, b);
+    }
+
+    public static class InnerClass {
+        public int plus(int a, int b) {
+            return a + b;
+        }
+    }
+}
+</code></pre>
+
+<h5 id="4421whiteboxsetinternalstate">4.4.2.1.第一种方式：Whitebox.setInternalState</h5>
+<pre class="codehilite"><code>@RunWith(PowerMockRunner.class)
+@PrepareForTest({MockPrivateObjectClass.class})
+public class MockPrivateObjectClassTest {
+    @Test
+    public void doPlusTest() {
+        MockPrivateObjectClass objectClass = new MockPrivateObjectClass();
+        MockPrivateObjectClass.InnerClass mockInnerClass = Mockito.spy(MockPrivateObjectClass.InnerClass.class);
+        Whitebox.setInternalState(objectClass, &quot;innerClass&quot;, mockInnerClass);
+
+        int ret = objectClass.doPlus(2, 3);
+        Assert.assertEquals(5, ret);
+        Mockito.verify(mockInnerClass).plus(2, 3);
+    }
+}
+</code></pre>
+
+<h5 id="4422membermodifierfield">4.4.2.2.第二种方式：MemberModifier.field</h5>
+<pre class="codehilite"><code>@RunWith(PowerMockRunner.class)
+@PrepareForTest({MockPrivateObjectClass.class})
+public class MockPrivateObjectClassTest {
+
+    @Test
+    public void doPlusMethod2Test() throws Exception {
+        MockPrivateObjectClass objectClass = new MockPrivateObjectClass();
+        MockPrivateObjectClass.InnerClass mockInnerClass = Mockito.spy(MockPrivateObjectClass.InnerClass.class);
+        MemberModifier.field(MockPrivateObjectClass.class, &quot;innerClass&quot;).set(objectClass, mockInnerClass);
+
+        int ret = objectClass.doPlus(2, 3);
+        Assert.assertEquals(5, ret);
+        Mockito.verify(mockInnerClass).plus(2, 3);
+    }
+}
+</code></pre>
+
+<h4 id="443verify">4.4.3.Verify对象私有方法</h4>
+<pre class="codehilite"><code>public class NormalClassA {
+    public int publicAdd(int a, int b) {
+        return privateAdd(a, b);
+    }
+
+    private int privateAdd(int a, int b) {
+        return a + b;
+    }
+}
+
+@RunWith(PowerMockRunner.class)
+@PrepareForTest({NormalClassA.class})
+public class NormalClassAPowerMockTest {
+    @Test
+    public void testPrivateMethod() throws Exception {
+        NormalClassA classA = new NormalClassA();
+        NormalClassA mockClassA = PowerMockito.spy(classA);
+
+        mockClassA.publicAdd(2, 3);
+
+        PowerMockito.verifyPrivate(mockClassA, times(1)).invoke(&quot;privateAdd&quot;, Mockito.anyInt(), Mockito.anyInt());
+    }
+}
+</code></pre>
+
+<h4 id="444invoke">4.4.4.Invoke对象私有方法</h4>
+<pre class="codehilite"><code>public class ObjectWhiteBoxClass {
+    private final List&lt;String&gt; mObjectList = new ArrayList&lt;&gt;();
+
+    private void privateObjectAdd(String str) {
+        mObjectList.add(str);
+    }
+
+    private void privateObjectRemove(String str) {
+        mObjectList.remove(str);
+    }
+
+    public List&lt;String&gt; getObjectList() {
+        return mObjectList;
+    }
+}
+
+@Test
+public void testInvokeMethod() throws Exception {
+    ObjectWhiteBoxClass objectWhiteBoxClass = new ObjectWhiteBoxClass();
+
+    Whitebox.invokeMethod(objectWhiteBoxClass, &quot;privateObjectAdd&quot;, &quot;test1&quot;);
+    Whitebox.invokeMethod(objectWhiteBoxClass, &quot;privateObjectAdd&quot;, &quot;test2&quot;);
+
+    Assert.assertEquals(2, objectWhiteBoxClass.getObjectList().size());
+
+    Whitebox.invokeMethod(objectWhiteBoxClass, &quot;privateObjectRemove&quot;, &quot;test1&quot;);
+
+    Assert.assertEquals(1, objectWhiteBoxClass.getObjectList().size());
+}
+</code></pre>
+
+<h4 id="445">4.4.5.修改对象私有函数</h4>
+<pre class="codehilite"><code>public class MockPrivateObjectClass {
+    public String stepName;
+
+    public MockPrivateObjectClass() {
+
+    }
+
+    private void setStepName() {
+        System.out.print(&quot;enter setStepName&quot;);
+        stepName = &quot;has set name&quot;;
+    }
+
+    public void testStepName() {
+        setStepName();
+        System.out.print(stepName);
+    }
+}
+
+@Test
+public void replacePrivateMethodTest() {
+    MockPrivateObjectClass objectClass = new MockPrivateObjectClass();
+
+    PowerMockito.replace(PowerMockito.method(MockPrivateObjectClass.class, &quot;setStepName&quot;)).with(new InvocationHandler() {
+        @Override
+        public Object invoke(Object o, Method method, Object[] objects) throws Throwable {
+            Whitebox.setInternalState(o, &quot;stepName&quot;, &quot;modify step name&quot;);
+            return null;
+        }
+    });
+
+    objectClass.testStepName();
+}
+</code></pre>
+
+<p>运行结果：</p>
+<p><img alt="image" src="assets/images/自动化测试_1982.png" /></p>
+<p>替换了setStepName方法的实现。</p>
+<h5 id="4451">4.4.5.1.这在写单测时，特别有用，譬如，将异步执行的代码，替换为同步，可以方便测试。</h5>
+<h4 id="446">4.4.6. 调用私有构造方法</h4>
+<pre class="codehilite"><code>public class PrivateConstructorClass {
+    private final List&lt;String&gt; mObjectList;
+
+    private PrivateConstructorClass() {
+        mObjectList = new ArrayList&lt;&gt;();
+    }
+
+    public void add(String str) {
+        mObjectList.add(str);
+    }
+
+    public List&lt;String&gt; getObjectList() {
+        return mObjectList;
+    }
+}
+
+@Test
+public void testInvokePrivateConstructor() throws Exception{
+    PrivateConstructorClass object = Whitebox.invokeConstructor(PrivateConstructorClass.class);
+    object.add(&quot;test1&quot;);
+    Assert.assertEquals(1, object.getObjectList().size());
+}
+
+// 调用了私有的构造函数 PrivateConstructorClass()
+</code></pre>
+
+<h5 id="4461">4.4.6.1.这个对单例等特别有用</h5>
+<h4 id="447-mock">4.4.7. mock对象的创建</h4>
+<pre class="codehilite"><code>public class NormalClassA {
+    public String getClassBName() {
+        NormalClassB b = new NormalClassB();
+        return b.getName();
+    }
+}
+
+public class NormalClassB {
+    public String getName(){
+        return &quot;NormalClassB&quot;;
+    }
+}
+
+public static class MockNormalClassB extends NormalClassB {
+    @Override
+    public String getName() {
+        return &quot;MockNormalClassB&quot;;
+    }
+}
+
+@Test
+public void testClassB() throws Exception {
+    NormalClassA classA = new NormalClassA();
+    String name = classA.getClassBName();
+    System.out.println(&quot;before mock:&quot; + name);
+    Assert.assertEquals(&quot;NormalClassB&quot;, name);
+    NormalClassB b = new MockNormalClassB();
+    NormalClassB mockB = Mockito.spy(b);
+    PowerMockito.whenNew(NormalClassB.class).withNoArguments().thenReturn(mockB);
+    name = classA.getClassBName();
+    System.out.println(&quot;after mock:&quot; + name);
+    Assert.assertEquals(&quot;MockNormalClassB&quot;, name);
+    Mockito.verify(mockB).getName();
+}
+</code></pre>
+
+<p>运行结果：</p>
+<p><img alt="image" src="assets/images/自动化测试_302.png" /></p>
+<ol>
+<li>new NormalClassB()动作是在函数内部，并没有赋给某个类成员，我们没法访问到NormalClassB对象，也就没法mock，这种情况特别适合用WhenNew方法。</li>
+<li>注意：whenNew跟匿名类一起使用时，很可能会有问题，本文最后的总结中有介绍。</li>
+</ol>
+<h4 id="448">4.4.8.跳过某个方法</h4>
+<p>Mockito中介绍过，通过doReutrn、doNothing，不执行某个函数。</p>
+<p>PowerMock中有另一种方式：</p>
+<pre class="codehilite"><code>public class MockPrivateObjectClass {
+    public String stepName;
+
+    private void setStepName() {
+        System.out.print(&quot;enter setStepName&quot;);
+        stepName = &quot;has set name&quot;;
+    }
+
+    public void testStepName() {
+        setStepName();
+        System.out.print(stepName);
+    }
+}
+
+@Test
+public void skipPrivateMethodTest() {
+    MockPrivateObjectClass objectClass = new MockPrivateObjectClass();
+    PowerMockito.suppress(PowerMockito.method(MockPrivateObjectClass.class, &quot;setStepName&quot;));
+    objectClass.testStepName();
+}
+</code></pre>
+
+<p>执行结果</p>
+<p><img alt="image" src="assets/images/自动化测试_5208.png" /></p>
+<p>enter setStepName log没有被打印，说明方法被跳过了。</p>
+<h4 id="449">4.4.9.打桩对象私有方法</h4>
+<pre class="codehilite"><code>public class H5JsApiScriptInterface {
+    private boolean shouldTriggerForAccount(int account) {
+        return !isAccountValid(account) || !isMainAvailable();
+    }
+}
+
+// 注意：要增加 PrepareForTest
+@PrepareForTest({LoginManager.class, H5JsApiScriptInterface.class})
+public class H5JsApiScriptInterfaceTest extends MainTNUnitTest {
+    // qq connect
+    @Test
+    public void testShowLoginWithType_1() throws Exception{
+        PowerMockito.mockStatic(LoginManager.class);
+        H5JsApiScriptInterface mockScriptInterface = PowerMockito.mock(H5JsApiScriptInterface.class);
+        Mockito.doCallRealMethod().when(mockScriptInterface).showLoginWithType(Mockito.anyString(), Mockito.anyString());
+        // 打桩对象私有方法，mock 对象私有方法
+        // 注意：要增加 PrepareForTest
+        PowerMockito.when(mockScriptInterface, PowerMockito.method(H5JsApiScriptInterface.class, &quot;shouldTriggerForAccount&quot;, int.class)).withArguments(Mockito.anyInt()).thenReturn(true);
+        mockScriptInterface.showLoginWithType(&quot;qqconnect&quot;, &quot;callback&quot;);
+        PowerMockito.verifyStatic(LoginManager.class, Mockito.times(1));
+        LoginManager.triggerLogin(Mockito.eq(LOGIN_FROM_WEB_ONLY_QQCONNECT), Mockito.any(Subscriber.class));
+    }
+}
+</code></pre>
+
+<h3 id="45">4.5. 针对静态类</h3>
+<h4 id="451">4.5.1.访问静态私有成员</h4>
+<pre class="codehilite"><code>public class StaticWhiteBoxClass {
+    private final static List&lt;String&gt; mStaticList = new ArrayList&lt;&gt;();
+
+    public static void publicStaticAdd(String str) {
+        mStaticList.add(str);
+    }
+
+    public static List&lt;String&gt; getStaticList() {
+        return mStaticList;
+    }
+}
+
+@Test
+public void testGetInternalState() {
+    StaticWhiteBoxClass.publicStaticAdd(&quot;test1str&quot;);
+    StaticWhiteBoxClass.publicStaticAdd(&quot;test2str&quot;);
+    StaticWhiteBoxClass.publicStaticAdd(&quot;test3str&quot;);
+
+    List&lt;String&gt; list = Whitebox.getInternalState(StaticWhiteBoxClass.class, &quot;mStaticList&quot;);
+
+    Assert.assertEquals(3, list.size());
+    Assert.assertEquals(&quot;test3str&quot;, list.get(list.size()-1));
+}
+</code></pre>
+
+<h4 id="452">4.5.2.修改静态私有成员</h4>
+<pre class="codehilite"><code>public class StaticWhiteBoxClass {
+    private final static List&lt;String&gt; mStaticList = new ArrayList&lt;&gt;();
+
+    public static void publicStaticAdd(String str) {
+        mStaticList.add(str);
+    }
+
+    public static List&lt;String&gt; getStaticList() {
+        return mStaticList;
+    }
+}
+
+@Test
+public void testSetInternalState() {
+    List&lt;String&gt; list = new ArrayList&lt;&gt;();
+    list.add(&quot;outer1&quot;);
+    list.add(&quot;outer2&quot;);
+    list.add(&quot;outer3&quot;);
+
+    Whitebox.setInternalState(StaticWhiteBoxClass.class, &quot;mStaticList&quot;, list);
+
+    List&lt;String&gt; objList = StaticWhiteBoxClass.getStaticList();
+
+    Assert.assertEquals(3, objList.size());
+    Assert.assertEquals(&quot;outer3&quot;, list.get(objList.size()-1));
+}
+</code></pre>
+
+<h4 id="453">4.5.3.调用静态私有方法</h4>
+<pre class="codehilite"><code>public class StaticWhiteBoxClass {
+    private final static List&lt;String&gt; mStaticList = new ArrayList&lt;&gt;();
+
+    private static void privateStaticAdd(String str) {
+        mStaticList.add(str);
+    }
+
+    public static List&lt;String&gt; getStaticList() {
+        return mStaticList;
+    }
+}
+
+@Test
+public void testInvokeMethod() throws Exception{
+    Whitebox.invokeMethod(StaticWhiteBoxClass.class, &quot;privateStaticAdd&quot;, &quot;test1&quot;);
+    Whitebox.invokeMethod(StaticWhiteBoxClass.class, &quot;privateStaticAdd&quot;, &quot;test2&quot;);
+
+    Assert.assertEquals(2, StaticWhiteBoxClass.getStaticList().size());
+}
+</code></pre>
+
+<h4 id="454">4.5.4.替换静态函数</h4>
+<pre class="codehilite"><code>public class StaticWhiteBoxClass {
+    public static void originalMethod(String name) {
+        System.out.println(&quot;enter originalMethod name:&quot; + name);
+    }
+}
+
+@Test
+public void replacePrivateMethodTest() {
+    PowerMockito.replace(PowerMockito.method(StaticWhiteBoxClass.class, &quot;originalMethod&quot;)).with(new InvocationHandler() {
+        @Override
+        public Object invoke(Object o, Method method, Object[] objects) throws Throwable {
+            System.out.println(&quot;enter modify method param:&quot; + objects[0]);
+            return null;
+        }
+    });
+
+    StaticWhiteBoxClass.originalMethod(&quot;test replace&quot;);
+}
+</code></pre>
+
+<p>运行结果：</p>
+<p><img alt="image" src="assets/images/自动化测试_9571.png" /></p>
+<h4 id="455public">4.5.5.打桩静态Public方法</h4>
+<pre class="codehilite"><code>public class StaticClass {
+    public static String ask(){
+        return &quot;I'm Static class&quot;;
+    }
+}
+
+@Test
+public void should_mock_static_method() {
+    final String value = &quot;10&quot;;
+    mockStatic(StaticClass.class);
+    when(StaticClass.ask()).thenReturn(value);
+    Assert.assertNotEquals(&quot;I'm Static class&quot;, StaticClass.ask());
+}
+</code></pre>
+
+<ol>
+<li>静态方法mock，一定要调用mockStatic(StaticClass.class);</li>
+<li>when(StaticClass.ask()).thenReturn(value);PowerMock的这个语句跟Mockito是很像的，基本上Mockito中的的那些打桩方法在PowerMock都有对应的。</li>
+</ol>
+<h4 id="456private">4.5.6.打桩静态private方法</h4>
+<p>这种public或private的都可以用</p>
+<pre class="codehilite"><code>public class H5JsApiScriptInterface {
+    // 静态私有方法
+    private static boolean isQQorWxAvailable() {
+        return true;
+    }
+}
+
+@PrepareForTest({LoginManager.class, H5JsApiScriptInterface.class})
+public class H5JsApiScriptInterfaceTest extends MainTNUnitTest { // qq and wx
+    @Test
+    public void testShowLoginWithType_4() throws Exception{
+        PowerMockito.mockStatic(LoginManager.class);
+        PowerMockito.mockStatic(H5JsApiScriptInterface.class);
+        H5JsApiScriptInterface mockScriptInterface = PowerMockito.mock(H5JsApiScriptInterface.class);
+        Mockito.doCallRealMethod().when(mockScriptInterface).showLoginWithType(Mockito.anyString(), Mockito.anyString());
+        // 打桩静态私有方法，mock静态私有方法，注意增加@PrepareForTest
+        PowerMockito.doReturn(false).when(H5JsApiScriptInterface.class, &quot;isQQorWxAvailable&quot;);
+        mockScriptInterface.showLoginWithType(&quot;qqorweixin&quot;, &quot;callback&quot;);
+        PowerMockito.verifyStatic(LoginManager.class, Mockito.times(1));
+        LoginManager.triggerLogin(Mockito.eq(LOGIN_FROM_WEB_BOTH_QQ_AND_WX), Mockito.any(Subscriber.class));
+    }
+}
+</code></pre>
+
+<h4 id="457thencallrealmethod">4.5.7.thenCallRealMethod方法</h4>
+<pre class="codehilite"><code>public class StaticClass {
+    public static int add(int a, int b) {
+        return a + b;
+    }
+    public static int sum() {
+        int ret = 0;
+        for (int i = 0; i &lt; 10; i++) {
+            ret = add(i, i+1);
+        }
+        return ret;
+    }
+}
+
+@Test
+public void call_mock_sum_static_method() {
+    mockStatic(StaticClass.class);
+    // 如果不用 spy，就用 thenCallRealMethod 也可以
+    when(StaticClass.sum()).thenCallRealMethod();
+    when(StaticClass.add(Mockito.anyInt(),Mockito.anyInt())).thenCallRealMethod();
+    int sum = StaticClass.sum();
+    Assert.assertEquals(19, sum);
+}
+</code></pre>
+
+<h4 id="458spy">4.5.8.spy静态方法</h4>
+<pre class="codehilite"><code>public class StaticClass {
+    public static int add(int a, int b) {
+        return a + b;
+    }
+    public static int sum() {
+        int ret = 0;
+        for (int i = 0; i &lt; 10; i++) {
+            ret = add(i, i+1);
+        }
+        return ret;
+    }
+}
+
+@Test
+public void call_spy_sum_static_method() {
+    mockStatic(StaticClass.class);
+    // mock 的话，函数都是空的切记，如果需要用到函数逻辑，要用 spy
+    spy(StaticClass.class);
+    int sum = StaticClass.sum();
+    Assert.assertEquals(19, sum);
+}
+</code></pre>
+
+<h4 id="459verify-public">4.5.9.Verify Public 静态方法</h4>
+<pre class="codehilite"><code>public class StaticClass {
+    public static int add(int a, int b) {
+        return a + b;
+    }
+    public static int sum() {
+        int ret = 0;
+        for (int i = 0; i &lt; 10; i++) {
+            ret = add(i, i+1);
+        }
+        return ret;
+    }
+}
+
+@Test
+public void call_spy_sum_static_method() {
+    mockStatic(StaticClass.class);
+    // mock 的话，函数都是空的切记，如果需要用到函数逻辑，要用 spy
+    spy(StaticClass.class);
+    int sum = StaticClass.sum();
+    Assert.assertEquals(19, sum);
+    verifyStatic(StaticClass.class, Mockito.times(10)); // 验证调用了 10 次
+    StaticClass.add(Mockito.anyInt(),Mockito.anyInt()); // 验证的是 add 方法
+}
+</code></pre>
+
+<h4 id="4510verify-private">4.5.10.Verify Private 静态方法</h4>
+<pre class="codehilite"><code>public class StaticClass {
+    public static int dec(int total) {
+        int ret = total;
+        for (int i = 0; i &lt; 10; i++) {
+            ret = sub(ret, i);
+        }
+        return ret;
+    }
+    private static int sub(int a, int b) {
+        return a - b;
+    }
+}
+
+@Test
+public void call_private_dec_static_method() throws Exception {
+    mockStatic(StaticClass.class);
+    spy(StaticClass.class);
+    int ret = StaticClass.dec(100);
+    Assert.assertEquals(55, ret);
+    verifyPrivate(StaticClass.class, Mockito.atLeastOnce()).invoke(&quot;sub&quot;,
+            Mockito.anyInt(), Mockito.anyInt());
+}
+</code></pre>
+
+<h4 id="4511">4.5.11.跳过静态方法</h4>
+<pre class="codehilite"><code>public class StaticClass {
+    public static String mStepName;
+    public static void testStepName() {
+        setStepName();
+    }
+    private static void setStepName() {
+        System.out.println(&quot;enter setStepName&quot;);
+        mStepName = &quot;setStepName&quot;;
+    }
+}
+
+@Test
+public void skipStaticMethodTest() {
+    PowerMockito.suppress(PowerMockito.method(StaticClass.class, &quot;setStepName&quot;));
+    StaticClass.testStepName();
+    System.out.println(&quot;step name:&quot; + StaticClass.mStepName);
+}
+</code></pre>
+
+<p>运行结果：</p>
+<p><img alt="image" src="assets/images/自动化测试_760.png" /></p>
+<p>enter setStepName log没有打印，说明已经跳过了。无论函数是否有返回值，都可以用这中方法跳过该函数。</p>
+<h3 id="466-final">4.6.6. Final类</h3>
+<pre class="codehilite"><code>public final class FinalClassA {
+    public final String finalMethod() {
+        return &quot;finalMethod&quot;;
+    }
+}
+
+@Test
+public final void mockPowerFinalClassTest() {
+    FinalClassA instance = new FinalClassA();
+    FinalClassA mock = PowerMockito.mock(FinalClassA.class);
+    Mockito.when(mock.finalMethod()).thenReturn(&quot;mock method&quot;);
+    Assert.assertNotEquals(instance.finalMethod(), mock.finalMethod());
+}
+</code></pre>
+
+<p>上里面例子演示了，通过PowerMock可以mock Final类。</p>
+<h3 id="47">4.7.总结</h3>
+<p>上面列出了PowerMoc差不多所有会使用到的场景下的使用范例，通过这些场景范例基本上可以解决我们单元测试中所有的需要mock的情况。</p>
+<h4 id="471powermock">4.7.1.目前能想到的，PowerMock解决不了的是匿名类的场景：</h4>
+<pre class="codehilite"><code>public class NormalClassA {
+    public void setAbsCallback() {
+        AbsCallback callback = new AbsCallback() {
+            @Override
+            void call() {
+                System.out.println(&quot;impl AbsCallback&quot;);
+            }
+        };
+        callback.call();
+    }
+    public static class AbsCallback {
+        public AbsCallback() {
+        }
+        void call(){
+            System.out.println(&quot;impl default AbsCallback&quot;);
+        };
+    }
+    public static class MockAbsCallback extends NormalClassA.AbsCallback {
+        @Override
+        void call() {
+            System.out.println(&quot;mock impl AbsCallback&quot;);
+        }
+    }
+}
+</code></pre>
+
+<p>如果想mock setAbsCallback函数中的new AbsCallback()，这种匿名类，目前是无法用WhenNew mock的。</p>
+<p>还有在匿名类中new 对象A，用whenNew来mock对象A也是不行的。</p>
+<p>见这里的例子，同时解释了具体原因 <a href="https://stackoverflow.com/questions/7523389/how-do-i-use-powermockito-to-mock-the-construction-of-new-objects-when-testing-a">https://stackoverflow.com/questions/7523389/how-do-i-use-powermockito-to-mock-the-construction-of-new-objects-when-testing-a</a></p>
+<h2 id="5jacoco">5.JaCoCo</h2>
+<p>可以帮我们非常直观的看到单元测试的代码层面的覆盖情况。其实除了JaCoCo我们还能用idea自带的code coverage插件来查看单元测试的覆盖率。</p>
+<ul>
+<li>官网：<a href="https://github.com/jacoco/jacoco">https://github.com/jacoco/jacoco</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/363864068">Java代码覆盖率工具Jacoco上手指引</a></li>
+<li><a href="https://blog.csdn.net/skh2015java/article/details/121775806">Java单元覆盖率工具JaCoCo详细理解和使用(配置+示例)</a></li>
+<li><a href="https://blog.csdn.net/WX5991/article/details/121807187">JaCoCo-测试可度量化</a></li>
+</ul>
+<p>引入maven插件</p>
+<pre class="codehilite"><code>&lt;plugin&gt;
+    &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+    &lt;artifactId&gt;maven-surefire-plugin&lt;/artifactId&gt;
+    &lt;version&gt;2.22.2&lt;/version&gt;
+&lt;/plugin&gt;
+&lt;plugin&gt;
+    &lt;groupId&gt;org.jacoco&lt;/groupId&gt;
+    &lt;artifactId&gt;jacoco-maven-plugin&lt;/artifactId&gt;
+    &lt;version&gt;0.8.2&lt;/version&gt;
+    &lt;executions&gt;
+        &lt;execution&gt;
+            &lt;goals&gt;
+                &lt;goal&gt;prepare-agent&lt;/goal&gt;
+            &lt;/goals&gt;
+        &lt;/execution&gt;
+        &lt;execution&gt;
+            &lt;id&gt;report&lt;/id&gt;
+            &lt;phase&gt;test&lt;/phase&gt;
+            &lt;goals&gt;
+                &lt;goal&gt;report&lt;/goal&gt;
+            &lt;/goals&gt;
+        &lt;/execution&gt;
+    &lt;/executions&gt;
+&lt;/plugin&gt;
+</code></pre>
+
+<p>maven命令</p>
+<pre class="codehilite"><code>mvn clean org.jacoco:jacoco-maven-plugin:prepare-agent package -Dmaven.test.failure.ignore=true org.jacoco:jacoco-maven-plugin:report surefire-report:report
+</code></pre>
+
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/9.%E5%BC%80%E6%BA%90/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95.html">https://lucksnow1989.github.io/article/9.开源/自动化测试.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_3">资源文件</h2>
+<h3 id="_4">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/自动化测试_5070.png" /></li>
+<li><img alt="图片" src="assets/images/自动化测试_9609.png" /></li>
+<li><img alt="图片" src="assets/images/自动化测试_8660.png" /></li>
+<li><img alt="图片" src="assets/images/自动化测试_6528.png" /></li>
+<li><img alt="图片" src="assets/images/自动化测试_9104.png" /></li>
+<li><img alt="图片" src="assets/images/自动化测试_4000.png" /></li>
+<li><img alt="图片" src="assets/images/自动化测试_7008.png" /></li>
+<li><img alt="图片" src="assets/images/自动化测试_8143.png" /></li>
+<li><img alt="图片" src="assets/images/自动化测试_4745.png" /></li>
+<li><img alt="图片" src="assets/images/自动化测试_3437.png" /></li>
+<li><img alt="图片" src="assets/images/自动化测试_1982.png" /></li>
+<li><img alt="图片" src="assets/images/自动化测试_302.png" /></li>
+<li><img alt="图片" src="assets/images/自动化测试_5208.png" /></li>
+<li><img alt="图片" src="assets/images/自动化测试_9571.png" /></li>
+<li><img alt="图片" src="assets/images/自动化测试_760.png" /></li>
+</ul>
+<h3 id="_5">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_6">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/7.数据库/">返回分类</a></li>
+</ul>
+<h2 id="_7">标签</h2>
+<p><code>7.数据库</code> <code>自动化测试</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

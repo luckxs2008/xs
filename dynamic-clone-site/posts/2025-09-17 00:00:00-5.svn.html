@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.svn - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">5.svn</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-17 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 5.云原生&云服务
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="5svn">5.svn</h1>
+<h1 id="5svn_1">5.svn</h1>
+<h2 id="1">1.基础介绍</h2>
+<p>Apache的Subversion通常缩写为 SVN，是一个开源许可下分发的软件版本和版本控制系统。</p>
+<p>Subversion由CollabNet公司创建于2000年，但现在它是Apache软件基金会的一个项目开发，并作为了丰富的开发人员和用户社区的一部分。</p>
+<p>通过本教程可以加强对SVN系统的理解，需要保持当前和历史版本的文件，如源代码，网页和文档。</p>
+<p>先决条件</p>
+<p>在继续本教程之前，应该有一个基本的了解编程语言，源代码，文件等简单的用语，如因为要使用SVN来处理所有的软件项目在组织中，所以这将是很好，如果有软件开发和软件测试过程的知识。</p>
+<h3 id="11">1.1.版本控制</h3>
+<p>版本控制系统是一个软件，可以帮助软件开发人员一起工作，让他们的工作也保持完整的历史。</p>
+<p>以下是版本控制系统的目标：</p>
+<ul>
+<li>允许开发同时工作。</li>
+<li>不要覆盖对方的文件变化。</li>
+<li>保持历史的每一个版本的一切。</li>
+</ul>
+<p>版本控制系统分为两类：</p>
+<ul>
+<li>集中式版本控制系统（CVCS）</li>
+<li>分散式/分布式版本控制系统（DVCS）</li>
+</ul>
+<h3 id="12">1.2.版本控制术语</h3>
+<p>让我们开始讨论在我们的教程中，我们将使用的一些的术语。</p>
+<p><strong>资源库</strong>: 库是任何版本控制系统的中心。它是中央地方开发人员存储他们所有的工作。信息库不仅存储文件，而且还历史。通过网络访问信息库，资料库，作为一个服务器作为客户端的版本控制工具。客户端可以连接到版本库，那么他们就可以存储/检索其变动/从库中。通过存储的变化，客户端可以提供这些变化给其他人，通过检索更改，客户端需要其他人作为工作副本的变化。</p>
+<p><strong>主干</strong>: 树干是一个目录，在所有主要的发展发生，通常是签出的项目开发人员工作。</p>
+<p><strong>标签</strong>: 标签目录是用来存储的项目命名的快照。标签操作允许给特定的版本库中的描述和令人难忘的名字</p>
+<p>例如LAST_STABLE_CODE_BEFORE_EMAIL_SUPPORT更令人难忘的</p>
+<p>资源库 UUID: 7ceef8cb-3799-40dd-a067-c216ec2e5247 和修订版: 13</p>
+<p><strong>分支机构</strong>： BRACH操作用于建立另一条线的发展。它是有用的，当你想开发过程对fork分为两个不同的方向。例如，当释放5.0版，可能希望创建一个分支，因此，发展6.0功能可以保持独立从5.0修正bug。</p>
+<p><strong>工作副本</strong>：工作副本的快照存储库。共享库是由所有的团队，但人们并不直接修改它。相反，每个开发者的检出工作副本。工作副本是私人工作场所开发人员可以做他们的工作，团队其他成员从内孤立。</p>
+<p><strong>提交更改</strong>：提交私有工作环境中央服务器存储的变化是一个过程。提交后，进行更改的所有团队。其他开发人员可以检索这些变化，通过更新他们的工作副本。提交是原子操作。无论是整体成功提交或回滚。用户永远不会看到一半完成提交。</p>
+<h2 id="2">2.安装</h2>
+<p>本文使用的是SVN协议的版本。。</p>
+<h3 id="21">2.1.安装</h3>
+<p>Windows需要从官网下载，直接运行安装。</p>
+<p>Ubuntu:sudo apt-get install subversion</p>
+<p>Centos : yum -install subversion</p>
+<h3 id="22">2.2.创建仓库</h3>
+<p>现在创建/srv/svn作为中央仓库，dubbo_demo是一个仓库（也就是常说的项目）</p>
+<pre class="codehilite"><code>cd /srv
+sudo mkdir svn
+svnadmin create /srv/svn/dubbo_demo
+</code></pre>
+
+<h3 id="23">2.3.配置</h3>
+<p>配置文件都在创建仓库的时候自动创建好了，但是需要进行修改/srv/svn/dubbo_demo/conf</p>
+<h4 id="231svnserveconf">2.3.1.配置svnserve.conf</h4>
+<p>a、去掉#[general]前面的#号</p>
+<p>[general]</p>
+<p>b、#匿名访问的权限，可以使read/write/none,默认是read</p>
+<p>anon-access = none</p>
+<p>c、#认证用户的权限，可以使read/write/none，默认为write</p>
+<p>auth-access = write</p>
+<p>d、#密码数据库的路径，去掉前面的#</p>
+<p>passw-db = passwd</p>
+<p>注意：其中 anon-access 和auth-access 分别为匿名和有权限用户的权限，默认给匿名用户只读的权限,但如果想拒绝匿名用户的访问，只需把 read 改成 none 就能达到目的。</p>
+<h4 id="232passwd">2.3.2.配置passwd文件</h4>
+<pre class="codehilite"><code>[users]
+root = 123
+hfkj = 12345678
+test1 = test1
+test2 = test2
+</code></pre>
+
+<p>注意：这里设置了四个用户root、hfkj、test1、test2，密码分别为123、12345678、test1、test2</p>
+<h4 id="233authz">2.3.3.配置authz文件</h4>
+<pre class="codehilite"><code>[groups]
+admin=root,hfkj
+user=test1,test1
+[/]
+@admin = rw
+@user = r
+* = r
+</code></pre>
+
+<p>其中root,hfkj数据admin组，有读和写的权限；test1和test2数据test组只有读的权限。</p>
+<p>[/]表示用户组对dubbo_demo的根目录的操作权限。其中*表示剩余所有的用户组的权限</p>
+<p>***：注意啦，如果采用分散开发的话，一般trunk为开发人员只读、tag不开放、branches为开发读写。</p>
+<p>配置如下：</p>
+<pre class="codehilite"><code>[groups]
+manager=manager
+devs=dev1,dev2,dev3,dev4
+
+[/trunk]
+@manager= rw
+@devs= r
+* = r
+
+[/tag]
+@manager= rw
+
+[/branches]
+@manager= rw
+@devs= rw
+* = r
+</code></pre>
+
+<h3 id="24">2.4.基本命令</h3>
+<p>1.验证svn安装是否成功：svnadmin –version</p>
+<p>2.创建svn的数据仓库：svnadmin create E:\repository\svn\itcast</p>
+<p>3.启动svn服务：</p>
+<blockquote>
+<p>svnserve -d -r E:\repository\svn\itcast 单仓库启动</p>
+</blockquote>
+<p>svnserve -d -r E:\repository\svn 多仓库启动 建议使用多仓库</p>
+<p>-d 表示svnserver以"守护"进程模式运行</p>
+<p>-r 指定文件系统的根位置</p>
+<p>4.验证svn启动是否成功：netstat -an 查看3690端口是否被占用</p>
+<p>5.客户端检出(checkout)文件：svn checkout svn://ip:port/repName .</p>
+<p>6.将本地文件纳入版本控制：svn add fileName</p>
+<p>7.将本地文件提交到服务器：svn commit -m "message" fileName</p>
+<p>8.从服务器更新文件到本地：svn update [fileName]</p>
+<p>9.删除本地文件：svn delete fileName</p>
+<p>10.恢复文件：svn revert fileName 注意：revert只能恢复没有提交的操作</p>
+<p>11.将svn服务注册为windows系统服务：</p>
+<pre class="codehilite"><code>sc create SVN-Service binpath= D:\\Program Files\\Subversion\\bin\\svnserve.exe --service -r E:\\repository\\svn displayname=SVN-Service start= auto depend= Tcpip
+</code></pre>
+
+<p>12.将svn服务注册为Linux开机自启</p>
+<p>12.1 写个脚本startsvn.sh</p>
+<pre class="codehilite"><code>#!/bin/bash
+svnserve -d -r /home/svn
+</code></pre>
+
+<p>12.2 将脚本放置到/etc/init.d/</p>
+<p>12.3 使用ubuntu工具update-rc.d（切换至/etc/init.d/目录下）</p>
+<pre class="codehilite"><code>update-rc.d starsvn.sh defaults
+</code></pre>
+
+<h2 id="3">3.生命周期</h2>
+<h3 id="31-create">3.1.建立资料库 create</h3>
+<p>该库是开发人员存储他们所有的工作一个中央地方。资源库不仅存储文件，而且还变更历史。这意味着它保持历史是谁做的变化，何时和为什么？</p>
+<p>创建操作是用来创建一个新的资料库。大部分的时候只有一次操作完成。当创建一个新的存储库，VCS将期待你说的东西，比如，想让它被创建，它的名称应该是什么，以确定它。</p>
+<h3 id="32-checkout">3.2.检出 checkout</h3>
+<p>检出操作用于从资源库中创建一个工作副本。工作副本是一个私有工作场所的开发人员做他们的变化，后来就到存储库提交这些变化。默认检出的是最新的版本，也可以选择一个旧的版本进行检出。</p>
+<p><img alt="image" src="assets/images/5.svn_6129.png" /></p>
+<p><img alt="image" src="assets/images/5.svn_9843.png" /></p>
+<h3 id="33-update">3.3.更新 update</h3>
+<p>顾名思义更新操作是用来更新工作副本。此操作同步与存储库的工作副本。由于共享库是由所有的团队，其他开发人员可以提交他们的修改你的工作副本变成了旧的。</p>
+<p>让我们假设Tom 和 Jerry 两个开发人员工作的一个项目。两者检出从库中的最新版本，并开始工作。此时他们的工作拷贝与存储库是完全同步的。杰里完成他的工作非常有效，并提交自己的修改到版本库。</p>
+<p>现在，Tom 的工作副本是过时了。从资源库中，更新操作将Jerry 的最新变化，将Tom 的工作副本更新。</p>
+<h3 id="34-adddelete">3.4.执行更改 add/delete</h3>
+<p>检出后可以做各种操作进行更改。编辑是最常见的操作。一个可以编辑现有的文件，从文件中添加/删除的内容。</p>
+<p>人们可以添加文件/目录。但随即这些文件/目录不会成为存储库中的一部分，而不是将它们添加到挂起的更改列表，并成为后提交操作的库中的一部分。</p>
+<p>同样，一个可以删除的文件/目录。立即删除操作，删除文件，从工作副本，但实际删除文件添加到挂起的更改列表和操作提交到存储库后所做的更改。</p>
+<p>重命名操作更改文件/目录的名称。用于移动从一个地方到另一个存储库树中的文件/目录移动操作。</p>
+<p>例如，新建了一个文件之后，这个文件是不能提交的，必须执行add操作才能提交。</p>
+<p><img alt="image" src="assets/images/5.svn_4090.png" /></p>
+<h3 id="35">3.5.回顾变化</h3>
+<p>当检出的工作副本或更新工作副本，然后工作副本完全同步与存储库。但是当工作副本的变化，它变得比库新。这是很好的做法，审查更改，然后再提交操作。</p>
+<p>状态操作列出了已经取得的工作副本的修改。正如我之前提到的，只要做的工作副本的变化，所有这些变化成为挂起的更改列表的一部分。和状态操作用于查看挂起的更改列表。</p>
+<p>状态操作，只提供了一系列的变化，但不是关于他们的详细资料。我们可以使用diff操作已作出的修改的工作副本中查看详细信息。</p>
+<h3 id="36">3.6.修正错误</h3>
+<p>让我们假设一个改变自己的工作副本，但现在他要扔掉这些变化。在这种情况下，恢复操作会有所帮助。</p>
+<p>恢复操作撤销已作出的工作副本的修改。这是可能的一个或多个文件/目录恢复。也有可能整个工作副本恢复，在这种情况下，恢复操作会破坏挂起的更改列表，并会带来工作副本返回到原来的状态。</p>
+<p><img alt="image" src="assets/images/5.svn_9421.png" /></p>
+<p><img alt="image" src="assets/images/5.svn_451.png" /></p>
+<p><img alt="image" src="assets/images/5.svn_6107.png" /></p>
+<h3 id="37">3.7.解决冲突</h3>
+<p>在合并时，可能会发生冲突。但是，什么是冲突？合并操作自动处理，可以做到安全的一切。</p>
+<p>一切被视为冲突。例如，如果"hello.c"文件被修改的分支，并在另一个分支删除？这种情况需要一个人作出决定。</p>
+<p>决心操作是用来帮助用户数字的东西，并告知VCS冲突应如何处理。</p>
+<h3 id="38">3.8.提交更改</h3>
+<p>提交操作是用来申请工作副本到版本库的变化。此操作修改库和其他开发人员可以通过更新他们的工作副本，看到这些变化。</p>
+<p>之前提交一个挂起的更改列表添加文件/目录。这是改变的地方等待提交。有了提交，我们通常会提供一个日志消息来解释为什么有人做了修改。此日志消息的一部分的历史资料库。提交是一个原子操作。含义的成功，要么全部提交或回滚。用户永远不会看到一半完成提交。</p>
+<p><img alt="image" src="assets/images/5.svn_2946.png" /></p>
+<h2 id="4svn">4.SVN最佳实践</h2>
+<p>我们在此处不讨论 GIT 比 SVN 好多少，也不讨论Maven 和Gradle 哪个好用，基于现有的开发环境，大多数公司还是采用 SVN + Maven 来进行项目管理。</p>
+<p>因为这已经满足了大多数的代码管理需求，并且对于一个成熟的公司来讲，项目管理工具的改变可能需要很大的成本和决心。</p>
+<p>做程序开发和项目管理的肯定知道，基于 SVN 的项目开发管理有两种方式：集中式开发和分散式开发，说白了，集中式开发对应的是基于trunk进行开发， 而分散式开发对应的就是基于branches进行开发。两者并没有绝对的好坏之分，具体采用哪种方式，完全凭个人喜好、项目架构和公司规定进行选择。</p>
+<h3 id="41trunk">4.1.集中式开发——基于Trunk的开发</h3>
+<p>基于主干的开发方式可能是比较主流的开发方式</p>
+<h4 id="411">4.1.1.三个目录的主要定义</h4>
+<p>trunk：开发工程（非稳定）</p>
+<p>tag：我们认为稳定的发布包</p>
+<p>branches：BUG、需求变更分支</p>
+<h4 id="412">4.1.2.基本的开发步骤</h4>
+<p>1.在trunk中新建一个项目，此时版本号是1.0.0-SNAPSHOT</p>
+<p>2.分配权限给所有的开发人员，所有开发人员功能开发完毕之后提交代码到trunk</p>
+<p>3.测试基于trunk进行测试，此时trunk处于锁定状态——不允许进行代码修改，测试完毕之后打tag，至此1.0.0-RELEASE版本正式发布</p>
+<p>4.trunk中的版本号变为1.1.0-SNAPSHOT，解锁Trunk，所有开发人员开始开发1.1.0-SNAPSHOT，此时如果发生未测出来的BUG和需求变动， 基于1.0.0-RELEASE的tag打分支1.0.0-PATCH，所有相关开发人员对1.0.0-PATCH进行维护开发，同时主干的1.1.0-SNAPSHOT也在同步进行。</p>
+<p><img alt="image" src="assets/images/5.svn_4936.png" /></p>
+<h4 id="413">4.1.3.开发情景</h4>
+<p>这里很多人会问，如何将1.0.0-PATCH中的代码合并到1.1.0-SNAPSHOT中？这里用一个场景来具体描述</p>
+<p>程序员小张负责用户注册模块的开发，在整个项目1.0.0-RELEASE发布之后，1.1.0-SNAPSHOT中小张需要对注册模块进行一个升级，此时（注意，代码没有正式开始编写），在线上运行的1.0.0-RELEASE版本发现了一个隐秘的BUG（可能是代码BUG，也可能是业务BUG），小张需要先为1.0.0-RELEASE这个tag打出一个分支1.0.0-PATCH-01对这个BUG进行修复，修复完毕之后，将1.0.0-PATCH-01合并到主干中，生成版本1.0.1-SNAPSHOT，然后发布到Tag中，此时Tags中包含1.0.0-RELEASE和1.0.1-RELEASE两个tag，之后，进行新版本1.1.0-SNAPSHOT的开发——这是最好的结果。</p>
+<p>但是事实并非如人所愿，我们最常遇到的情况是1.1.0-SNAPSHOT已经开发了一段时间，此时发现了1.0.0-RELASE中的这个隐藏BUG，需要紧急修复，我们这里同样用一个场景来具体描述。</p>
+<p>程序员小张负责用户注册模块的开发，在整个项目1.0.0-RELEASE发布之后，1.1.0-SNAPSHOT中小张需要对注册模块进行一个升级，此时（注意，代码已经正式开始编写），在线上运行的1.0.0-RELEASE版本发现了一个隐秘的BUG（可能是代码BUG，也可能是业务BUG），小张需要先为1.0.0-RELEASE这个tag打出一个分支1.0.0-PATCH-01对这个BUG进行修复，修复完毕之后，将1.0.0-PATCH-01单独上线，接下来的故事就比较复杂了，小张需要将1.0.0-PATCH-01中的代码手动的与正在开发的1.1.0-SNAPSHOT进行一个合并——这是常见但是异常的结果</p>
+<p>为什么说第二个场景属于常见但是异常，这非常考验整个PMO管理——为什么会出现紧急BUG？为什么需要紧急上线？这会造成两个最直接的麻烦：</p>
+<p>1.线上版本不是RELEASE版本的，而是一个分支PATCH。</p>
+<p>2.将PATCH中的代码合并到正在开发的代码中会异常痛苦。</p>
+<p>如果遇到这样的情况，首先不能慌张，尽可能的先将线上的BUG解决掉，再来考虑如何在新版本中合并代码的问题，这样肯定会造成1.1.0的延期发布以及1.0.1的缺失，严重的可能还需要重新审视——但是你避免不了，不过责任是比较清楚的。</p>
+<p>当然为了能够尽可能的避免这种情况出现，一般建议新版本上线后的一段时间内（比如一个礼拜）开发人员先暂停开发做一个休整，做做项目总结、补充一些文档之类的工作，之后再进行1.1.0的迭代，这样做不仅能够完美收尾，还能减少情景2出现的概率，对公司、开发人员以及项目管理来讲都是有利的。</p>
+<h3 id="42branches">4.2.分散式开发——基于Branches的开发</h3>
+<p>分散式开发是基于分支branches进行开发，也是我个人比较喜欢的一种方式</p>
+<h4 id="421">4.2.1.三个目录的定义如下</h4>
+<p>trunk：稳定的主干</p>
+<p>tag：我们认为稳定的发布包</p>
+<p>branches：开发切片</p>
+<p>与集中式开发不同的在于，我们branches中存在的是各个开发人员所负责的切片，而主干中则一直是稳定的SNAPSHOT版本——这其实是符合逻辑的， SNAPSHOT代表的意义是预览而不是"破烂"，至少能够正常的运行起来才能算的上是预览版，而集中式开发的主干虽然标注的是SNAPSHOT预览版， 实际上其实是一个"破烂"——正常情况下你是运行不起来的，开发环境总是存在各种各样的不确定性。</p>
+<h4 id="422">4.2.2.基本开发步骤</h4>
+<p>1.在主干trunk中新建一个项目，然后copy to branches，分别建立milestone、sp1、sp2…spN，每一个切片对应一个开发或前端或白盒测试，</p>
+<p>2.当大家各自开发完毕之后，提交代码，项目经理将sp1、sp2等切片合并到milestone中，这里注意了，不是合并到trunk中，而是一个分支的名字叫milestone——里程碑，专门用来合并各种代码</p>
+<p>3.milestone的代码进行合并之后，部署到测试环境让测试组介入测试——完毕之后合并到trunk</p>
+<p>4.然后在trunk上进行发布，在tag中归档并上线，trunk中的版本号升级到下一版本，然后所有开发切片重新切片。</p>
+<h4 id="423">4.2.3.开发场景</h4>
+<p>项目经理建了一个项目，版本号是1.0.0-SNAPSHOT，程序员小王从项目经理那里领到一个任务是开发订单查询中心这个模块， 他的切片是1.0.0-SNAPSHOT-SP1，开发完毕之后提交了代码，项目经理合并代码到milestone上，然后小王开始开发其他的代码， 项目经理陆续从小张、小李那边收到SP2、SP3的代码之后，觉得可以发布一版了，叫上测试对milestone进行测试，通过之后合并到主干打tag上线，此时线上版本号是1.0.0-RELEASE，主干上的版本号是</p>
+<p>1.1.0-SNAPSHOT，此时项目经理重新切片，所有人的代码从1.0.0-SNAPSHOT-SPn转换到1.1.0-SNAPSHOT-SPn进行开发，milestone同样变成1.1.0-SNAPSHOT，循环往复……</p>
+<p><img alt="image" src="assets/images/5.svn_7294.png" /></p>
+<p>同样存在集中式开发的问题——老版本出现BUG怎么办？我们这里同样模拟一个场景。</p>
+<p>1.0.0-SNAPSHOT通过了测试并且已经打tag上线了，线上版本是1.0.0-RELEASE，trunk上的版本号是1.1.0-SNAPSHOT，milestone上的版本也是1.1.0-SNAPSHOT， 所有的开发都已经认领了各自的1.1.0-SNAPSHOT的SP进行下一版的开发，此时1.0.0-RELEASE发生了一个隐藏的BUG需要紧急修复并上线，项目经理找到BUG负责人小王， 让他对他所负责的1.0.0-SNAPSHOT-SPn进行fix，修补完毕之后依次合并milestone、测试、打tag上线，此时线上版本是1.1.0-RELEASE，主干版本变成1.1.1-SNAPSHOT，milestone同样为1.1.1-SNAPSHOT。</p>
+<p>到此，我们产生了一个疑问：因为小王的BUG导致主干版本比开发的SP版本高了一个版本，是不是会有冲突呢？</p>
+<p>其实是没有冲突的，SP的版本号其实是弱化了的——实际上我根本不关心SP的版本号是否正确，当发生不正确的情况出现，由各个切片的开发人员自己通过Merge里程碑Milestone的代码解决。</p>
+<h4 id="424">4.2.4.总结一下分散式开发引申出来的几个概念</h4>
+<p>SP：开发切片。</p>
+<p>MILESTONE：里程碑，对应的是测试环境</p>
+<p>TRUNK：主干，对应的是预发布环境</p>
+<p>TAG：归档，对应的是线上环境</p>
+<p>分散式开发重点解决的是保证测试环境的相对稳定、预发布环境的绝对稳定以及线上环境的绝对稳定问题，并且我们试想一下：是不是能够轻松做到持续交付了呢？</p>
+<h3 id="43">4.3.总结</h3>
+<p>集中式开发适合一些小型项目的开发，例如微服务、小组件。</p>
+<p>分散式开发适合快速迭代——对于未知的需求贴合的更好。</p>
+<p>svn的管理比较麻烦，所以需要使用图形化管理界面，比如：svnmanager。</p>
+<p>http://deidara.blog.51cto.com/400447/89906/</p>
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/10.devOps/5.svn.html">https://lucksnow1989.github.io/article/10.devOps/5.svn.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_1">资源文件</h2>
+<h3 id="_2">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/5.svn_6129.png" /></li>
+<li><img alt="图片" src="assets/images/5.svn_9843.png" /></li>
+<li><img alt="图片" src="assets/images/5.svn_4090.png" /></li>
+<li><img alt="图片" src="assets/images/5.svn_9421.png" /></li>
+<li><img alt="图片" src="assets/images/5.svn_451.png" /></li>
+<li><img alt="图片" src="assets/images/5.svn_6107.png" /></li>
+<li><img alt="图片" src="assets/images/5.svn_2946.png" /></li>
+<li><img alt="图片" src="assets/images/5.svn_4936.png" /></li>
+<li><img alt="图片" src="assets/images/5.svn_7294.png" /></li>
+</ul>
+<h3 id="_3">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_4">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/5.云原生&amp;云服务/">返回分类</a></li>
+</ul>
+<h2 id="_5">标签</h2>
+<p><code>5.云原生&amp;云服务</code> <code>5.svn</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    

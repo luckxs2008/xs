@@ -1,0 +1,634 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jekyll - 学士随笔</title>
+    <meta name="description" content="技术文章与学习笔记">
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="/assets/css/scrollnavminumd.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/prism.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css">
+    
+    <style>
+        /* 基于原网站的精确样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navigation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #24292e;
+            text-decoration: none;
+            margin: 0;
+        }
+        
+        .site-title:hover {
+            color: #0366d6;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+        
+        .nav-menu a {
+            color: #586069;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: #0366d6;
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .post-content {
+            padding: 20px 0;
+        }
+        
+        .post-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        
+        .post-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #24292e;
+            margin: 0 0 10px 0;
+        }
+        
+        .post-meta {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .post-body {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+            color: #24292e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .post-body h1 { font-size: 28px; }
+        .post-body h2 { font-size: 24px; }
+        .post-body h3 { font-size: 20px; }
+        .post-body h4 { font-size: 18px; }
+        .post-body h5 { font-size: 16px; }
+        .post-body h6 { font-size: 14px; }
+        
+        .post-body p {
+            margin-bottom: 15px;
+        }
+        
+        .post-body code {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        
+        .post-body pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .post-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        .post-body blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 16px;
+            margin: 20px 0;
+            color: #6a737d;
+        }
+        
+        .post-body table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .post-body th, .post-body td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .post-body th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .post-body ul, .post-body ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .post-body li {
+            margin-bottom: 5px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0366d6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f6f8fa;
+            border-top: 1px solid #e1e4e8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            color: #586069;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navigation-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="content-wrap">
+            <div class="navigation-top">
+                <a href="../index.html" class="site-title">学士随笔</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="https://github.com/lucksnow1989" target="_blank">GitHub</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="content-wrap">
+            <div class="post-content">
+                <a href="../index.html" class="back-link">← 返回首页</a>
+                
+                <article class="post-body">
+                    <header class="post-header">
+                        <h1 class="post-title">jekyll</h1>
+                        <p class="post-meta">
+                            
+                            发布时间: 2025-09-18 00:00:00 | 
+                            
+                            作者: 学士随笔
+                            
+                            | 分类: 7.数据库
+                            
+                        </p>
+                    </header>
+                    
+                    <div class="post-content">
+                        <h1 id="jekyll">jekyll</h1>
+<h1 id="jekyll_1">jekyll</h1>
+<ul>
+<li>官网： <a href="https://jekyllrb.com/">https://jekyllrb.com/</a></li>
+<li>中文官网：<a href="http://jekyllcn.com/">http://jekyllcn.com/</a></li>
+<li>主题： <a href="https://jekyllthemes.io/">https://jekyllthemes.io/</a></li>
+<li>主题： <a href="http://jekyllthemes.org/">http://jekyllthemes.org/</a></li>
+</ul>
+<p>jekyll 是一个简单的免费的Blog生成工具，类似WordPress。 但是和WordPress又有很大的不同，原因是jekyll只是一个生成静态网页的工具，不需要数据库支持。 但是可以配合第三方服务,例如Disqus。最关键的是jekyll可以免费部署在Github上，而且可以绑定自己的域名。</p>
+<p>Jekyll使用教程笔记</p>
+<ul>
+<li><a href="https://juejin.cn/post/6844903623567081486">一：简介、快速开始、基本用法、目录结构</a></li>
+<li><a href="https://juejin.cn/post/6844903629246169096">二：配置</a></li>
+<li><a href="https://juejin.cn/post/6844903629682376711">三：Front Matter、写文章</a></li>
+<li><a href="https://juejin.cn/post/6844903629934084109">四：创建页面、静态文件、变量</a></li>
+<li><a href="https://juejin.cn/post/6844903630001160199">五：合集、数据文件</a></li>
+<li><a href="https://juejin.cn/post/6844903632882630664">六：资源、博客迁移、模版</a></li>
+</ul>
+<h2 id="1">1.安装</h2>
+<h3 id="11-ruby">1.1 安装Ruby</h3>
+<p>jekyll使用Ruby实现的，所有我们使用的时候需要Ruby的运行环境。</p>
+<p>Ruby官网： <a href="https://rubyinstaller.org/">https://rubyinstaller.org/</a></p>
+<blockquote>
+<p>PS: ruby安装路径不能有空格。否则部分Ruby程序运行不了</p>
+</blockquote>
+<p>安装完成后，会自动弹出 cmd.exe 如下图所示， 提示安装 MSYS2，它是用来编译 Ruby 本地包的， 我们需要手动输入[1,2,3]，然后回车进行安装。国内网络环境的原因，会导致安装极慢，甚至安装失败， 但是这是必须的步骤，只能多试几次。这里如果没有弹出命令行 MSYS2 安装界面或者把它关掉了， 那么可以重新打开cmd命令行，输入 ridk install 来再次进入 MSYS2 安装界面。 分别输入 ruby -v和 gem -v 查看版本，确认安装完成。</p>
+<p><img alt="" src="assets/images/jekyll_4141.png" /></p>
+<h3 id="12-jekyll-bundler">1.2 安装 jekyll 和 bundler</h3>
+<blockquote>
+<p>gem 是ruby插件的工具，bundler 是建立在gem上，用于管理插件间依赖关系的工具，类似于java的maven</p>
+</blockquote>
+<pre class="codehilite"><code>gem install --user-install bundler jekyll
+</code></pre>
+
+<h2 id="2">2.快速入门</h2>
+<ol>
+<li>创建项目</li>
+</ol>
+<pre class="codehilite"><code>jekyll new blog
+</code></pre>
+
+<ol>
+<li>构建项目</li>
+</ol>
+<pre class="codehilite"><code>cd blog
+bundle add webrick
+</code></pre>
+
+<ol>
+<li>启动项目</li>
+</ol>
+<pre class="codehilite"><code>bundle exec jekyll serve --trace
+</code></pre>
+
+<p><img alt="" src="assets/images/jekyll_8395.png" /></p>
+<p>目录结构</p>
+<pre class="codehilite"><code>├ about.md
+├ _config.yml
+├ css
+│   └ main.scss
+├ feed.xml
+├ _includes
+│   ├ footer.html
+│   ├ header.html
+│   ├ head.html
+│   ├ icon-github.html
+│   ├ icon-github.svg
+│   ├ icon-twitter.html
+│   └ icon-twitter.svg
+├ index.html
+├ _layouts
+│   ├ default.html
+│   ├ page.html
+│   └ post.html
+├ _posts
+│   └ 2016-03-04-welcome-to-jekyll.markdown
+└ _sass
+</code></pre>
+
+<ol>
+<li>编写文章</li>
+</ol>
+<p>我们进入_post目录，撰写的markdown语法的博文都放在这里</p>
+<ol>
+<li>修改文章</li>
+</ol>
+<p>修改文章后不会立即刷新，所以我们可以手动编译</p>
+<pre class="codehilite"><code>jekyll build
+</code></pre>
+
+<ol>
+<li>启动参数</li>
+</ol>
+<pre class="codehilite"><code>-P 端口
+-H 绑定ip， 0.0.0.0 允许远程访问
+-w 监控目录，实时编译
+-V 打印debug日志
+</code></pre>
+
+<pre class="codehilite"><code># 端口 5555；  开启远程访问； 实时编译； 打印日志
+bundle exec jekyll serve --trace -P 5555 -H 0.0.0.0 -w -V --trace
+</code></pre>
+
+<h2 id="3github-pages">3.github pages</h2>
+<p>GitHub Pages 是通过 GitHub 托管和发布的公共网页。 启动和运行的最快方法是使用 Jekyll 主题选择器加载预置主题。 然后，您可以修改 GitHub Pages 的内容和样式。</p>
+<p>官方教程： https://docs.github.com/cn/pages</p>
+<h2 id="4gitee-pages">4.gitee pages</h2>
+<p>码云 Pages 是一个免费的静态网页托管服务，您可以使用码云 Pages。托管博客、项目官网等静态网页。如果您使用过 Github Pages 那么您会很快上手使用码云的Pages服务。</p>
+<p>官方教程： https://gitee.com/help/articles/4136</p>
+<h2 id="5liquid">5.Liquid语法</h2>
+<p>Liquid 是一门开源的模板语言。Jekyll的模板中可以使用Liquid语法进行取值，计算和数据处理，如果仅仅只为了使用Jekyll撰写博客文章，你可以不需要了解liquid, 但是如果你需要定制Jekyll的主题，灵活的控制你的站点，你确实有必要了解一些liquid相关的语法。</p>
+<p>英文官网： https://shopify.github.io/liquid/</p>
+<p>中文官网： https://liquid.bootcss.com/</p>
+<h2 id="6scss">6.使用scss</h2>
+<blockquote>
+<p>Sass（Syntactically Awesome Style Sheets）是一个相对新的编程语言，Sass为web前端开发而生， 可以用它来定义一套新的语法规则和函数，以加强和提升CSS。通过这种新的编程语言，你可以使用最高效的方式， 以少量的代码创建复杂的设计。它改进并增强了CSS的能力，增加了变量，局部和函数这些特性。</p>
+</blockquote>
+<p>1.在_config.yml 下增加插件。Jekyll 3 已经自带Sass编译器了, 不需要额外安装</p>
+<pre class="codehilite"><code>plugins:
+  - jekyll-sass-converter
+</code></pre>
+
+<p>2.重新编译项目（本地开发使用） 在项目根目录下执行命令</p>
+<pre class="codehilite"><code>bound
+</code></pre>
+
+<p>3.增加目标文件。项目里新建一个文件夹_sass, 当然也可以用其他名字, 之后可以进行设置, 然后将实际.scss放到里面</p>
+<pre class="codehilite"><code>jekyll-project/
+    ├── _includes/
+    ├── _layouts/
+    ├── _posts/
+    └── _sass/
+    │   └── styles.scss
+    ├── _config.yml
+    └── index.html
+</code></pre>
+
+<p>4.修改_config.yml以开启sass。 这里可以设置sass的默认路径</p>
+<pre class="codehilite"><code>sass:
+    sass_dir: _sass
+    style: compressed
+</code></pre>
+
+<p>5.创建样式文件。在自己的CSS文件夹下创建一个.scss, 里面只放一行</p>
+<pre class="codehilite"><code>// Imports
+@import &quot;style&quot;;
+</code></pre>
+
+<p>注意:最顶上的两行横杠不能删除, 这个是为了让文件按照Jekyll标准进行读取</p>
+<pre class="codehilite"><code>jekyll-project/
+   ├── _includes/
+   ├── _layouts/
+   ├── _posts/
+   └── _sass/
+   │   └── styles.scss
+   └── css/
+   │   └── styles.scss
+   ├── _config.yml
+   └── index.html
+</code></pre>
+
+<p>6.引入使用html照常使用css。最后文件会被自动转换成.css因此只需要引用.css即可</p>
+<pre class="codehilite"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/styles.css&quot;&gt;
+</code></pre>
+
+<h2 id="7">7.最佳实践</h2>
+<p>1.性能问题</p>
+<p>jekyll的本质是解析配置和模板生成静态页面，编译的过程效率较低。 所有在使用过程中，尽可能减少for循环，以及需要编译的文章数量。</p>
+<p>2.语法冲突</p>
+<p>想要在文章中展示 {% %}，但是又不需要jekyll解析。</p>
+<p>https://blog.csdn.net/qq_41437512/article/details/123031890</p>
+<h2 id="8blog">8.blog技巧</h2>
+<h3 id="81">8.1.广告</h3>
+<p>通过流量变现的一种方式。</p>
+<p>常见的方式是使用谷歌广告<a href="https://www.google.com/adsense/new/">https://www.google.com/adsense/new/</a></p>
+<h3 id="82">8.2.网站分析</h3>
+<p>谷歌的分析能力是最强的。</p>
+<ol>
+<li>谷歌：https://analytics.google.com/analytics/web/</li>
+<li>百度：http://zhanzhang.baidu.com/</li>
+<li>站长之家：http://seo.chinaz.com/</li>
+<li>爱站：http://www.aizhan.com/</li>
+</ol>
+<h3 id="83">8.3.流量统计</h3>
+<p>国内有个免费的统计平台，不蒜子 <a href="http://busuanzi.ibruce.info/">http://busuanzi.ibruce.info/</a></p>
+<p>使用非常简单</p>
+<pre class="codehilite"><code>&lt;script async src=&quot;//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js&quot;&gt;&lt;/script&gt;
+&lt;span id=&quot;busuanzi_container_site_pv&quot;&gt;本站总访问量&lt;span id=&quot;busuanzi_value_site_pv&quot;&gt;&lt;/span&gt;次&lt;/span&gt;
+</code></pre>
+
+<h3 id="84">8.4.评论</h3>
+<p>评论系统在国内又称为：社会化评论系统与聚合平台</p>
+<ul>
+<li>畅言： 提供了基础的论坛帖子展现、发表、回复功能。同时支持发表多张图片，降低用户在移动端的输入成本。还支持在PC端进行管理(置顶、删除等操作)，后续会在SDK内加入管理功能。 国内的社会化评论系统要求都比较严格，需要使用已实名认证和备案的域名，以及备案号才能正常使用。</li>
+<li>开源的技术方案：<a href="https://disqus.com/">https://disqus.com/</a></li>
+<li>使用GitHub的issues。通过api的方式对接</li>
+</ul>
+<h3 id="85-cdn">8.5. cdn加速</h3>
+<p>我们可以使用免费的： <a href="https://www.jsdelivr.com/">https://www.jsdelivr.com/</a></p>
+<h3 id="86">8.6.代码块行号</h3>
+<p>下载prism.js和prism.css，可以自定义选择主题、支持语言、插件等。</p>
+<p>支持的语言没必要选太多，不然体积会比较大，并且最上面最好选择Minified version。</p>
+<p>网页拉到底下载js和css文件，下载后分别复制到js和css文件夹即可。</p>
+<p>https://prismjs.com/download.html</p>
+<p>使用教程：https://hugueliu.github.io/2019/12/28/add_line_number_for_code_block_in_jekyll/</p>
+<p>插件列表</p>
+<pre class="codehilite"><code>线条突出显示 - Line Highlight
+行号 - Line Numbers
+显示隐形 - Show Invisibles
+Autolinker - Autolinker
+Web平台文档 - WebPlatform Docs
+自定义类 - Custom Class
+文件突出显示 - File Highlight
+显示语言 - Show Language
+JSONP亮点 - JSONP Highlight
+突出显示关键字 - Highlight Keywords
+删除初始换行符 - Remove initial line feed
+预览器 - Previewers
+自动加载磁带机 - Autoloader
+保持标记 - Keep Markup
+命令行 - Command Line
+非转义标记 - Unescaped Markup
+规范化空白 - Normalize Whitespace
+数据URI突出显示 - Data-URI Highlight
+工具栏 - Toolbar
+复制到剪贴板按钮 - Copy to Clipboard Button
+</code></pre>
+
+<h3 id="87pdfwordxlsppt">8.7.前端实现在线预览pdf、word、xls、ppt</h3>
+<p>https://www.cnblogs.com/cczlovexw/p/15338009.html</p>
+<h3 id="88word">8.8.前端预览word文档</h3>
+<p>1.使用xdoc。在线的文档转换工具，支持多种文档类型。官网<a href="https://view.xdocin.com/">https://view.xdocin.com/</a></p>
+<p>最大问题：只能试用，长期试用收费。</p>
+<pre class="codehilite"><code>&lt;iframe scrolling=&quot;yes&quot; width=&quot;100%&quot; name=&quot;iframepage&quot;
+        src=&quot;https://view.xdocin.com/view?src=https://luckSnow1989.github.io/article/8.微服务/微服务.docx&quot;&gt;&lt;/iframe&gt;
+
+&lt;script type=&quot;text/javascript&quot;&gt;
+   var height=$(window).height()-183;
+   var iframepage = $(&quot;iframe[name=iframepage]&quot;);
+   if(iframepage != null &amp;&amp; iframepage.length &gt; 0) {
+      iframepage.attr(&quot;height&quot;,height);
+   }
+&lt;/script&gt;
+</code></pre>
+
+<p>2.微软官方提供的在线预览工具(限制较多，不推荐)</p>
+<p>使用方式：https://view.officeapps.live.com/op/view.aspx?src=你的文件的地址</p>
+<p>缺点： 文件的地址只能是域名，且不能包含端口号，路径不能有符号和空格</p>
+<p>3.使用docx-preview插件</p>
+<pre class="codehilite"><code>&lt;!--optional polyfill for promise--&gt;
+&lt;script src=&quot;https://unpkg.com/promise-polyfill/dist/polyfill.min.js&quot;&gt;&lt;/script&gt;
+&lt;!--lib uses jszip--&gt;
+&lt;script src=&quot;https://unpkg.com/jszip/dist/jszip.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/docx-preview@0.1.14/dist/docx-preview.min.js&quot;&gt;&lt;/script&gt;
+
+&lt;div name=&quot;wordShowDiv&quot;  word-url=&quot;https://luckSnow1989.github.io/article/7.数据库/file/OceanBase分布式应用.docx&quot;&gt;
+&lt;/div&gt;
+&lt;script type=&quot;application/javascript&quot;&gt;
+  function createWord() {
+    var divs = $(&quot;div[name=wordShowDiv]&quot;);
+    for (var i = 0; i &lt; divs.length; i++) {
+      let div = divs[i];
+      let file_url = $(div).attr(&quot;word-url&quot;);
+      let xhr = new XMLHttpRequest();
+      xhr.open(&quot;get&quot;, file_url, true);
+      xhr.responseType = &quot;blob&quot;;
+      xhr.onload = function () {
+        if (this.status == 200) {
+          //console.log(this.response);
+          docx.renderAsync(this.response, div, null, {
+            className: &quot;docx&quot;, //默认和文档样式类的类名/前缀
+            inWrapper: true, //启用围绕文档内容呈现包装器
+            ignoreWidth: true, //禁用页面的渲染宽度
+            ignoreHeight: true, //禁用页面的渲染高度
+            ignoreFonts: false, //禁用字体渲染
+            breakPages: true, //在分页符上启用分页
+            ignoreLastRenderedPageBreak: true, //在lastRenderedPageBreak元素上禁用分页
+            experimental: true, //启用实验功能（制表符停止计算）
+            trimXmlDeclaration: true, //如果为true，则在解析之前将从xml文档中删除xml声明
+            useBase64URL: true, //如果为true，图像、字体等将转换为base 64 URL，否则使用URL.createObjectURL
+            useMathMLPolyfill: false, //包括用于铬、边等的MathML多填充。
+            showChanges: true, //启用文档更改的实验渲染（插入/删除）
+            debug: false, //启用额外的日志记录
+          }).then(x =&gt; console.log(&quot;docx: finished&quot;));
+        }
+      };
+      xhr.send();
+    }
+  }
+  createWord();
+&lt;/script&gt;
+</code></pre>
+
+<h3 id="89">8.9.图片放大预览</h3>
+<p>使用fancybox。官网：<a href="http://fancyapps.com/fancybox/">http://fancyapps.com/fancybox/</a></p>
+<pre class="codehilite"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Title&lt;/title&gt;
+&lt;/head&gt;
+&lt;script src=&quot;../js/jquery.min.js&quot; type=&quot;text/javascript&quot;&gt;&lt;/script&gt;
+&lt;link href=&quot;https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.css&quot; media=&quot;all&quot; rel=&quot;stylesheet&quot;/&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/jquery.fancybox@2.1.5/source/jquery.fancybox.pack.js&quot; type=&quot;text/javascript&quot;&gt;&lt;/script&gt;
+&lt;body&gt;
+
+&lt;div class=&quot;content&quot;&gt;
+  &lt;img src=&quot;https://lucksnow1989.github.io/article/10.devOps/img/devops/a4c30da1.png&quot;&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  // 给图片添加链接
+  $(document).ready(function () {
+    let contentImgId = &quot;contentImgId&quot;;
+    let idx = 0;
+    $(&quot;.content img&quot;).each(function () {
+      var id = contentImgId + idx;
+      var appendHtml = &quot;&lt;a id='&quot; + id + &quot;' href='&quot; + this.src + &quot;'&gt;&lt;/a&gt;&quot;;
+      $(this).wrapAll(appendHtml);
+      $(&quot;#&quot; + id).fancybox({
+        openEffect: 'elastic',
+        closeEffect: 'elastic',
+      });
+      idx++;
+    });
+  });
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+
+<p>文章信息</p>
+<ul>
+<li>本文作者：<a href="https://lucksnow1989.github.io">zhangxue</a></li>
+<li>本文链接：<a href="https://lucksnow1989.github.io/article/11.%E8%BE%85%E5%8A%A9%E5%BC%80%E5%8F%91/blog/jekyll.html">https://lucksnow1989.github.io/article/11.辅助开发/blog/jekyll.html</a></li>
+<li>版权声明：本文为本人原创文章，遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC 4.0 BY-NC-SA</a>版权协议，转载请附上原文出处链接和本声明。</li>
+</ul>
+<h2 id="_1">资源文件</h2>
+<h3 id="_2">图片资源</h3>
+<ul>
+<li><img alt="图片" src="assets/images/jekyll_4141.png" /></li>
+<li><img alt="图片" src="assets/images/jekyll_8395.png" /></li>
+</ul>
+<h3 id="_3">文档资源</h3>
+<ul>
+<li>暂无文档资源</li>
+</ul>
+<h3 id="xmind">XMind 思维导图</h3>
+<ul>
+<li>暂无XMind文件</li>
+</ul>
+<h2 id="_4">相关链接</h2>
+<ul>
+<li><a href="https://lucksnow1989.github.io/">返回首页</a></li>
+<li><a href="/article/7.数据库/">返回分类</a></li>
+</ul>
+<h2 id="_5">标签</h2>
+<p><code>7.数据库</code> <code>jekyll</code> <code>技术文章</code></p>
+<p><strong>注意</strong>: 本文内容已同步到飞书文档，如需协作编辑或评论，请访问 [飞书文档链接]</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="content-wrap">
+            <p>&copy; 2023-2025 学士随笔. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
+    
